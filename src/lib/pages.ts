@@ -114,7 +114,7 @@ export const staticPages = {
     title: 'Cookie notice',
     ogTitle: 'Cookie notice',
     description:
-      'The cookies and browser storage uncava.com and the Uncava application use. Strictly necessary only: no analytics, advertising or tracking cookies.',
+      'The cookies and browser storage uncava.com and the Uncava application use, what each is for, how long it lasts, and how to change your choices.',
   },
   subprocessors: {
     path: '/subprocessors',

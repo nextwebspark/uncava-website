@@ -1,0 +1,12 @@
+---
+import Default from '@astrojs/starlight/components/SkipLink.astro';
+import CookieConsent from '~/components/site/CookieConsent.astro';
+import { providersFromEnv } from '~/lib/consent';
+
+// SkipLink is the first thing in a Starlight page's body, so the banner comes first in reading order
+// on the docs as it does on the site.
+const hasOptionalTools = providersFromEnv(import.meta.env).length > 0;
+---
+
+{hasOptionalTools && <CookieConsent />}
+<Default />

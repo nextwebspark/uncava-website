@@ -1,6 +1,11 @@
 ---
+import WebsiteCookies from '~/components/site/WebsiteCookies.astro';
 import LegalLayout from '~/layouts/LegalLayout.astro';
 import { staticPages } from '~/lib/pages';
+
+const websiteHeading = { slug: 'on-uncava-com', text: 'On uncava.com' };
 ---
 
-<LegalLayout page={staticPages.cookies} documentId="cookies" />
+<LegalLayout page={staticPages.cookies} documentId="cookies" leadHeading={websiteHeading}>
+  <WebsiteCookies slot="lead" heading={websiteHeading} />
+</LegalLayout>

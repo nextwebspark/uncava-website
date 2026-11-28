@@ -41,14 +41,19 @@ npm run lhci         # Lighthouse CI against dist (needs Chrome)
 
 - **Zero client JavaScript by default.** A `<script>` needs a reason a reviewer would accept; never inline.
   The home page's product demos are the accepted exception: Preact components rendered at build time
-  and hydrated by one bundled script (`src/scripts/home.ts`). No `style` attribute anywhere, JSX included.
+  and hydrated by one bundled script (`src/scripts/home.ts`). The cookie consent script
+  (`src/scripts/cookie-consent.ts`) is the other, shipped only once a tracking ID is configured.
+  No `style` attribute anywhere, JSX included.
 - **One trailing-slash policy:** Astro `trailingSlash: 'never'` + `build.format: 'file'`, Firebase
   `cleanUrls: true` + `trailingSlash: false`. Every absolute URL goes through `absoluteUrl()`.
 - **Every page has one `h1`, a unique title and a 50–160 character description, a canonical, and an OG
   image.** `src/lib/pages.ts` holds hand-built pages' metadata; `pages.test.ts` enforces the budgets.
 - **The CMS config and the zod schemas change together.** `tests/cms-config.test.ts` fails otherwise.
 - **The CSP is self-only.** Only `/docs/**` (Starlight hashes, Pagefind wasm) and `/admin/**` (Sveltia)
-  are loosened, and only in `firebase.json`, in rules ordered after `**`.
+  are loosened, and only in `firebase.json`, in rules ordered after `**`. A consented tracking tag
+  (GA4, LinkedIn) adds exactly its origins, only when its ID is set; `check:csp` enforces the pair.
+- **No tracking without consent.** Optional tags load only from `src/scripts/tracking-tags.ts`, after
+  the visitor allows their category. The Cookie notice's website section is generated, never typed.
 - **No invented facts.** Product claims come from what the app does; unknowns are visible bracketed
   placeholders like `[hello@uncava.com]`. Never write prices, metrics or testimonials. Legal pages
   (`src/content/legal/`) are drafts written only from what the app does; they show a "pending legal

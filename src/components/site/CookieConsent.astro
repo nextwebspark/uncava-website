@@ -1,0 +1,222 @@
+---
+import {
+  categoriesIn,
+  categoryCopy,
+  CONSENT_ITEM,
+  providersFromEnv,
+  THEME_ITEM,
+  type ConsentCategory,
+  type StoredItem,
+} from '~/lib/consent';
+
+/*
+ * The cookie banner and the Cookie settings dialog, rendered only when the build configures an
+ * optional tool. Both start hidden: without JavaScript no tag can load, so there is nothing to ask.
+ * Accept all and Reject all sit side by side in one style (EDPB cookie banner taskforce, CNIL, ICO).
+ */
+
+const providers = providersFromEnv(import.meta.env);
+const categories = categoriesIn(providers);
+
+const optionalUses: Record<ConsentCategory, string> = {
+  analytics: 'analytics cookies to understand how people use the site',
+  marketing: 'marketing cookies to measure our LinkedIn advertising',
+};
+const askingFor = categories.map((category) => optionalUses[category]).join(', and ');
+
+const choiceButton =
+  'inline-flex min-h-11 cursor-pointer items-center justify-center rounded-[6px] bg-d-text px-4 text-[14px] leading-none font-medium text-ink transition-colors hover:bg-white';
+const quietButton =
+  'inline-flex min-h-11 cursor-pointer items-center justify-center rounded-[6px] border border-[rgba(255,255,255,.18)] bg-transparent px-4 text-[14px] leading-none font-medium text-d-text transition-colors hover:border-[rgba(255,255,255,.4)]';
+
+const necessaryItems: readonly StoredItem[] = [CONSENT_ITEM, THEME_ITEM];
+---
+
+{providers.length > 0 && (
+  <>
+    <section
+      data-consent-banner
+      data-consent-providers={providers.map((provider) => provider.id).join(' ')}
+      aria-labelledby="consent-banner-title"
+      hidden
+      class="consent-banner fixed inset-x-4 bottom-4 z-50 rounded-2xl border border-hairline bg-ink-3 p-5 text-d-text shadow-float sm:right-auto sm:w-[440px]"
+    >
+      <div data-consent-question class="flex flex-col gap-3">
+        <h2 id="consent-banner-title" class="text-[16px] leading-snug font-semibold">
+          Cookies on uncava.com
+        </h2>
+        <p class="text-[14px] leading-[1.55] text-d-text-2">
+          We’d like to use {askingFor}. They stay off unless you allow them.{' '}
+          <a href="/cookies" class="text-d-text underline underline-offset-2 hover:text-white">
+            Cookie notice
+          </a>
+        </p>
+        <div class="mt-1 flex flex-wrap gap-2.5">
+          <button type="button" data-consent-action="accept" class={choiceButton}>
+            Accept all
+          </button>
+          <button type="button" data-consent-action="reject" class={choiceButton}>
+            Reject all
+          </button>
+          <button type="button" data-consent-open hidden class={quietButton}>
+            Choose cookies
+          </button>
+        </div>
+      </div>
+      <div data-consent-confirmation hidden class="flex flex-col gap-3">
+        <p
+          data-consent-confirmation-text
+          tabindex="-1"
+          class="text-[15px] font-semibold outline-none"
+        />
+        <p class="text-[14px] leading-[1.55] text-d-text-2">
+          You can change this at any time in Cookie settings, at the foot of every page.
+        </p>
+        <div>
+          <button type="button" data-consent-action="hide" class={quietButton}>
+            Hide this message
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <dialog
+      data-consent-dialog
+      aria-labelledby="consent-settings-title"
+      class="consent-dialog m-auto max-h-[min(100dvh-2rem,760px)] w-[min(100vw-2rem,600px)] rounded-2xl border border-hairline bg-ink-3 p-0 text-d-text shadow-float"
+    >
+      <div class="flex flex-col gap-5 p-6 md:p-7">
+        <div class="flex items-start justify-between gap-4">
+          <h2
+            id="consent-settings-title"
+            class="text-[22px] leading-tight font-semibold tracking-[-0.02em]"
+          >
+            Cookie settings
+          </h2>
+          <button type="button" data-consent-action="close" class={quietButton}>
+            Close
+          </button>
+        </div>
+        <p class="text-[15px] leading-[1.6] text-d-text-2">
+          Choose which optional cookies uncava.com may use. Nothing optional runs until you allow
+          it, and you can change your mind at any time. Details are in the{' '}
+          <a href="/cookies" class="text-d-text underline underline-offset-2 hover:text-white">
+            Cookie notice
+          </a>
+          .
+        </p>
+        <p
+          data-consent-gpc
+          hidden
+          class="rounded-xl border border-hairline bg-ink-2 px-4 py-3 text-[14px] leading-[1.55] text-d-text-2"
+        >
+          Your browser sends a Global Privacy Control signal, so optional cookies are off. You can
+          still allow them here.
+        </p>
+
+        <section aria-labelledby="consent-necessary-title" class="border-t border-hairline pt-5">
+          <div class="flex items-baseline justify-between gap-4">
+            <h3 id="consent-necessary-title" class="text-[16px] font-semibold">
+              Strictly necessary
+            </h3>
+            <span class="font-mono text-[12px] tracking-[0.06em] text-d-text-3 uppercase">
+              Always on
+            </span>
+          </div>
+          <p class="mt-2 text-[14px] leading-[1.55] text-d-text-2">
+            Kept only in this browser and never sent to us.
+          </p>
+          <ul class="mt-3 flex flex-col gap-2 text-[13.5px] leading-[1.5] text-d-text-2">
+            {necessaryItems.map((item) => (
+              <li>
+                <code class="font-mono text-d-text-1">{item.name}</code> — {item.purpose}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {categories.map((category) => (
+          <section
+            aria-labelledby={`consent-${category}-title`}
+            class="border-t border-hairline pt-5"
+          >
+            <div class="flex items-center justify-between gap-4">
+              <h3 id={`consent-${category}-title`} class="text-[16px] font-semibold">
+                {categoryCopy[category].title}
+              </h3>
+              <label class="inline-flex min-h-11 cursor-pointer items-center gap-2.5 text-[14px] font-medium">
+                <input
+                  type="checkbox"
+                  data-consent-category={category}
+                  class="size-5 cursor-pointer accent-d-accent"
+                />
+                Allow
+                <span class="sr-only"> {categoryCopy[category].title.toLowerCase()} cookies</span>
+              </label>
+            </div>
+            <p class="mt-1 text-[14px] leading-[1.55] text-d-text-2">
+              {categoryCopy[category].purpose}
+            </p>
+            <ul class="mt-3 flex flex-col gap-3">
+              {providers
+                .filter((provider) => provider.category === category)
+                .map((provider) => (
+                  <li class="rounded-xl border border-hairline bg-ink-2 px-4 py-3 text-[13.5px] leading-[1.5]">
+                    <p class="font-medium text-d-text">
+                      {provider.name}{' '}
+                      <span class="font-normal text-d-text-3">by {provider.company}</span>
+                    </p>
+                    <p class="mt-1 text-d-text-2">{provider.description}</p>
+                    <p class="mt-1.5 text-d-text-3">
+                      Sets{' '}
+                      {provider.items.map((item, index) => (
+                        <>
+                          {index > 0 && '; '}
+                          <code class="font-mono text-d-text-2">{item.name}</code> ({item.lasts})
+                        </>
+                      ))}
+                    </p>
+                  </li>
+                ))}
+            </ul>
+          </section>
+        ))}
+
+        <div class="flex flex-wrap gap-2.5 border-t border-hairline pt-5">
+          <button type="button" data-consent-action="save" class={choiceButton}>
+            Save my choices
+          </button>
+          <button type="button" data-consent-action="accept" class={quietButton}>
+            Accept all
+          </button>
+          <button type="button" data-consent-action="reject" class={quietButton}>
+            Reject all
+          </button>
+        </div>
+      </div>
+    </dialog>
+  </>
+)}
+
+<style>
+  /* Starlight has no Tailwind preflight, so [hidden] needs saying for the docs. */
+  [data-consent-banner][hidden],
+  [data-consent-question][hidden],
+  [data-consent-confirmation][hidden],
+  [data-consent-gpc][hidden] {
+    display: none;
+  }
+
+  .consent-dialog::backdrop {
+    background: rgb(8 9 11 / 0.72);
+  }
+
+  .consent-dialog[open] {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+</style>
+
+<script>
+  import '~/scripts/cookie-consent';
+</script>

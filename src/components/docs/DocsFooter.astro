@@ -1,0 +1,27 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+import CookieSettingsButton from '~/components/site/CookieSettingsButton.astro';
+---
+
+<Default />
+<div class="docs-cookie-settings print:hidden">
+  <CookieSettingsButton class="docs-cookie-button" />
+</div>
+
+<style>
+  .docs-cookie-settings {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 1.5rem;
+  }
+
+  .docs-cookie-settings :global(.docs-cookie-button) {
+    min-height: 2.75rem;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-sm);
+  }
+
+  .docs-cookie-settings :global(.docs-cookie-button:hover) {
+    color: var(--sl-color-white);
+  }
+</style>

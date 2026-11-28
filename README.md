@@ -46,6 +46,38 @@ Optional build-time environment variables (copy into `.env`, never commit it):
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `PUBLIC_DEMO_FORM_ENDPOINT`       | The `/contact` form posts here. Unset: the form shows the contact email instead of a submit button. Add the endpoint's origin to `form-action` in `firebase.json`. |
 | `PUBLIC_NEWSLETTER_FORM_ENDPOINT` | The blog's newsletter form posts here. Unset: a placeholder is shown. Same `form-action` rule.                                                                     |
+| `PUBLIC_GA4_MEASUREMENT_ID`       | Google Analytics 4 (`G-…`), loaded only after a visitor allows analytics. Unset: no banner. See [Analytics and cookie consent](#analytics-and-cookie-consent).     |
+| `PUBLIC_LINKEDIN_PARTNER_ID`      | LinkedIn Insight Tag, loaded only after a visitor allows marketing. Unset: no banner. Same section.                                                                |
+
+## Analytics and cookie consent
+
+The site ships no tracking and no cookie banner until a tool's ID is set at build time. Setting
+`PUBLIC_GA4_MEASUREMENT_ID` and/or `PUBLIC_LINKEDIN_PARTNER_ID` turns on, on every page and the docs:
+
+- a banner with **Accept all** and **Reject all** side by side in one style, and **Choose cookies**;
+- a Cookie settings dialog (per category, nothing pre-ticked), reopened from **Cookie settings** in
+  every footer;
+- tags that load only after consent (Google runs in Consent Mode v2 with ad signals denied, Google
+  signals off, cookies capped at 13 months); withdrawing deletes their uncava.com cookies and reloads;
+- Global Privacy Control treated as "Reject all" with no banner; the choice kept in `uncava-consent`
+  for six months, and asked again when a tool is added;
+- the Cookie notice's "On uncava.com" section, generated from the same configuration.
+
+To turn a tool on:
+
+1. Add its origins to the CSP for `**` **and** `/docs/**` in `firebase.json` (`npm run check:csp`
+   fails and names each missing one until you do):
+   - Google Analytics: `script-src https://www.googletagmanager.com`;
+     `connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com`;
+     `img-src https://*.google-analytics.com https://*.googletagmanager.com`.
+   - LinkedIn: `script-src https://snap.licdn.com`; `connect-src https://px.ads.linkedin.com`;
+     `img-src https://px.ads.linkedin.com`.
+2. Set the variable in the `production` environment's variables (previews never get it, so test
+   traffic stays out of the numbers).
+3. Update the Privacy policy with the tool as a recipient, its legal basis (consent) and the
+   transfer to the US, and have counsel review it with the Cookie notice.
+4. Release. In GA4 mark `page_view` on `/contact/thanks` as a key event; in LinkedIn Campaign
+   Manager, add a URL conversion for `/contact/thanks`.
 
 ## Editing content
 

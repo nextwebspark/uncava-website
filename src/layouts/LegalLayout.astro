@@ -9,15 +9,20 @@ import BaseLayout from './BaseLayout.astro';
 interface Props {
   page: StaticPageMeta;
   documentId: string;
+  /** A generated section the page passes in the `lead` slot, listed first in "On this page". */
+  leadHeading?: { slug: string; text: string };
 }
 
-const { page, documentId } = Astro.props;
+const { page, documentId, leadHeading } = Astro.props;
 
 const document = await getEntry('legal', documentId);
 if (!document) throw new Error(`No legal document src/content/legal/${documentId}.md`);
 
 const { Content, headings } = await render(document);
-const toc = headings.filter((heading) => heading.depth === 2);
+const toc = [
+  ...(leadHeading ? [leadHeading] : []),
+  ...headings.filter((heading) => heading.depth === 2),
+];
 const lastUpdated = document.data.lastUpdated.toLocaleDateString('en-GB', {
   day: 'numeric',
   month: 'long',
@@ -106,6 +111,7 @@ const lastUpdated = document.data.lastUpdated.toLocaleDateString('en-GB', {
     </nav>
 
     <div class="article-prose legal-prose min-w-0 lg:col-start-2">
+      <slot name="lead" />
       <Content />
     </div>
 

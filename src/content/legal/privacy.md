@@ -1,5 +1,5 @@
 ---
-lastUpdated: 2026-11-13
+lastUpdated: 2026-11-28
 reviewedByCounsel: false
 ---
 
@@ -37,7 +37,7 @@ We are not established in the European Union or the United Kingdom. Our represen
 
 **Information about executives.** Uncava holds professional information about executives so that search firms can research a market: name, current and past roles and employers, location, education, the public LinkedIn profile URL and profile content, and, where a firm requests it, business email and phone. Firms may add notes, documents, compensation and notice period they learn from the executive. Where a firm turns the features on, Uncava's AI may propose gender, nationality, seniority and years of experience, and draft an assessment against a role; see [AI, profiling and automated decisions](#ai-profiling-and-automated-decisions). Where this information comes from is in [Executives: where your data comes from](#executives-where-your-data-comes-from).
 
-**Website visits.** uncava.com is a static site. It sets no cookies and runs no analytics. Our hosting provider records standard server logs (IP address, requested URL, time, user agent) for security and operations.
+**Website visits.** uncava.com is a static site. It runs analytics or advertising measurement only with your consent; the [Cookie notice](/cookies) lists any it uses. Our hosting provider records standard server logs (IP address, requested URL, time, user agent) for security and operations.
 
 **Website forms.** If you book a demo or subscribe to the newsletter, we receive what you type into the form: your name, work email, company and message, or your email address alone for the newsletter. The enquiry form is received by a Google Cloud function and sent to our support inbox as an email through Resend; the website itself stores nothing you type.
 
@@ -179,7 +179,7 @@ You can also write to a firm directly if you know which one contacted you.
 
 ## Cookies and similar technologies
 
-uncava.com sets no cookies. The application uses only strictly necessary cookies and browser storage for preferences. Details are in the [Cookie notice](/cookies).
+uncava.com sets no analytics or advertising cookies without your consent; the [Cookie notice](/cookies) lists any it uses and how to withdraw consent. The application uses only strictly necessary cookies and browser storage for preferences, also listed there.
 
 ## Security
 
