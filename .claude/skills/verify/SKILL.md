@@ -56,7 +56,8 @@ new important page to `lighthouserc.json` `collect.url` (as its `.html` path).
 ```bash
 cat dist/sitemap-0.xml            # every public page, no /admin, /404 or trailing slashes
 head -c 1500 dist/blog/rss.xml    # published posts only
-cat dist/llms.txt
+cat dist/llms.txt dist/llms-full.txt
+find dist -name '*.md'           # one Markdown copy per docs page and published post
 ls dist/og dist/og/blog           # one PNG per page/post/docs page
 grep -o '<link rel="canonical"[^>]*>' dist/<page>.html
 grep -o '<script type="application/ld+json">[^<]*' dist/<page>.html
