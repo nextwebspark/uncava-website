@@ -183,6 +183,8 @@ collections:
     create: true
     slug: '{{slug}}'
     preview_path: docs/getting-started/{{slug}}
+    media_folder: ../../../../assets/docs/getting-started
+    public_folder: ../../../../assets/docs/getting-started
     fields: &docs_fields
       - { name: title, label: Title, widget: string }
       - name: description
@@ -208,10 +210,41 @@ collections:
         time_format: false
         format: YYYY-MM-DD
         required: false
+      - name: keywords
+        label: Search keywords
+        widget: list
+        required: false
+        hint: Other words a reader might search for this page by — synonyms, not repeats of the title. Up to 12.
       - { name: body, label: Body, widget: markdown }
 
+  - name: docs-workspace
+    label: 'Docs: Workspace and team'
+    label_singular: Docs page
+    folder: src/content/docs/docs/workspace
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{slug}}'
+    preview_path: docs/workspace/{{slug}}
+    media_folder: ../../../../assets/docs/workspace
+    public_folder: ../../../../assets/docs/workspace
+    fields: *docs_fields
+
+  - name: docs-positions
+    label: 'Docs: Positions'
+    label_singular: Docs page
+    folder: src/content/docs/docs/positions
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{slug}}'
+    preview_path: docs/positions/{{slug}}
+    media_folder: ../../../../assets/docs/positions
+    public_folder: ../../../../assets/docs/positions
+    fields: *docs_fields
+
   - name: docs-companies
-    label: 'Docs: Companies & executives'
+    label: 'Docs: Market and companies'
     label_singular: Docs page
     folder: src/content/docs/docs/companies
     extension: md
@@ -219,6 +252,73 @@ collections:
     create: true
     slug: '{{slug}}'
     preview_path: docs/companies/{{slug}}
+    media_folder: ../../../../assets/docs/companies
+    public_folder: ../../../../assets/docs/companies
+    fields: *docs_fields
+
+  - name: docs-candidates
+    label: 'Docs: Executives and candidates'
+    label_singular: Docs page
+    folder: src/content/docs/docs/candidates
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{slug}}'
+    preview_path: docs/candidates/{{slug}}
+    media_folder: ../../../../assets/docs/candidates
+    public_folder: ../../../../assets/docs/candidates
+    fields: *docs_fields
+
+  - name: docs-outreach
+    label: 'Docs: Outreach'
+    label_singular: Docs page
+    folder: src/content/docs/docs/outreach
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{slug}}'
+    preview_path: docs/outreach/{{slug}}
+    media_folder: ../../../../assets/docs/outreach
+    public_folder: ../../../../assets/docs/outreach
+    fields: *docs_fields
+
+  - name: docs-meetings
+    label: 'Docs: Meetings and assessment'
+    label_singular: Docs page
+    folder: src/content/docs/docs/meetings
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{slug}}'
+    preview_path: docs/meetings/{{slug}}
+    media_folder: ../../../../assets/docs/meetings
+    public_folder: ../../../../assets/docs/meetings
+    fields: *docs_fields
+
+  - name: docs-reports
+    label: 'Docs: Reports and dashboards'
+    label_singular: Docs page
+    folder: src/content/docs/docs/reports
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{slug}}'
+    preview_path: docs/reports/{{slug}}
+    media_folder: ../../../../assets/docs/reports
+    public_folder: ../../../../assets/docs/reports
+    fields: *docs_fields
+
+  - name: docs-ai
+    label: 'Docs: AI in Uncava'
+    label_singular: Docs page
+    folder: src/content/docs/docs/ai
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{slug}}'
+    preview_path: docs/ai/{{slug}}
+    media_folder: ../../../../assets/docs/ai
+    public_folder: ../../../../assets/docs/ai
     fields: *docs_fields
 
   - name: docs-capture
@@ -230,4 +330,32 @@ collections:
     create: true
     slug: '{{slug}}'
     preview_path: docs/capture/{{slug}}
+    media_folder: ../../../../assets/docs/capture
+    public_folder: ../../../../assets/docs/capture
+    fields: *docs_fields
+
+  - name: docs-privacy
+    label: 'Docs: Privacy and data'
+    label_singular: Docs page
+    folder: src/content/docs/docs/privacy
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{slug}}'
+    preview_path: docs/privacy/{{slug}}
+    media_folder: ../../../../assets/docs/privacy
+    public_folder: ../../../../assets/docs/privacy
+    fields: *docs_fields
+
+  - name: docs-help
+    label: 'Docs: Help'
+    label_singular: Docs page
+    folder: src/content/docs/docs/help
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{slug}}'
+    preview_path: docs/help/{{slug}}
+    media_folder: ../../../../assets/docs/help
+    public_folder: ../../../../assets/docs/help
     fields: *docs_fields

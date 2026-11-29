@@ -20,6 +20,19 @@ export function absolutizeLinks(markdown: string): string {
   return markdown.replace(/\]\((\/[^)\s]*)\)/g, (_, path: string) => `](${absoluteUrl(path)})`);
 }
 
+/**
+ * A screenshot's relative path and a walkthrough's player would be broken or noise in a plain-text
+ * copy, so each becomes the sentence a screen reader is given for it.
+ */
+export function describeScreens(markdown: string): string {
+  return markdown
+    .replace(/!\[([^\]]*)\]\(\.[^)\s]*\)/g, (_, alt: string) => `[Screen: ${alt}]`)
+    .replace(
+      /<(figure|video)\b[\s\S]*?\baria-label="([^"]*)"[\s\S]*?<\/\1>/g,
+      (_, _tag: string, label: string) => `[Walkthrough: ${label}]`,
+    );
+}
+
 export function renderMarkdownPage(page: MarkdownPage): string {
   return [
     `# ${page.title}`,
@@ -29,7 +42,7 @@ export function renderMarkdownPage(page: MarkdownPage): string {
     `Source: ${absoluteUrl(page.path)}`,
     ...(page.updated ? [`Last updated: ${page.updated.toISOString().slice(0, 10)}`] : []),
     '',
-    absolutizeLinks(page.body.trim()),
+    absolutizeLinks(describeScreens(page.body.trim())),
     '',
   ].join('\n');
 }

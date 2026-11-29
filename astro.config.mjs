@@ -45,11 +45,29 @@ export default defineConfig({
           label: 'Getting started',
           items: [{ autogenerate: { directory: 'docs/getting-started' } }],
         },
+        { label: 'Workspace and team', items: [{ autogenerate: { directory: 'docs/workspace' } }] },
+        { label: 'Positions', items: [{ autogenerate: { directory: 'docs/positions' } }] },
         {
-          label: 'Companies & executives',
+          label: 'Market and companies',
           items: [{ autogenerate: { directory: 'docs/companies' } }],
         },
+        {
+          label: 'Executives and candidates',
+          items: [{ autogenerate: { directory: 'docs/candidates' } }],
+        },
+        { label: 'Outreach', items: [{ autogenerate: { directory: 'docs/outreach' } }] },
+        {
+          label: 'Meetings and assessment',
+          items: [{ autogenerate: { directory: 'docs/meetings' } }],
+        },
+        {
+          label: 'Reports and dashboards',
+          items: [{ autogenerate: { directory: 'docs/reports' } }],
+        },
+        { label: 'AI in Uncava', items: [{ autogenerate: { directory: 'docs/ai' } }] },
         { label: 'Capture extension', items: [{ autogenerate: { directory: 'docs/capture' } }] },
+        { label: 'Privacy and data', items: [{ autogenerate: { directory: 'docs/privacy' } }] },
+        { label: 'Help', items: [{ autogenerate: { directory: 'docs/help' } }] },
       ],
     }),
     sitemap({
