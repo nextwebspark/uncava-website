@@ -40,6 +40,7 @@ const shareUrl = absoluteUrl(path);
   title={post.data.title}
   description={post.data.description}
   ogType="article"
+  hasMarkdown
   canonical={post.data.canonical ?? path}
   draft={post.data.draft}
   article={{

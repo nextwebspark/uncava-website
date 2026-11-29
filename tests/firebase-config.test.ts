@@ -94,6 +94,22 @@ describe('hosting config', () => {
   });
 });
 
+describe('files written for assistants and agents', () => {
+  it('serves the Markdown copies of pages as Markdown, kept out of the index in favour of the HTML', () => {
+    for (const path of ['/docs/getting-started/introduction.md', '/blog/some-post.md']) {
+      expect(headersFor(path).get('content-type')).toBe('text/markdown; charset=utf-8');
+      expect(headersFor(path).get('x-robots-tag')).toBe('noindex');
+    }
+    expect(headersFor('/docs/getting-started/introduction').get('x-robots-tag')).toBeUndefined();
+  });
+
+  it('serves llms.txt and llms-full.txt as UTF-8 plain text', () => {
+    for (const path of ['/llms.txt', '/llms-full.txt']) {
+      expect(headersFor(path).get('content-type')).toBe('text/plain; charset=utf-8');
+    }
+  });
+});
+
 describe('enquiry endpoint', () => {
   const rewrite = hosting.rewrites.find((rule) => rule.source === '/api/enquiry');
 
