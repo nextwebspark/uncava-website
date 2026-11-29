@@ -122,6 +122,9 @@ variant="paper" size="home"`), secondary the hairline `ghost`; on light pages th
 - Stage badges: Shortlisted = `accent-dim` + `accent-deep`; In universe = `panel-2` + `text-2`.
 - Touch targets ≥ 44px on mobile (nav items, chips, stage tabs, footer links). Tab rows scroll
   horizontally instead of clipping.
+- Cookie banner (owner's request, no artboard): an ink-3 card fixed bottom-left, **Accept all** and
+  **Reject all** in the same paper style side by side, **Choose cookies** as the ghost. Never give
+  Accept more weight than Reject, and never block the page with it. The settings dialog follows it.
 - A wide table lives inside its own `overflow-x-auto` container; the page itself never scrolls
   sideways (check at 360px).
 

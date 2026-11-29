@@ -47,7 +47,11 @@ blocks, or a form posting to an origin missing from `form-action`. When a Starli
 inline script it prints the new hash — review what changed, then replace the old hash.
 
 Adding a third-party origin (analytics, a form provider, embeds) is a security decision: add it to
-the narrowest rule, explain it in the PR. Setting `PUBLIC_NEWSLETTER_FORM_ENDPOINT` requires adding
+the narrowest rule, explain it in the PR. Consented tracking tags are declared in `providerOrigins`
+(`src/lib/consent.ts`); a built page carries `data-consent-providers`, and the audit fails until
+every origin those tags need is in that page's CSP (both `**` and `/docs/**`). Setting
+`PUBLIC_GA4_MEASUREMENT_ID` or `PUBLIC_LINKEDIN_PARTNER_ID` therefore goes with a `firebase.json`
+change in the same PR — README, "Analytics and cookie consent". Setting `PUBLIC_NEWSLETTER_FORM_ENDPOINT` requires adding
 that origin to `form-action` for `**` — the audit fails until you do.
 
 ## The enquiry form (`/api/enquiry`)

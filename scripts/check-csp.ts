@@ -1,12 +1,14 @@
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
+import { isProviderId, providerOrigins } from '../src/lib/consent.ts';
 import { effectiveHeaders, loadHostingConfig, parseCsp } from './lib/firebase-headers.ts';
 
 /**
  * Post-build audit: every page in dist must be able to run under the Content-Security-Policy that
  * firebase.json will actually serve it with. A Starlight upgrade that changes an inline script, an
- * inlined Astro script, or a form posting to an unlisted origin fails here instead of in production.
+ * inlined Astro script, a form posting to an unlisted origin, or a consented tag (GA4, LinkedIn)
+ * whose origins firebase.json does not allow fails here instead of in production.
  */
 
 const hosting = loadHostingConfig();
@@ -61,6 +63,24 @@ for (const file of htmlFiles(distDir)) {
   const hasInlineStyle = /<style\b/.test(html) || /\sstyle="/.test(html);
   if (hasInlineStyle && !styleSrc.includes("'unsafe-inline'")) {
     problems.push(`${route}: has a <style> element or style attribute, which style-src blocks.`);
+  }
+
+  const consentProviders = /\bdata-consent-providers="([^"]*)"/.exec(html)?.[1]?.split(' ') ?? [];
+  for (const id of consentProviders) {
+    if (!isProviderId(id)) {
+      problems.push(`${route}: unknown consent provider "${id}".`);
+      continue;
+    }
+    const needs = providerOrigins[id];
+    for (const directive of ['script-src', 'connect-src', 'img-src'] as const) {
+      const origins: readonly string[] = needs[directive];
+      const allowed = csp.get(directive) ?? csp.get('default-src') ?? [];
+      for (const origin of origins.filter((needed) => !allowed.includes(needed))) {
+        problems.push(
+          `${route}: ${id} needs ${origin} in ${directive}; add it for this route in firebase.json.`,
+        );
+      }
+    }
   }
 
   for (const match of html.matchAll(/<form\b[^>]*\baction="(https?:[^"]+)"/g)) {

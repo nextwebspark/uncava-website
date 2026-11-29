@@ -1,0 +1,125 @@
+---
+import CookieSettingsButton from '~/components/site/CookieSettingsButton.astro';
+import {
+  categoriesIn,
+  categoryCopy,
+  CONSENT_ITEM,
+  providersFromEnv,
+  THEME_ITEM,
+  type StoredItem,
+} from '~/lib/consent';
+
+/*
+ * The cookie notice's "On uncava.com" section, built from the same configuration as the banner, so
+ * the notice cannot drift from what the site actually sets.
+ */
+
+interface Props {
+  heading: { slug: string; text: string };
+}
+
+const { heading } = Astro.props;
+const providers = providersFromEnv(import.meta.env);
+const categories = categoriesIn(providers);
+const necessary: readonly StoredItem[] =
+  providers.length > 0 ? [CONSENT_ITEM, THEME_ITEM] : [THEME_ITEM];
+---
+
+{providers.length === 0 ? (
+  <p>
+    Uncava uses no analytics, advertising or tracking cookies, on the website or in the application.
+    Because everything below is strictly necessary for something you asked for, there is nothing to
+    opt into and no cookie banner.
+  </p>
+) : (
+  <p>
+    The Uncava application uses only strictly necessary cookies. uncava.com also uses the optional{' '}
+    {categories.map((category) => categoryCopy[category].title.toLowerCase()).join(' and ')} cookies
+    listed below, and only if you allow them. They stay off until you choose, and you can change
+    your choice at any time in Cookie settings, at the foot of every page.
+  </p>
+)}
+
+<h2 id={heading.slug}>{heading.text}</h2>
+
+{providers.length === 0 ? (
+  <p>
+    The website sets no cookies. Fonts are served from uncava.com itself. It keeps one item in your
+    browser's storage, only after you switch the blog or docs between light and dark:
+  </p>
+) : (
+  <p>
+    Strictly necessary, always on. Kept only in your browser and never sent to us; fonts are served
+    from uncava.com itself:
+  </p>
+)}
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Purpose</th>
+      <th>Lasts</th>
+    </tr>
+  </thead>
+  <tbody>
+    {necessary.map((item) => (
+      <tr>
+        <td>
+          <code>{item.name}</code>
+        </td>
+        <td>{item.kind}</td>
+        <td>{item.purpose}</td>
+        <td>{item.lasts}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+{categories.map((category) => (
+  <>
+    <h3>{categoryCopy[category].title}, only with your consent</h3>
+    <p>{categoryCopy[category].purpose}</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Set by</th>
+          <th>Purpose</th>
+          <th>Lasts</th>
+        </tr>
+      </thead>
+      <tbody>
+        {providers
+          .filter((provider) => provider.category === category)
+          .flatMap((provider) =>
+            provider.items.map((item) => (
+              <tr>
+                <td>
+                  <code>{item.name}</code>
+                </td>
+                <td>{provider.name}</td>
+                <td>{item.purpose}</td>
+                <td>{item.lasts}</td>
+              </tr>
+            )),
+          )}
+      </tbody>
+    </table>
+  </>
+))}
+
+{providers.length > 0 && (
+  <p>
+    If you withdraw consent, we delete the cookies these tools set on uncava.com and stop them
+    loading. Cookies LinkedIn or Google set on their own domains stay until they expire or you clear
+    them in your browser. If your browser sends a Global Privacy Control signal, we treat it as
+    “Reject all”.{' '}
+    <CookieSettingsButton class="underline underline-offset-2 text-accent-deep hover:text-accent-hover" />
+  </p>
+)}
+
+<p>
+  The editor at uncava.com/admin, used only by our own staff, keeps its sign-in in browser storage.
+</p>

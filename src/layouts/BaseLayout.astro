@@ -2,8 +2,10 @@
 import geistLatin from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
 import montserratWordmark from '@fontsource/montserrat/files/montserrat-latin-400-normal.woff2?url';
 import Seo, { type SeoProps } from '~/components/seo/Seo.astro';
+import CookieConsent from '~/components/site/CookieConsent.astro';
 import SiteFooter from '~/components/site/SiteFooter.astro';
 import SiteHeader from '~/components/site/SiteHeader.astro';
+import { providersFromEnv } from '~/lib/consent';
 import { blogListed, site } from '~/lib/site';
 import { DEFAULT_SCHEME } from '~/lib/theme';
 import '~/styles/global.css';
@@ -26,6 +28,7 @@ interface Props extends SeoProps {
 const { theme = 'reading', themeSwitch = false, headerOverlay = false, ...seo } = Astro.props;
 const isDark = theme === 'dark';
 const chromeTone = themeSwitch ? 'adaptive' : 'dark';
+const hasOptionalTools = providersFromEnv(import.meta.env).length > 0;
 ---
 
 <!doctype html>
@@ -63,6 +66,7 @@ const chromeTone = themeSwitch ? 'adaptive' : 'dark';
     <slot name="head" />
   </head>
   <body class:list={['flex min-h-dvh flex-col', isDark && 'bg-ink text-d-text']}>
+    {hasOptionalTools && <CookieConsent />}
     <a
       href="#main"
       class="sr-only z-50 rounded-lg bg-text px-4 py-2 text-panel focus:not-sr-only focus:fixed focus:top-3 focus:left-3"

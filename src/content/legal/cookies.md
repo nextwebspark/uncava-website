@@ -1,17 +1,11 @@
 ---
-lastUpdated: 2026-10-05
+lastUpdated: 2026-11-28
 reviewedByCounsel: false
 ---
 
-Uncava uses no analytics, advertising or tracking cookies, on the website or in the application. Because everything below is strictly necessary for the service to work, there is nothing to opt into and no cookie banner.
-
-## On uncava.com
-
-The website sets no cookies and stores nothing in your browser. Fonts are served from uncava.com itself.
-
-The editor at uncava.com/admin, used only by our own staff, keeps its sign-in in browser storage.
-
 ## In the Uncava application
+
+The application uses no analytics, advertising or tracking cookies. Everything it sets is strictly necessary for the service to work.
 
 | Name                 | Type   | Purpose                                                                        | Lasts      |
 | -------------------- | ------ | ------------------------------------------------------------------------------ | ---------- |
@@ -30,7 +24,7 @@ The UNCAVA Capture extension keeps your sign-in token in the browser's extension
 
 ## Managing cookies
 
-You can block or delete cookies in your browser settings. If you block the cookies above, you will not be able to sign in to the application.
+You can block or delete cookies in your browser settings. If you block the application's cookies above, you will not be able to sign in to it.
 
 ## Questions
 

@@ -40,8 +40,10 @@ config, Prettier. Exact versions are pinned in `package.json`; Node comes from `
 Every page ships no JavaScript unless a feature is impossible without it. The mobile nav is a
 `<details>` element, not a script. Before adding one: can CSS, `<details>`, a link or a form do it?
 If not, use a processed `<script>` (bundled to `/_astro/*.js`). Scripts today: `CopyLinkButton`
-(progressive enhancement), the contact form's `?topic=` preselect, the home page's demos, and the
-blog and docs light/dark toggle (`ThemeToggle` + `public/theme-init.js`).
+(progressive enhancement), the contact form's `?topic=` preselect, the home page's demos, the
+blog and docs light/dark toggle (`ThemeToggle` + `public/theme-init.js`), and the cookie consent
+banner (`CookieConsent`, on the site and through the docs' `SkipLink` override; rendered only when a
+tracking ID is set, see `src/lib/consent.ts`).
 
 **The home demos are Preact components rendered at build time.** `HeroScenes`, `UncoverDemo`,
 `FeatureShowcase` and `SearchStages` (`.tsx` in `components/home/`) render to static HTML with no

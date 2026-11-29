@@ -1,6 +1,7 @@
 ---
 import { footerColumns, footerLegal, site } from '~/lib/site';
 import BrandMark from './BrandMark.astro';
+import CookieSettingsButton from './CookieSettingsButton.astro';
 
 interface Props {
   tone?: 'dark' | 'adaptive';
@@ -84,6 +85,11 @@ function relFor(href: string): string | undefined {
             </a>
           </li>
         ))}
+        <li>
+          <CookieSettingsButton
+            class:list={['inline-flex min-h-11 items-center sm:min-h-0', quiet]}
+          />
+        </li>
       </ul>
       <span class={isDark ? 'text-d-text-3' : 'text-text-3'}>
         © {year} {site.name}. All rights reserved.

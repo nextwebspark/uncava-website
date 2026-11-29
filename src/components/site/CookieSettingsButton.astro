@@ -1,0 +1,32 @@
+---
+import { providersFromEnv } from '~/lib/consent';
+
+interface Props {
+  /** Colour and size classes from the caller's link row; the button owns only its reset. */
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+const hasOptionalTools = providersFromEnv(import.meta.env).length > 0;
+---
+
+{hasOptionalTools && (
+  <button
+    type="button"
+    data-consent-open
+    hidden
+    class:list={['cookie-settings cursor-pointer border-0 bg-transparent p-0 text-left', className]}
+  >
+    Cookie settings
+  </button>
+)}
+
+<style>
+  .cookie-settings[hidden] {
+    display: none;
+  }
+
+  .cookie-settings {
+    font: inherit;
+  }
+</style>

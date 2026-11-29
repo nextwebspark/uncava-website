@@ -35,8 +35,10 @@ export default defineConfig({
       customCss: ['./src/styles/docs.css'],
       head: [{ tag: 'meta', attrs: { name: 'theme-color', content: '#08090b' } }],
       components: {
+        Footer: './src/components/docs/DocsFooter.astro',
         Head: './src/components/docs/DocsHead.astro',
         Header: './src/components/docs/DocsHeader.astro',
+        SkipLink: './src/components/docs/DocsSkipLink.astro',
         ThemeProvider: './src/components/docs/DocsThemeProvider.astro',
         ThemeSelect: './src/components/docs/DocsThemeSelect.astro',
       },
