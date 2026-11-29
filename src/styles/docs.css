@@ -176,7 +176,9 @@ starlight-toc a[aria-current='true'] {
   color: var(--color-on-accent);
 }
 
-.sl-markdown-content ol:not(:where(.not-content *)) > li > strong:first-child {
+/* A step holding a code block is a loose list item, so Markdown wraps its text in a <p>. */
+.sl-markdown-content ol:not(:where(.not-content *)) > li > strong:first-child,
+.sl-markdown-content ol:not(:where(.not-content *)) > li > p:first-child > strong:first-child {
   display: block;
   font-size: 1.03125rem;
   font-weight: 600;

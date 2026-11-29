@@ -359,3 +359,16 @@ collections:
     media_folder: ../../../../assets/docs/help
     public_folder: ../../../../assets/docs/help
     fields: *docs_fields
+
+  - name: docs-developers
+    label: 'Docs: Developers'
+    label_singular: Docs page
+    folder: src/content/docs/docs/developers
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{slug}}'
+    preview_path: docs/developers/{{slug}}
+    media_folder: ../../../../assets/docs/developers
+    public_folder: ../../../../assets/docs/developers
+    fields: *docs_fields

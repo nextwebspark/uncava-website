@@ -22,20 +22,20 @@ npm run lhci         # Lighthouse CI against dist (needs Chrome)
 
 ## Layout
 
-| Path                                       | What                                                                                                                     |
-| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
-| `design/*.dc.html`                         | **Source of truth for all UI.** Read the artboard before building or changing a page.                                    |
-| `brand/`                                   | Mark, favicon, OG image, extension icons. Copied into `public/`, never edited in place.                                  |
-| `src/pages/`                               | Routes. Marketing pages, `blog/`, `og/[...slug].png.ts`, `llms{,-full}.txt.ts`, `[...path].md.ts`, `blog/rss.xml.ts`.    |
-| `src/components/{site,home,blog,docs,seo}` | Small typed Astro components, grouped by where they are used.                                                            |
-| `src/layouts/`                             | `BaseLayout` (every non-docs page) and `LegalLayout`.                                                                    |
-| `src/content/`                             | `blog/*.md`, `authors/*.json`, `legal/*.md`, `docs/docs/**/*.md` (Starlight, served under `/docs`).                      |
-| `src/lib/`                                 | Pure TypeScript: site constants, page metadata, content schemas, SEO builders, OG renderer.                              |
-| `src/styles/`                              | `theme.css` (tokens, shared), `global.css` (site), `docs.css` (Starlight).                                               |
-| `public/admin/`                            | Sveltia CMS: `index.html` + `config.yml`.                                                                                |
-| `scripts/`                                 | Build-time tooling (`check-csp.ts`), `gcp-bootstrap.sh`, `docs-screens/` (the docs screens, taken from the app by hand). |
-| `functions/`                               | The enquiry Cloud Function, its own `package.json`. Pure modules are tested by the root Vitest.                          |
-| `tests/`                                   | Config tests: `firebase.json` headers, CMS ↔ schema lockstep. Unit tests sit beside their module.                        |
+| Path                                       | What                                                                                                                                                                                                                        |
+| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `design/*.dc.html`                         | **Source of truth for all UI.** Read the artboard before building or changing a page.                                                                                                                                       |
+| `brand/`                                   | Mark, favicon, OG image, extension icons. Copied into `public/`, never edited in place.                                                                                                                                     |
+| `src/pages/`                               | Routes. Marketing pages, `blog/`, `og/[...slug].png.ts`, `llms{,-full}.txt.ts`, `[...path].md.ts`, `blog/rss.xml.ts`.                                                                                                       |
+| `src/components/{site,home,blog,docs,seo}` | Small typed Astro components, grouped by where they are used.                                                                                                                                                               |
+| `src/layouts/`                             | `BaseLayout` (every non-docs page) and `LegalLayout`.                                                                                                                                                                       |
+| `src/content/`                             | `blog/*.md`, `authors/*.json`, `legal/*.md`, `docs/docs/**/*.md` (Starlight, served under `/docs`).                                                                                                                         |
+| `src/lib/`                                 | Pure TypeScript: site constants, page metadata, content schemas, SEO builders, OG renderer.                                                                                                                                 |
+| `src/styles/`                              | `theme.css` (tokens, shared), `global.css` (site), `docs.css` (Starlight).                                                                                                                                                  |
+| `public/admin/`                            | Sveltia CMS: `index.html` + `config.yml`.                                                                                                                                                                                   |
+| `scripts/`                                 | Build-time tooling (`check-csp.ts`), `gcp-bootstrap.sh`, `docs-screens/` (the docs screens, taken from the app by hand), `sync-developer-contracts.mjs` (the API reference and MCP tool list, copied from the app by hand). |
+| `functions/`                               | The enquiry Cloud Function, its own `package.json`. Pure modules are tested by the root Vitest.                                                                                                                             |
+| `tests/`                                   | Config tests: `firebase.json` headers, CMS ↔ schema lockstep. Unit tests sit beside their module.                                                                                                                           |
 
 ## Invariants
 

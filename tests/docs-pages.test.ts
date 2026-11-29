@@ -68,10 +68,11 @@ describe('docs pages', () => {
     }
   });
 
-  it('links only to docs pages that exist', () => {
+  it('links only to docs pages and files that exist', () => {
     for (const page of pages) {
       for (const [, target] of page.body.matchAll(/\]\((\/docs\/[^)#\s]+)/g)) {
-        expect(routes.has(target ?? ''), `${page.file} → ${target}`).toBe(true);
+        const exists = routes.has(target ?? '') || existsSync(join('public', target ?? ''));
+        expect(exists, `${page.file} → ${target}`).toBe(true);
       }
     }
   });
