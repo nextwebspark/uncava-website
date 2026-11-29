@@ -48,3 +48,14 @@ export function legalSchema() {
     reviewedByCounsel: z.boolean().default(false),
   });
 }
+
+/**
+ * What a docs page adds to Starlight's own frontmatter: the search-result budget Starlight leaves
+ * unchecked, and the other words a reader might search for, which the docs search indexes.
+ */
+export function docsExtensionSchema() {
+  return z.object({
+    description: z.string().trim().min(DESCRIPTION_MIN).max(DESCRIPTION_MAX),
+    keywords: z.array(z.string().trim().min(2).max(40)).max(12).optional(),
+  });
+}

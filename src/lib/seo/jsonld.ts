@@ -99,6 +99,41 @@ export function blogPosting(input: BlogPostingInput): JsonLdNode {
   };
 }
 
+export interface TechArticleInput {
+  readonly title: string;
+  readonly description: string;
+  readonly path: string;
+  readonly imagePath: string;
+  readonly section: string;
+  readonly updatedAt?: Date | undefined;
+  readonly keywords: readonly string[];
+}
+
+/** A docs page: a how-to written for the people who use the product, not for developers. */
+export function techArticle(input: TechArticleInput): JsonLdNode {
+  const url = absoluteUrl(input.path);
+  return {
+    '@type': 'TechArticle',
+    '@id': `${url}#article`,
+    headline: input.title,
+    description: input.description,
+    url,
+    mainEntityOfPage: url,
+    image: absoluteUrl(input.imagePath),
+    articleSection: input.section,
+    ...(input.updatedAt ? { dateModified: input.updatedAt.toISOString() } : {}),
+    ...(input.keywords.length > 0 ? { keywords: input.keywords.join(', ') } : {}),
+    inLanguage: site.locale,
+    about: { '@type': 'SoftwareApplication', name: site.name, url: site.appUrl },
+    audience: {
+      '@type': 'BusinessAudience',
+      audienceType: 'Executive search consultants and researchers',
+    },
+    publisher: { '@id': ORGANIZATION_ID },
+    isPartOf: { '@id': WEBSITE_ID },
+  };
+}
+
 export interface BreadcrumbTrailItem {
   readonly name: string;
   readonly path: string;

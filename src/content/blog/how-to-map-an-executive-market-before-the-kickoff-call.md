@@ -11,7 +11,7 @@ coverAlt: An abstract globe on a dark background, with amber arcs linking one co
 draft: false
 inUncava:
   text: Strategy builds the universe, Companies holds the three decisions, and the Map view answers “where are they?”.
-  href: /docs/getting-started/your-first-mandate
+  href: /docs/getting-started/your-first-position
   label: Read the guide
 ---
 

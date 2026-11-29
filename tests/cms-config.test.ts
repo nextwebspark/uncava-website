@@ -3,7 +3,12 @@ import { z } from 'astro/zod';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import { BLOG_TAG_SLUGS } from '../src/lib/blog-tags';
-import { authorSchema, blogSchema, legalSchema } from '../src/lib/content-schemas';
+import {
+  authorSchema,
+  blogSchema,
+  docsExtensionSchema,
+  legalSchema,
+} from '../src/lib/content-schemas';
 
 interface CmsField {
   name: string;
@@ -89,6 +94,20 @@ describe('Sveltia CMS config', () => {
 
     expect(pages.folder).toBe('src/content/legal');
     expectLockstep(legal, pages.fields, true);
+  });
+
+  it('edits every field the docs pages add to Starlight, with the same required fields', () => {
+    const extension = docsExtensionSchema();
+    const docsFields = collection('docs-getting-started').fields;
+
+    for (const key of Object.keys(extension.shape)) {
+      const field = docsFields.find((candidate) => candidate.name === key);
+      expect({ key, inCms: Boolean(field), optional: field?.required === false }).toEqual({
+        key,
+        inCms: true,
+        optional: optionalInSchema(extension, key),
+      });
+    }
   });
 
   it('covers every docs sidebar group with a CMS collection', () => {

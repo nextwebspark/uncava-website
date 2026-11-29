@@ -1,39 +1,54 @@
 ---
 title: Install the extension
-description: Install Uncava Capture in Chrome, connect it to your Uncava account, and capture a company or an executive from the page you are reading.
+description: Install Uncava Capture in Chrome, open its side panel, and connect it to your Uncava account so you can file LinkedIn profiles and companies into a position.
+keywords:
+  - Chrome extension
+  - browser plugin
+  - LinkedIn plugin
+  - Uncava Capture
+  - connect extension
 sidebar:
   order: 1
-lastUpdated: 2026-09-14
+lastUpdated: 2026-11-29
 ---
 
-Uncava Capture is a Chrome extension. It files a company or an executive from the page you are reading straight into one of your mandates, without copying and pasting between tabs.
+Uncava Capture is a Chrome extension. It files the LinkedIn profile or company page you are reading straight into one of your positions, without copying and pasting between tabs.
 
 :::note[Before you start]
-You need a Lead or Researcher seat on the mandate you want to capture into, and Google Chrome [supported Chrome versions].
+You need Google Chrome, an Uncava account, and a place on the team of the position you want to capture into.
 :::
 
 ## Install
 
-1. **Open the Chrome Web Store listing**
-   Go to [Chrome Web Store link] and select **Add to Chrome**.
-2. **Pin the extension**
-   Open Chrome’s extensions menu and pin **Uncava Capture** so it stays in your toolbar.
-3. **Connect your account**
-   Open the extension and connect it to your Uncava account. [Describe the connection screen and what the user approves.]
+1. **Get the extension**
+   Open [Chrome Web Store link] and choose **Add to Chrome**. Uncava support can also give you the link.
+2. **Pin it**
+   Open Chrome’s extensions menu and pin **Uncava Capture**, so it stays in your toolbar.
+3. **Open the side panel**
+   Select the toolbar icon, or press **Alt+Shift+L** (**⌥⇧L** on a Mac).
 
-## Capture a company or an executive
+## Connect your account
 
-1. **Open the page you are researching**
-   [List the kinds of pages the extension reads.]
-2. **Open Uncava Capture**
-   The extension shows what it found on the page — a company, or an executive and their company.
-3. **Choose the mandate**
-   Pick the mandate to capture into.
-4. **Add to mandate**
-   The company or executive appears in the mandate’s **Companies** pages, marked as captured.
+1. **Choose Open Uncava**
+   The side panel shows **Not connected**. Choose **Open Uncava**.
+2. **Sign in, if asked**
+   A tab opens on Uncava. Sign in if you are not already.
+3. **Let it pair**
+   The extension connects on its own. You will see “Uncava Capture is connected” and can close the tab.
+
+![The extension's connect screen in Uncava](../../../../assets/docs/capture/connect.webp)
+_Connecting Uncava Capture: open Uncava, and the extension pairs on its own._
+
+:::tip[Where to find the connection]
+The extension appears in Settings → **Security** among your active sessions, as **Uncava Capture**. End it there, or from the extension’s own settings.
+:::
 
 ## Troubleshooting
 
-[Common problems and their fixes, once known.]
+| You see                    | What to do                                                                                   |
+| -------------------------- | -------------------------------------------------------------------------------------------- |
+| **Extension not detected** | Check the extension is installed and switched on at `chrome://extensions`, then **Recheck**. |
+| **Too many attempts**      | Wait a few minutes and try again.                                                            |
+| It reads LinkedIn only     | The extension works on LinkedIn profile and company pages. Add anything else in Uncava.      |
 
-Captured something by mistake? Remove it from the mandate’s **Companies** page like any other row.
+Next: [Capture from LinkedIn](/docs/capture/capture-from-linkedin).

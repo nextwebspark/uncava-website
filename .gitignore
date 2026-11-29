@@ -24,3 +24,4 @@ coverage/
 .idea/
 .vscode/*
 !.vscode/extensions.json
+scripts/docs-screens/seed-output.json

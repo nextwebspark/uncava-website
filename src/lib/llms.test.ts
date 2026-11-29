@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   absolutizeLinks,
+  describeScreens,
   markdownPathFor,
   renderLlmsFull,
   renderLlmsIndex,
@@ -33,6 +34,27 @@ describe('markdownPathFor', () => {
       '/docs/getting-started/introduction.md',
     );
     expect(markdownPathFor('/blog/a-post/')).toBe('/blog/a-post.md');
+  });
+});
+
+describe('describeScreens', () => {
+  it('replaces a screenshot with its alt text and a walkthrough with its label', () => {
+    const body = [
+      '![The Strategy screen](../../../../assets/docs/companies/strategy.webp)',
+      '<video controls aria-label="Filing companies from Strategy" poster="/docs-media/a.webp">',
+      '  <source src="/docs-media/a.mp4" type="video/mp4" />',
+      '</video>',
+    ].join('\n');
+
+    expect(describeScreens(body)).toBe(
+      '[Screen: The Strategy screen]\n[Walkthrough: Filing companies from Strategy]',
+    );
+  });
+
+  it('leaves remote images and ordinary links alone', () => {
+    const body = '![Logo](https://uncava.com/logo.png) and [a link](/docs/x)';
+
+    expect(describeScreens(body)).toBe(body);
   });
 });
 

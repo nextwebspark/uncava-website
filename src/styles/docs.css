@@ -217,6 +217,39 @@ starlight-toc a[aria-current='true'] {
   overflow-x: auto;
 }
 
+/*
+ * Screens: a Markdown image and its italic caption share one paragraph, so the paragraph is the
+ * figure. A walkthrough is a <figure> of its own, written as HTML in the page.
+ */
+.sl-markdown-content p:has(> img) {
+  margin-block: 1.75rem;
+}
+
+.sl-markdown-content p > img,
+.sl-markdown-content .walkthrough video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 12px;
+  box-shadow: var(--shadow-window);
+  background: var(--sl-color-gray-7, var(--sl-color-gray-6));
+}
+
+.sl-markdown-content p:has(> img) > em,
+.sl-markdown-content .walkthrough figcaption {
+  display: block;
+  margin-top: 0.625rem;
+  font-size: 0.875rem;
+  font-style: normal;
+  line-height: 1.5;
+  color: var(--sl-color-gray-3);
+}
+
+.sl-markdown-content .walkthrough {
+  margin-block: 1.75rem;
+}
+
 /* Asides: note is the design's accent "Before you start", caution its signal "taken as written". */
 .starlight-aside {
   border-radius: 12px;
