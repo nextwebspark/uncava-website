@@ -68,6 +68,7 @@ export default defineConfig({
         { label: 'Capture extension', items: [{ autogenerate: { directory: 'docs/capture' } }] },
         { label: 'Privacy and data', items: [{ autogenerate: { directory: 'docs/privacy' } }] },
         { label: 'Help', items: [{ autogenerate: { directory: 'docs/help' } }] },
+        { label: 'Developers', items: [{ autogenerate: { directory: 'docs/developers' } }] },
       ],
     }),
     sitemap({
