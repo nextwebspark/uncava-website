@@ -11,7 +11,9 @@ every person. Never point these scripts at a real workspace.
 ## Run
 
 1. Start the app from a checkout of `nextwebspark/app-lightmove` on the `e2e` profile with the `log`
-   email provider (its `e2e/stack/up.sh` does this; the Postgres it expects is on port 55432).
+   email provider (its `e2e/stack/up.sh` does this; the Postgres it expects is on port 55432). Add
+   `EMAIL_MX_CHECK=false` to the API's environment: every address here is on the reserved `.example`
+   domain, which receives no mail.
 2. Load the universe as the app's database role, then restart the API so Strategy's counts read it:
 
    ```bash
@@ -22,13 +24,13 @@ every person. Never point these scripts at a real workspace.
    (`API_LOG=…/api.log`) and writes the logins and ids to `seed-output.json` (gitignored):
 
    ```bash
-   node scripts/docs-screens/seed.mjs
+   API_LOG=../app-lightmove/e2e/results/current/api.log node scripts/docs-screens/seed.mjs
    ```
 
 4. Capture every screen and walkthrough:
 
    ```bash
-   node scripts/docs-screens/capture.mjs
+   API_LOG=../app-lightmove/e2e/results/current/api.log node scripts/docs-screens/capture.mjs
    ```
 
    `capture.mjs --only reports` captures one group. Screens the local stack cannot produce — AI
