@@ -11,7 +11,9 @@
         "http://localhost/pricing.html",
         "http://localhost/about.html",
         "http://localhost/security.html",
-        "http://localhost/docs/companies/import-a-spreadsheet.html"
+        "http://localhost/docs/companies/import-a-spreadsheet.html",
+        "http://localhost/docs/companies/filter-the-market.html",
+        "http://localhost/docs/developers/api-executives.html"
       ],
       "numberOfRuns": 3,
       "settings": {

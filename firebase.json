@@ -10,6 +10,11 @@
         "source": "/docs",
         "destination": "/docs/getting-started/introduction",
         "type": 301
+      },
+      {
+        "source": "/docs/getting-started/your-first-mandate",
+        "destination": "/docs/getting-started/your-first-position",
+        "type": 301
       }
     ],
     "headers": [
@@ -75,6 +80,10 @@
             "value": "cross-origin"
           }
         ]
+      },
+      {
+        "source": "/docs-media/**",
+        "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
       },
       {
         "source": "/og-image.png",

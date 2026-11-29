@@ -9,3 +9,8 @@ public/admin/index.html
 functions/lib/
 functions/node_modules/
 functions/package-lock.json
+
+# Written by scripts/sync-developer-contracts.mjs from the OpenAPI document; a test checks they match it.
+src/content/docs/docs/developers/api-*.md
+public/docs/developers/openapi.json
+src/data/developers/mcp-tools.json

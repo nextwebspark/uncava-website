@@ -7,6 +7,7 @@ import {
   organization,
   serializeJsonLd,
   softwareApplication,
+  techArticle,
   webSite,
 } from './jsonld';
 
@@ -123,5 +124,35 @@ describe('serializeJsonLd', () => {
 
     expect(json).not.toContain('</script>');
     expect(JSON.parse(json)['@graph'][0].name).toBe('</script><script>alert(1)</script>');
+  });
+});
+
+describe('techArticle', () => {
+  const input = {
+    title: 'Create a position',
+    description: 'Open a new position in Uncava.',
+    path: '/docs/positions/create-a-position',
+    imagePath: '/og/docs/positions/create-a-position.png',
+    section: 'Positions',
+    keywords: ['new search', 'mandate'],
+  };
+
+  it('dates a docs page by its last update and names what it is about', () => {
+    const article = techArticle({ ...input, updatedAt: new Date('2026-11-29') });
+
+    expect(article).toMatchObject({
+      '@type': 'TechArticle',
+      url: 'https://uncava.com/docs/positions/create-a-position',
+      dateModified: '2026-11-29T00:00:00.000Z',
+      keywords: 'new search, mandate',
+      about: { '@type': 'SoftwareApplication', name: 'Uncava' },
+    });
+  });
+
+  it('claims no date or keywords the page does not have', () => {
+    const article = techArticle({ ...input, keywords: [] });
+
+    expect(article).not.toHaveProperty('dateModified');
+    expect(article).not.toHaveProperty('keywords');
   });
 });
