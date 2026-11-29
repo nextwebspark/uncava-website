@@ -9,7 +9,7 @@
 // Postgres reachable as a superuser (PG_URL); universe.sql loaded. Re-runnable: everything is looked up
 // before it is created, so a second run tops up what is missing rather than duplicating it.
 import { execFileSync } from 'node:child_process';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -141,22 +141,36 @@ const sqlRows = (query) =>
 const quote = (value) => `'${String(value).replaceAll("'", "''")}'`;
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-/** The newest emailed link of a kind to an address, the way e2e/api/lib.sh `link_for` reads it. */
+function lastTokenIn(log, address, kind) {
+  let mine = false;
+  let token = null;
+  for (const line of log.split('\n')) {
+    if (line.includes('To:')) {
+      mine = line.includes(address);
+      continue;
+    }
+    const match = mine && line.match(new RegExp(`/auth/${kind}\\?token=([A-Za-z0-9_%.~-]+)`));
+    if (match) token = match[1];
+  }
+  return token;
+}
+
+const LOG_OFFSET = existsSync(API_LOG) ? statSync(API_LOG).size : 0;
+
+/**
+ * The newest emailed link of a kind to an address, the way e2e/api/lib.sh `link_for` reads it. One printed since
+ * this run began wins, so a token from an earlier database in the same log is never replayed; an invitation sent
+ * by an earlier run is found in the whole log.
+ */
 async function emailedToken(address, kind) {
   for (let attempt = 0; attempt < 50; attempt++) {
-    let mine = false;
-    let token = null;
-    for (const line of readFileSync(API_LOG, 'utf8').split('\n')) {
-      if (line.includes('To:')) {
-        mine = line.includes(address);
-        continue;
-      }
-      const match = mine && line.match(new RegExp(`/auth/${kind}\\?token=([A-Za-z0-9_%.~-]+)`));
-      if (match) token = match[1];
-    }
+    const log = readFileSync(API_LOG);
+    const token = lastTokenIn(log.subarray(LOG_OFFSET).toString('utf8'), address, kind);
     if (token) return token;
     await sleep(200);
   }
+  const token = lastTokenIn(readFileSync(API_LOG, 'utf8'), address, kind);
+  if (token) return token;
   throw new Error(`No ${kind} link for ${address} in ${API_LOG}`);
 }
 
@@ -191,11 +205,11 @@ const as = async (key) => {
   };
 };
 
-const step = (label) => console.log(`\n== ${label}`);
+const step = (label) => console.warn(`\n== ${label}`);
 const skipped = [];
 const skip = (item, why) => {
   skipped.push({ item, why });
-  console.log(`  SKIP ${item}: ${why}`);
+  console.warn(`  SKIP ${item}: ${why}`);
 };
 
 // ---------------------------------------------------------------------------------------------- people
@@ -226,7 +240,7 @@ async function seedWorkspace() {
   }
   const admin = await as('eleanor');
   me = await admin.get('/auth/me');
-  console.log(`  workspace ${me.workspaces[0].id}`);
+  console.warn(`  workspace ${me.workspaces[0].id}`);
   return me;
 }
 
@@ -254,7 +268,7 @@ async function seedStaff() {
         password: PASSWORD,
         termsAccepted: true,
       });
-      console.log(`  ${person.name} joined`);
+      console.warn(`  ${person.name} joined`);
     }
   }
   if (!pendingEmails.has(emailOf(OUTSTANDING_INVITE.local))) {
@@ -282,7 +296,7 @@ async function seedStaff() {
     if (!member) throw new Error(`No member row for ${person.name}: ${JSON.stringify(roster[0])}`);
     ids[key] = { memberId: member.id ?? member.memberId, userId: member.userId ?? member.user?.id };
   }
-  console.log(`  ${Object.keys(ids).length} staff, Tom Ashby invited`);
+  console.warn(`  ${Object.keys(ids).length} staff, Tom Ashby invited`);
   return ids;
 }
 
@@ -330,7 +344,7 @@ async function seedClients() {
         password: PASSWORD,
         termsAccepted: true,
       });
-      console.log(`  ${contact.name} accepted`);
+      console.warn(`  ${contact.name} accepted`);
     }
     if (contact.accept) {
       await (
@@ -343,7 +357,9 @@ async function seedClients() {
       });
     }
   }
-  console.log(`  ${Object.keys(clients).length} clients, ${Object.keys(contacts).length} contacts`);
+  console.warn(
+    `  ${Object.keys(clients).length} clients, ${Object.keys(contacts).length} contacts`,
+  );
   return { clients, contacts };
 }
 
@@ -581,7 +597,7 @@ function universeRow(apolloAccountId) {
 async function triageRows(session, projectId) {
   const rows = [];
   for (const status of ['inUniverse', 'shortlisted', 'declined']) {
-    const page = await session.get(`/projects/${projectId}/triage?status=${status}&size=200`);
+    const page = await session.get(`/projects/${projectId}/triage?status=${status}&size=100`);
     rows.push(...page.companies);
   }
   return rows;
@@ -808,7 +824,7 @@ const CFO_EXECUTIVES = [
     name: 'Hessa Al Mazrouei',
     at: 'docs0003',
     title: 'Group Financial Controller',
-    seniority: 'N-1',
+    seniority: 'N-2',
     gender: 'female',
     nationality: 'Emirati',
     years: 12,
@@ -933,14 +949,14 @@ const CFO_EXECUTIVES = [
   {
     name: 'Fatima Al Kuwari',
     at: 'docs0011',
-    title: 'VP Finance',
-    seniority: 'N-1',
+    title: 'Chief Financial Officer',
+    seniority: 'C-Suite',
     gender: 'female',
     nationality: 'Qatari',
-    years: 14,
+    years: 17,
     status: 'callArranged',
     by: 'sofia',
-    base: 1_050_000,
+    base: 1_300_000,
     bonus: 260_000,
     phone: '+974 5512 8834',
     tags: [],
@@ -1007,13 +1023,13 @@ const CFO_EXECUTIVES = [
   {
     name: 'Ritu Sharma',
     at: 'docs0027',
-    title: 'Group Treasurer',
-    seniority: 'N-1',
+    title: 'Chief Financial Officer',
+    seniority: 'C-Suite',
     gender: 'female',
-    years: 13,
+    years: 18,
     status: 'identified',
     by: 'daniel',
-    base: 900_000,
+    base: 1_150_000,
     tags: [],
     board: false,
   },
@@ -1175,7 +1191,7 @@ const COO_EXECUTIVES = [
   },
 ];
 
-function executivePayload(exec, triageCompanyId, company) {
+function executivePayload(exec, triageCompanyId, company, boardKey) {
   const [first, ...rest] = exec.name
     .toLowerCase()
     .normalize('NFD')
@@ -1214,8 +1230,16 @@ function executivePayload(exec, triageCompanyId, company) {
         : []),
     ],
     career: (exec.career ?? [[company.name, exec.title, '2020 – present']]).map(
-      ([c, t, period]) => ({ company: c, title: t, period, location: company.city }),
+      ([employer, title, period], index) => ({
+        company: employer,
+        title,
+        period,
+        location: index === 0 ? company.city : undefined,
+      }),
     ),
+    summary: exec.summary,
+    customFields:
+      boardKey && exec.board !== undefined ? { [boardKey]: exec.board ? 'yes' : 'no' } : undefined,
   };
   if (exec.base) {
     payload.compensation = {
@@ -1223,7 +1247,7 @@ function executivePayload(exec, triageCompanyId, company) {
       baseSalary: exec.base,
       bonus: exec.bonus,
       noticePeriod: exec.seniority === 'C-Suite' ? '6 months' : '3 months',
-      allowanceLines: [{ label: 'Housing', amount: Math.round((exec.base * 0.25) / 1000) * 1000 }],
+      allowanceLines: [{ label: 'Housing', amount: Math.round((exec.base * 0.2) / 1000) * 1000 }],
       longTermIncentiveTypes: exec.seniority === 'C-Suite' ? ['rsus'] : undefined,
       expectations: exec.expect
         ? {
@@ -1237,42 +1261,44 @@ function executivePayload(exec, triageCompanyId, company) {
   return payload;
 }
 
-async function seedExecutives(projectId, companyIds, executives) {
+async function seedExecutives(projectId, companyIds, executives, boardKey) {
   const admin = await as('eleanor');
-  const reasons = await admin.get(`/projects/${projectId}/candidates/exit-reasons`);
-  const reasonList = reasons.reasons ?? reasons.exitReasons ?? reasons;
-  const held = new Map(
-    (await admin.get(`/projects/${projectId}/candidates?size=200`)).candidates.map((c) => [
-      c.fullName,
-      c,
-    ]),
+  const { stages } = await admin.get('/workspace/pipeline');
+  const statusIds = new Map(
+    stages.flatMap((stage) => stage.statuses.map((status) => [status.key, status.id])),
   );
+  const { reasons } = await admin.get('/workspace/pipeline/reasons');
+  const reasonFor = (statusKey, label) =>
+    reasons.find((r) => r.label === label && r.statusIds.includes(statusIds.get(statusKey)));
+
+  const listed = await admin.get(`/projects/${projectId}/candidates?size=100`);
+  const held = new Map(listed.candidates.map((c) => [c.fullName, c]));
   const created = {};
   for (const exec of executives) {
     let row = held.get(exec.name);
     if (!row) {
-      const companyKey = exec.at.startsWith('typed:') ? exec.at.slice(6) : exec.at;
-      const company = exec.at.startsWith('typed:')
+      const typed = exec.at.startsWith('typed:');
+      const companyKey = typed ? exec.at.slice(6) : exec.at;
+      const company = typed
         ? {
             name: companyKey,
             city: 'Dubai',
             country: UAE,
-            domain: `${slug(companyKey).replace(/-/g, '')}.example`,
+            domain: `${slug(companyKey).replaceAll('-', '')}.example`,
           }
         : universeRow(exec.at);
       const session = await as(exec.by);
       row = await session.post(
         `/projects/${projectId}/candidates`,
-        executivePayload(exec, companyIds[companyKey], company),
+        executivePayload(exec, companyIds[companyKey], company, boardKey),
       );
     }
     if (row.status !== exec.status) {
-      const reason = exec.exit && findReason(reasonList, exec.exit);
+      const reason = exec.exit ? reasonFor(exec.status, exec.exit) : undefined;
       if (exec.exit && !reason)
-        skip(`exit reason "${exec.exit}"`, 'not in the workspace catalogue');
-      row = await (
-        await as(exec.by)
-      ).patch(`/projects/${projectId}/candidates/${row.id}`, {
+        skip(`exit reason "${exec.exit}" on ${exec.name}`, `not offered for ${exec.status}`);
+      const session = await as(exec.by);
+      row = await session.patch(`/projects/${projectId}/candidates/${row.id}`, {
         status: exec.status,
         reasonId: reason?.id,
         note: reason ? exec.exitNote : undefined,
@@ -1283,17 +1309,747 @@ async function seedExecutives(projectId, companyIds, executives) {
   return created;
 }
 
-function findReason(catalogue, label) {
-  const all = [];
-  const walk = (node) => {
-    if (Array.isArray(node)) node.forEach(walk);
-    else if (node && typeof node === 'object') {
-      if (node.id && node.label) all.push(node);
-      Object.values(node).forEach(walk);
+async function findOrDefineColumn(session, projectId, definition) {
+  const { columns } = await session.get(`/projects/${projectId}/custom-columns`);
+  return (
+    columns.find((c) => c.target === definition.target && c.label === definition.label) ??
+    session.post(`/projects/${projectId}/custom-columns`, definition)
+  );
+}
+
+// ---------------------------------------------------------------------------------------------- the record
+
+const TAGS = [
+  { label: 'Ex-Big Four', colour: 'accent' },
+  { label: 'Open to relocate', colour: 'green' },
+  { label: 'Board-ready', colour: 'violet' },
+];
+
+async function seedPersonRecord(projectId, people, staff) {
+  step('Tags, owners and client visibility');
+  const eleanor = await as('eleanor');
+  const tagsHeld = await eleanor.get('/candidate-tags');
+  const tagList = tagsHeld.tags ?? tagsHeld;
+  const tagIds = {};
+  for (const tag of TAGS) {
+    const found =
+      tagList.find((t) => t.label === tag.label) ?? (await eleanor.post('/candidate-tags', tag));
+    tagIds[tag.label] = found.id;
+  }
+  for (const exec of CFO_EXECUTIVES) {
+    const row = people[exec.name];
+    for (const label of exec.tags ?? [])
+      await eleanor.put(`/candidates/${row.personId}/tags/${tagIds[label]}`);
+    if (exec.owner)
+      await eleanor.put(`/candidates/${row.personId}/owner`, {
+        ownerUserId: staff[exec.owner].userId,
+      });
+    if (exec.hidden && row.clientVisible !== false) {
+      await eleanor.put(`/projects/${projectId}/candidates/${row.id}/client-visibility`, {
+        clientVisible: false,
+      });
     }
+  }
+  console.warn(`  ${TAGS.length} tags, owners on ${CFO_EXECUTIVES.filter((e) => e.owner).length}`);
+  return tagIds;
+}
+
+const mention = (staffMember, ids) => `@[${staffMember.name}](user:${ids.userId})`;
+
+/** Notes, logged calls and LinkedIn messages; written only for someone who has none yet. */
+async function seedNotes(projectId, people, staff) {
+  step('Notes and logged calls');
+  const NOTES = [
+    {
+      on: 'Sarah Mitchell',
+      by: 'eleanor',
+      kind: 'meeting',
+      title: 'First meeting at the Alderwick office',
+      daysAgo: 9,
+      pin: true,
+      body: '**Strongest candidate so far.** Led the bond issue at Alderwick in 2024 and built the group reporting from scratch.\n\n- Wants a group role with board exposure\n- Open to a move within the GCC\n- Expects around AED 1.8m base',
+    },
+    {
+      on: 'Sarah Mitchell',
+      by: 'james',
+      kind: 'general',
+      daysAgo: 3,
+      body: `Margaret asked for Sarah's view on the listing timeline before the panel. ${mention(STAFF.eleanor, staff.eleanor)} can you cover it on Thursday?`,
+    },
+    {
+      on: 'Karim Aziz',
+      by: 'sofia',
+      kind: 'call',
+      outcome: 'connected',
+      title: 'Second call',
+      daysAgo: 5,
+      body: `Keen, but wants to understand the reporting line to the family board before the client interview. ${mention(STAFF.eleanor, staff.eleanor)} worth a word from you.`,
+    },
+    {
+      on: 'Karim Aziz',
+      by: 'eleanor',
+      kind: 'meeting',
+      title: 'Assessment interview',
+      daysAgo: 2,
+      body: 'Excellent on treasury and capital markets; has refinanced twice in a rising-rate market. Recommending him to Halden.',
+    },
+    {
+      on: 'Daniel Weber',
+      by: 'james',
+      kind: 'meeting',
+      title: 'Presented to Halden',
+      daysAgo: 4,
+      body: 'Walked Margaret Lindqvist through the candidate report. Feedback promised by the end of next week.',
+    },
+    {
+      on: 'Nadia Haddad',
+      by: 'sofia',
+      kind: 'general',
+      daysAgo: 6,
+      body: 'Interview set for Tuesday at 10:00 with Eleanor and James. Nadia would need a 3-month notice buy-out.',
+    },
+    {
+      on: 'Priya Raman',
+      by: 'eleanor',
+      kind: 'general',
+      daysAgo: 1,
+      body: `References requested from two former CEOs; the first came back very positive. ${mention(STAFF.james, staff.james)} please chase the second.`,
+    },
+    {
+      on: 'Lina Saab',
+      by: 'daniel',
+      kind: 'call',
+      outcome: 'connected',
+      title: 'Screening call',
+      daysAgo: 7,
+      body: 'Good technical depth in FP&A; less exposure to treasury. Worth a screening interview.',
+    },
+    {
+      on: 'Faisal Al Mansoori',
+      by: 'sofia',
+      kind: 'call',
+      outcome: 'no_answer',
+      daysAgo: 2,
+      body: '',
+    },
+    {
+      on: 'Faisal Al Mansoori',
+      by: 'sofia',
+      kind: 'linkedin',
+      title: 'InMail sent',
+      daysAgo: 4,
+      body: 'Sent a short note about a confidential CFO role with a consumer group in Dubai.',
+    },
+    {
+      on: 'Wei Chen',
+      by: 'sofia',
+      kind: 'call',
+      outcome: 'connected',
+      daysAgo: 1,
+      body: 'Interested. Call with Eleanor booked for Wednesday at 16:00.',
+    },
+    {
+      on: 'Fatima Al Kuwari',
+      by: 'sofia',
+      kind: 'linkedin',
+      title: 'Replied on LinkedIn',
+      daysAgo: 3,
+      body: 'Happy to talk; prefers a call after 18:00 Doha time.',
+    },
+    {
+      on: 'Saeed Al Ketbi',
+      by: 'sofia',
+      kind: 'call',
+      outcome: 'connected',
+      daysAgo: 6,
+      body: 'Confirming interest after he speaks to his family about a move to Dubai.',
+    },
+    {
+      on: "Joseph D'Souza",
+      by: 'sofia',
+      kind: 'call',
+      outcome: 'voicemail',
+      daysAgo: 1,
+      body: 'Left a voicemail.',
+    },
+    {
+      on: 'Vikram Menon',
+      by: 'sofia',
+      kind: 'linkedin',
+      title: 'Connection request',
+      daysAgo: 5,
+      body: 'Connected; sent a message asking for 15 minutes next week.',
+    },
+    {
+      on: 'Omar Khalil',
+      by: 'sofia',
+      kind: 'call',
+      outcome: 'connected',
+      daysAgo: 12,
+      body: 'Not interested at this level: his package is already above the band.',
+    },
+    {
+      on: 'Abdullah Al Qahtani',
+      by: 'daniel',
+      kind: 'general',
+      daysAgo: 8,
+      body: 'Ten years at Al Noor; known to the Halden chairman. Check for conflicts before any approach.',
+    },
+  ];
+  let written = 0;
+  const held = new Map();
+  for (const note of NOTES) {
+    const row = people[note.on];
+    const session = await as(note.by);
+    const path = `/projects/${projectId}/candidates/${row.id}/notes`;
+    if (!held.has(note.on)) held.set(note.on, await session.get(path));
+    const existing = held.get(note.on);
+    const list = existing.notes ?? existing;
+    if (list.some((n) => (n.body ?? '').startsWith(note.body.slice(0, 30)) && n.kind === note.kind))
+      continue;
+    const saved = await session.post(path, {
+      kind: note.kind,
+      body: note.body,
+      format: 'markdown',
+      title: note.title,
+      outcome: note.outcome,
+      occurredAt: note.kind === 'general' ? undefined : at(-note.daysAgo, 10),
+    });
+    if (note.pin) await session.patch(`${path}/${saved.id}/pin`, { pinned: true });
+    note.id = saved.id;
+    written++;
+  }
+  console.warn(`  ${written} notes written (${NOTES.length} in the set)`);
+  return NOTES;
+}
+
+async function seedTasks(projectId, people, staff) {
+  step('Tasks');
+  const TASKS = [
+    {
+      on: 'Sarah Mitchell',
+      by: 'james',
+      to: 'eleanor',
+      kind: 'email',
+      title: 'Send Sarah the Halden brief',
+      due: at(-2, 9),
+    },
+    {
+      on: 'Karim Aziz',
+      by: 'sofia',
+      to: 'eleanor',
+      kind: 'meeting',
+      title: 'Prepare Karim for the client interview',
+      due: at(0, 14),
+    },
+    {
+      on: 'Priya Raman',
+      by: 'eleanor',
+      to: 'eleanor',
+      kind: 'follow_up',
+      title: 'Chase the second reference',
+      due: at(3, 9),
+    },
+    {
+      on: 'Daniel Weber',
+      by: 'eleanor',
+      to: 'james',
+      kind: 'follow_up',
+      title: "Get Margaret's feedback on Daniel",
+      due: at(1, 11),
+    },
+    {
+      on: 'Wei Chen',
+      by: 'eleanor',
+      to: 'sofia',
+      kind: 'call',
+      title: 'Call Wei Chen',
+      due: at(0, 12),
+    },
+    {
+      on: 'Faisal Al Mansoori',
+      by: 'sofia',
+      to: 'sofia',
+      kind: 'call',
+      title: 'Try Faisal again',
+      due: at(-1, 8),
+    },
+    {
+      on: 'Nadia Haddad',
+      by: 'eleanor',
+      to: 'sofia',
+      kind: 'todo',
+      title: "Write up Nadia's interview",
+      due: at(-3, 15),
+    },
+    {
+      on: 'Abdullah Al Qahtani',
+      by: 'eleanor',
+      to: 'daniel',
+      kind: 'todo',
+      title: 'Check Abdullah for conflicts',
+      due: at(5, 9),
+    },
+    {
+      on: 'Ali Hasan Juma',
+      by: 'james',
+      to: 'eleanor',
+      kind: 'meeting',
+      title: 'Book the interview with Ali',
+      due: at(2, 10),
+    },
+    {
+      on: 'Lina Saab',
+      by: 'daniel',
+      to: 'daniel',
+      kind: 'email',
+      title: 'Send Lina the screening questions',
+      due: at(-5, 9),
+      done: true,
+    },
+  ];
+  let created = 0;
+  for (const task of TASKS) {
+    const row = people[task.on];
+    const session = await as(task.by);
+    const path = `/projects/${projectId}/candidates/${row.id}/tasks`;
+    const { open, done } = await session.get(path);
+    if ([...open, ...done].some((t) => t.title === task.title)) continue;
+    const saved = await session.post(path, {
+      title: task.title,
+      kind: task.kind,
+      assigneeUserId: staff[task.to].userId,
+      dueAt: task.due,
+    });
+    if (task.done) await session.patch(`/tasks/${saved.id}`, { status: 'done' });
+    created++;
+  }
+  console.warn(`  ${created} tasks created (${TASKS.length} in the set)`);
+}
+
+const SCORECARDS = [
+  {
+    on: 'Sarah Mitchell',
+    reviewed: true,
+    technical: [8, 9, 8, 7],
+    behavioural: [9, 8, 8, 7],
+    report: {
+      careerSummary:
+        'Twenty-two years in finance, the last six as CFO of Alderwick Dairy, where she built group reporting, led the 2024 bond issue and took the business through a five-country expansion.',
+      coreValue:
+        'Has already done most of what Halden needs for a listing: IFRS group reporting, an audit committee that trusts her, and a credible story with lenders.',
+      concerns:
+        'Has not yet run tax across more than five jurisdictions; would lean on the Head of Tax early.',
+      workingStyle: 'Calm, structured and direct. Builds a strong second line and delegates well.',
+      motivation: 'Wants a bigger platform and a seat at the board table; the listing is the draw.',
+    },
+  },
+  {
+    on: 'Karim Aziz',
+    reviewed: true,
+    technical: [9, 8, 9, 8],
+    behavioural: [8, 9, 7, 8],
+    report: {
+      careerSummary:
+        'CFO of Sahara Dairy Group since 2018, before that VP Finance at Crescent Food Industries; began his career in audit.',
+      coreValue:
+        'Deep treasury and capital-markets experience, two refinancings and a carve-out; trusted by family shareholders.',
+      concerns:
+        'His team at Sahara is smaller than Halden’s; would need to build a deputy quickly.',
+      workingStyle: 'Analytical, persuasive with boards, hands-on in a crisis.',
+      motivation: 'Wants a multi-country group and the step towards a listing.',
+    },
+  },
+  { on: 'Priya Raman', reviewed: true, technical: [7, 9, 6, 6], behavioural: [7, 7, 8, 7] },
+  { on: 'Daniel Weber', technical: [8, 7, 8, 9], behavioural: [8, 8, 6, 8] },
+  { on: 'Nadia Haddad', technical: [7, 8, 6, 5], behavioural: [8, 6, 7, 7] },
+  { on: 'Lina Saab', technical: [6, 7, 5, 5], behavioural: [7, 6, 6, 6] },
+  { on: 'Ali Hasan Juma', technical: [7, 6, 7, 6], behavioural: [6, 7, 6, 6] },
+];
+const EVIDENCE = {
+  high: 'Clear, specific examples at group level, with numbers and outcomes.',
+  mid: 'Solid experience, though at divisional rather than group scale.',
+  low: 'Limited direct exposure; would need support in the first year.',
+};
+const evidenceFor = (score) =>
+  score >= 8 ? EVIDENCE.high : score >= 6 ? EVIDENCE.mid : EVIDENCE.low;
+
+async function seedAssessments(projectId, people) {
+  step('Assessments');
+  const eleanor = await as('eleanor');
+  const { assessment } = await eleanor.get(`/projects/${projectId}/position`);
+  let saved = 0;
+  for (const card of SCORECARDS) {
+    const path = `/projects/${projectId}/candidates/${people[card.on].id}/assessment`;
+    const current = await eleanor.get(path);
+    if (current.scoredCount > 0) continue;
+    const scores = [
+      ...assessment.technical.map((c, i) => ({
+        panel: 'technical',
+        name: c.name,
+        score: card.technical[i],
+        evidence: evidenceFor(card.technical[i]),
+      })),
+      ...assessment.behavioural.map((c, i) => ({
+        panel: 'behavioural',
+        name: c.name,
+        score: card.behavioural[i],
+        evidence: evidenceFor(card.behavioural[i]),
+      })),
+    ];
+    await eleanor.put(path, {
+      version: current.version ?? null,
+      scores,
+      report: card.report ?? {},
+      markReviewed: Boolean(card.reviewed),
+    });
+    saved++;
+  }
+  console.warn(`  ${saved} scorecards saved (${SCORECARDS.length} in the set)`);
+}
+
+/** A one-page PDF of plain text: enough for the documents panel to list, preview and download. */
+function textPdf(lines) {
+  const escape = (text) => text.replace(/[\\()]/g, (c) => `\\${c}`);
+  const content = [
+    'BT',
+    '/F1 11 Tf',
+    '14 TL',
+    '56 780 Td',
+    ...lines.map((line) => `(${escape(line)}) '`),
+    'ET',
+  ].join('\n');
+  const objects = [
+    '<< /Type /Catalog /Pages 2 0 R >>',
+    '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+    '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>',
+    `<< /Length ${Buffer.byteLength(content)} >>\nstream\n${content}\nendstream`,
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
+  ];
+  let pdf = '%PDF-1.4\n';
+  const offsets = objects.map((body, i) => {
+    const offset = Buffer.byteLength(pdf);
+    pdf += `${i + 1} 0 obj\n${body}\nendobj\n`;
+    return offset;
+  });
+  const xref = Buffer.byteLength(pdf);
+  pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
+  pdf += offsets.map((o) => `${String(o).padStart(10, '0')} 00000 n \n`).join('');
+  pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
+  return Buffer.from(pdf);
+}
+
+async function seedDocuments(projectId, people) {
+  step('CVs');
+  const eleanor = await as('eleanor');
+  let uploaded = 0;
+  for (const name of ['Sarah Mitchell', 'Karim Aziz']) {
+    const exec = CFO_EXECUTIVES.find((e) => e.name === name);
+    const path = `/projects/${projectId}/candidates/${people[name].id}/documents`;
+    const existing = await eleanor.get(path);
+    if ((existing.documents ?? existing).length) continue;
+    const lines = [
+      name,
+      `${exec.title}, ${exec.career[0][0]}`,
+      '',
+      'Career',
+      ...exec.career.map(([company, title, period]) => `${period}   ${title}, ${company}`),
+      '',
+      'Education',
+      'MBA, finance',
+      'Chartered accountant',
+      '',
+      'This CV is fictional sample data.',
+    ];
+    const form = new FormData();
+    form.append(
+      'file',
+      new Blob([textPdf(lines)], { type: 'application/pdf' }),
+      `${slug(name)}-cv.pdf`,
+    );
+    form.append('category', 'cv');
+    await eleanor.upload(path, form);
+    uploaded++;
+  }
+  console.warn(`  ${uploaded} CVs uploaded`);
+}
+
+async function seedCompanyNotes(projectId, companies) {
+  step('Company notes');
+  const NOTES = [
+    {
+      at: 'docs0003',
+      by: 'eleanor',
+      kind: 'general',
+      body: 'Family-controlled; the CFO reports to the chairman as well as the CEO. Two strong finance leaders here.',
+    },
+    {
+      at: 'docs0018',
+      by: 'sofia',
+      kind: 'call',
+      body: 'Spoke to the HR director: the finance team is being restructured in Q1, so people may be open to a move.',
+    },
+    {
+      at: 'docs0005',
+      by: 'daniel',
+      kind: 'general',
+      body: 'Recent refinancing led by the CFO; treasury team of six in Riyadh.',
+    },
+  ];
+  let written = 0;
+  for (const note of NOTES) {
+    const session = await as(note.by);
+    const path = `/projects/${projectId}/triage/${companies[note.at]}/notes`;
+    const existing = await session.get(path);
+    if ((existing.notes ?? existing).some((n) => n.body === note.body)) continue;
+    await session.post(path, { kind: note.kind, body: note.body, format: 'plain' });
+    written++;
+  }
+  console.warn(`  ${written} company notes`);
+}
+
+async function seedSavedSearches(projectId) {
+  step('Saved Strategy searches');
+  const eleanor = await as('eleanor');
+  const SEARCHES = [
+    {
+      name: 'Dairy and food producers, GCC',
+      visibility: 'PRIVATE',
+      filter: { industries: ['dairy', 'food production'], countries: [], employeeRange: null },
+    },
+    {
+      name: 'UAE & KSA consumer goods, 3,000+ staff',
+      visibility: 'SHARED',
+      filter: {
+        industries: ['consumer goods', 'food & beverages', 'food production', 'dairy'],
+        countries: ['United Arab Emirates', 'Saudi Arabia'],
+        employeeRange: { min: 3000, max: null },
+      },
+    },
+  ];
+  const { searches } = await eleanor.get(`/projects/${projectId}/strategy`);
+  for (const search of SEARCHES) {
+    const filter = {
+      keywords: [],
+      marketSegments: [],
+      employeeBands: [],
+      revenueBands: [],
+      revenueRange: null,
+      ...search.filter,
+    };
+    await eleanor.put(`/projects/${projectId}/strategy/filter`, { filter });
+    if (!searches.some((s) => s.name === search.name)) {
+      await eleanor.post(`/projects/${projectId}/strategy/searches`, {
+        name: search.name,
+        visibility: search.visibility,
+      });
+    }
+  }
+  // The firm's own clients are off-limits to every search it runs, as they would be in practice.
+  await eleanor.put(`/projects/${projectId}/strategy/off-limits`, {
+    apolloAccountIds: ['docs0001', 'docs0002', 'docs0015'],
+  });
+  console.warn(`  ${SEARCHES.length} searches, clients off-limits`);
+}
+
+async function seedDashboards(projectId) {
+  step('Dashboards');
+  const eleanor = await as('eleanor');
+  const DASHBOARDS = [
+    {
+      base: '/dashboards',
+      name: 'Partner overview',
+      shared: true,
+      widgets: [
+        { queryId: 'openPositions', layout: { x: 0, y: 0, w: 3, h: 3 } },
+        { queryId: 'executivesEngaged', layout: { x: 3, y: 0, w: 3, h: 3 } },
+        { queryId: 'positionsOffTrack', layout: { x: 6, y: 0, w: 3, h: 3 } },
+        { queryId: 'pipelineByStage', layout: { x: 0, y: 3, w: 6, h: 7 } },
+        { queryId: 'executivesPerMember', layout: { x: 6, y: 3, w: 6, h: 7 } },
+      ],
+    },
+    {
+      base: `/projects/${projectId}/dashboards`,
+      name: 'CFO search: weekly review',
+      shared: true,
+      widgets: [
+        { queryId: 'companiesMapped', layout: { x: 0, y: 0, w: 3, h: 3 } },
+        { queryId: 'executivesIdentified', layout: { x: 3, y: 0, w: 3, h: 3 } },
+        { queryId: 'daysSinceLastExecutive', layout: { x: 6, y: 0, w: 3, h: 3 } },
+        { queryId: 'executivesBy', layout: { x: 0, y: 3, w: 6, h: 7 } },
+        { queryId: 'executivesPerResearcher', layout: { x: 6, y: 3, w: 6, h: 7 } },
+      ],
+    },
+  ];
+  const ids = {};
+  for (const dashboard of DASHBOARDS) {
+    const library = await eleanor.get(`${dashboard.base}/library`);
+    const queries = new Map((library.queries ?? library).map((q) => [q.id, q]));
+    const widgets = [];
+    for (const widget of dashboard.widgets) {
+      const query = queries.get(widget.queryId);
+      if (!query) {
+        skip(`chart ${widget.queryId}`, `not in the ${dashboard.base} library`);
+        continue;
+      }
+      widgets.push({
+        queryId: widget.queryId,
+        chart: query.defaultChart,
+        options: {},
+        layout: widget.layout,
+      });
+    }
+    const listed = await eleanor.get(dashboard.base);
+    const existing = (listed.dashboards ?? listed).find((d) => d.name === dashboard.name);
+    const body = {
+      name: dashboard.name,
+      shared: dashboard.shared,
+      widgets,
+      version: existing?.version ?? null,
+    };
+    const saved = existing
+      ? await eleanor.put(`${dashboard.base}/${existing.id}`, body)
+      : await eleanor.post(dashboard.base, body);
+    ids[dashboard.name] = saved.id;
+  }
+  console.warn(`  ${Object.keys(ids).length} dashboards`);
+  return ids;
+}
+
+async function seedEmailSettings() {
+  step('Email templates and signature');
+  const TEMPLATES = [
+    {
+      by: 'eleanor',
+      name: 'First approach: confidential role',
+      shared: true,
+      subject: 'A confidential {{positionTitle}} role',
+      body: 'Dear {{firstName}},\n\nI lead a confidential {{positionTitle}} search for a consumer group in the region, and your work as {{currentTitle}} at {{currentCompany}} stood out.\n\nWould you have 20 minutes this week for a short, discreet conversation?\n\nBest regards,\n{{senderFirstName}}',
+    },
+    {
+      by: 'eleanor',
+      name: 'Interview confirmation',
+      shared: true,
+      subject: 'Your interview for the {{positionTitle}} role',
+      body: 'Dear {{firstName}},\n\nThank you for making the time. I am glad to confirm your interview; the details are below.\n\nPlease let me know if anything changes.\n\nKind regards,\n{{senderFirstName}}',
+    },
+    {
+      by: 'sofia',
+      name: 'Follow-up after no reply',
+      shared: false,
+      subject: 'Following up',
+      body: 'Dear {{firstName}},\n\nI wanted to follow up on my note last week about a {{positionTitle}} opportunity. Is a short call possible in the next few days?\n\nBest,\n{{senderFirstName}}',
+    },
+  ];
+  let created = 0;
+  for (const template of TEMPLATES) {
+    const session = await as(template.by);
+    const listed = await session.get('/me/email-templates');
+    if ((listed.templates ?? listed).some((t) => t.name === template.name)) continue;
+    await session.post('/me/email-templates', {
+      name: template.name,
+      subject: template.subject,
+      body: template.body,
+      shared: template.shared,
+    });
+    created++;
+  }
+  const eleanor = await as('eleanor');
+  const signatures = await eleanor.get('/me/signatures');
+  if (!(signatures.signatures ?? signatures).some((s) => s.name === 'Meridian standard')) {
+    await eleanor.post('/me/signatures', {
+      name: 'Meridian standard',
+      layout: 'CLASSIC',
+      fields: {
+        company: 'Meridian Search Partners',
+        website: 'https://www.meridiansearch.example',
+        address: 'Level 14, Emirates Towers Boulevard, Dubai',
+        mobile: '+971 50 555 0142',
+      },
+      showPhoto: false,
+      showLogo: false,
+      showBookingLink: false,
+      disclaimer: 'This email and any attachments are confidential.',
+      isDefault: true,
+    });
+  }
+  console.warn(`  ${created} templates, Eleanor's signature`);
+}
+
+/**
+ * Everything above happened in the last minute, which would make every weekly chart one spike. Spreads the
+ * history over the positions' real timelines, deterministically, so a re-run lands on the same dates.
+ */
+function backdateHistory(projects, notes) {
+  step('Spreading the history over the timeline');
+  const stageDepth = {
+    identified: 0,
+    contacted: 1,
+    callArranged: 1,
+    engaged: 1,
+    notInterested: 1,
+    unresponsive: 1,
+    interested: 2,
+    interviewBeingArranged: 2,
+    interviewArranged: 2,
+    recommended: 2,
+    withdrew: 2,
+    presentedAwaitingFeedback: 3,
+    shortlisted: 3,
+    references: 4,
   };
-  walk(catalogue);
-  return all.find((r) => r.label.toLowerCase() === label.toLowerCase());
+  const statements = [
+    `UPDATE app_lm_project SET created_at = now() - interval '55 days' WHERE id = ${quote(projects.cfo)}`,
+    `UPDATE app_lm_project SET created_at = now() - interval '27 days' WHERE id = ${quote(projects.coo)}`,
+    `UPDATE app_lm_project SET created_at = now() - interval '6 days' WHERE id = ${quote(projects.hr)}`,
+    `UPDATE app_lm_project SET created_at = now() - interval '270 days', archived_at = now() - interval '150 days' WHERE id = ${quote(projects.archived)}`,
+    `UPDATE app_lm_project_triage_company SET created_at = now() - make_interval(days => 50 - (abs(hashtext(id::text)) % 12))
+       WHERE project_id = ${quote(projects.cfo)}`,
+    `UPDATE app_lm_project_triage_company SET created_at = now() - make_interval(days => 24 - (abs(hashtext(id::text)) % 6))
+       WHERE project_id = ${quote(projects.coo)}`,
+  ];
+  const plan = [
+    ...CFO_EXECUTIVES.map((e) => [projects.cfo, e, 48, 26]),
+    ...COO_EXECUTIVES.map((e) => [projects.coo, e, 22, 18]),
+  ];
+  plan.forEach(([projectId, exec, span, researchWindow], index) => {
+    const depth = stageDepth[exec.status] ?? 0;
+    // Further-on candidates were found earlier; the long tail of research is recent.
+    // Those further on were found early in the search and moved recently; research keeps arriving every week.
+    const addedDaysAgo =
+      depth === 0
+        ? 2 + ((index * 5) % researchWindow)
+        : Math.min(span, Math.round(span * (0.4 + depth * 0.12)) + (index % 5) * 2);
+    const movedDaysAgo =
+      depth === 0 ? addedDaysAgo : depth === 1 ? 3 + (index % 12) : 1 + (index % 9);
+    const match = `project_id = ${quote(projectId)} AND person_id = (SELECT person_id FROM app_lm_project_candidate c
+                   JOIN app_lm_person p ON p.id = c.person_id WHERE c.project_id = ${quote(projectId)} AND p.full_name = ${quote(exec.name)})`;
+    statements.push(
+      `UPDATE app_lm_project_candidate SET created_at = now() - interval '${addedDaysAgo} days',
+         status_changed_at = now() - interval '${movedDaysAgo} days' WHERE ${match}`,
+      `UPDATE app_lm_person_activity SET occurred_at = now() - interval '${addedDaysAgo} days'
+         WHERE ${match} AND kind IN ('ADDED_TO_POOL', 'MAPPED')`,
+      `UPDATE app_lm_person_activity SET occurred_at = now() - interval '${movedDaysAgo} days'
+         WHERE ${match} AND kind = 'STATUS_CHANGED'`,
+    );
+  });
+  // ADDED_TO_POOL rows carry no project; date them with the person's first mapping.
+  statements.push(`UPDATE app_lm_person_activity a SET occurred_at = c.created_at
+     FROM app_lm_project_candidate c WHERE a.kind = 'ADDED_TO_POOL' AND a.person_id = c.person_id`);
+  for (const note of notes.filter((n) => n.body)) {
+    statements.push(`UPDATE app_lm_person_note SET created_at = date_trunc('day', now()) - interval '${note.daysAgo} days'
+       + interval '10 hours' WHERE project_id = ${quote(projects.cfo)} AND body = ${quote(note.body.trim())}`);
+  }
+  statements.push(
+    `UPDATE app_lm_person_note SET created_at = occurred_at WHERE occurred_at IS NOT NULL AND created_at > occurred_at`,
+  );
+  statements.push(`UPDATE app_lm_person_activity a SET occurred_at = n.created_at FROM app_lm_person_note n
+     WHERE a.kind = 'NOTE_ADDED' AND a.details->>'noteId' = n.id::text`);
+  statements.push(`UPDATE app_lm_person_activity a SET occurred_at = LEAST(c.created_at + interval '1 day', now())
+     FROM app_lm_project_candidate c
+     WHERE a.person_id = c.person_id AND a.kind IN ('TAGGED', 'OWNER_CHANGED', 'CLIENT_VISIBILITY_CHANGED')`);
+  sql(statements.join(';\n'));
+  console.warn(`  ${plan.length} executives spread over their positions' timelines`);
 }
 
 // ---------------------------------------------------------------------------------------------- run
@@ -1346,7 +2102,7 @@ async function seedPositions(staff, clients, contacts) {
   if (!supply.archivedAt && supply.status !== 'ARCHIVED') {
     await james.post(`/projects/${supply.id}/archive`, { confirmName: 'Head of Supply Chain' });
   }
-  console.log(`  CFO ${cfo.id}\n  COO ${coo.id}\n  HRD ${hr.id}\n  archived ${supply.id}`);
+  console.warn(`  CFO ${cfo.id}\n  COO ${coo.id}\n  HRD ${hr.id}\n  archived ${supply.id}`);
   return { cfo: cfo.id, coo: coo.id, hr: hr.id, archived: supply.id };
 }
 
@@ -1381,8 +2137,18 @@ async function seedCompaniesAndPeople(projects) {
       },
     ],
   });
-  const cfoPeople = await seedExecutives(projects.cfo, cfoCompanies, CFO_EXECUTIVES);
-  console.log(
+  const boardColumn = await findOrDefineColumn(eleanor, projects.cfo, {
+    target: 'candidate',
+    label: 'Board experience',
+    dataType: 'boolean',
+  });
+  const cfoPeople = await seedExecutives(
+    projects.cfo,
+    cfoCompanies,
+    CFO_EXECUTIVES,
+    boardColumn.fieldKey,
+  );
+  console.warn(
     `  CFO: ${Object.keys(cfoCompanies).length} companies, ${Object.keys(cfoPeople).length} executives`,
   );
 
@@ -1392,7 +2158,7 @@ async function seedCompaniesAndPeople(projects) {
     declined: [],
   });
   const cooPeople = await seedExecutives(projects.coo, cooCompanies, COO_EXECUTIVES);
-  console.log(
+  console.warn(
     `  COO: ${Object.keys(cooCompanies).length} companies, ${Object.keys(cooPeople).length} executives`,
   );
   return { cfoCompanies, cfoPeople, cooCompanies, cooPeople };
@@ -1404,9 +2170,122 @@ async function main() {
   const { clients, contacts } = await seedClients();
   const projects = await seedPositions(staff, clients, contacts);
   const filed = await seedCompaniesAndPeople(projects);
-  const summary = { me, staff, clients, contacts, projects };
-  writeFileSync(OUTPUT, JSON.stringify(summary, null, 2));
-  console.log(JSON.stringify(summary, null, 2).slice(0, 3000));
+  await seedPersonRecord(projects.cfo, filed.cfoPeople, staff);
+  const notes = await seedNotes(projects.cfo, filed.cfoPeople, staff);
+  await seedTasks(projects.cfo, filed.cfoPeople, staff);
+  await seedAssessments(projects.cfo, filed.cfoPeople);
+  await seedDocuments(projects.cfo, filed.cfoPeople);
+  await seedCompanyNotes(projects.cfo, filed.cfoCompanies);
+  await seedSavedSearches(projects.cfo);
+  const dashboards = await seedDashboards(projects.cfo);
+  await seedEmailSettings();
+  backdateHistory(projects, notes);
+  const web = process.env.WEB ?? 'http://localhost:5173';
+  const workspace = me.workspaces[0];
+  const pick = (people, names) =>
+    Object.fromEntries(
+      names.map((name) => [
+        name,
+        { candidateId: people[name].id, personId: people[name].personId },
+      ]),
+    );
+  const summary = {
+    workspace: { id: workspace.id, name: workspace.name, mode: workspace.mode },
+    password: PASSWORD,
+    logins: [
+      ...Object.entries(STAFF).map(([key, person]) => ({
+        name: person.name,
+        email: addressOf(key),
+        password: PASSWORD,
+        role: person.role,
+        title: person.title,
+        userId: staff[key].userId,
+        memberId: staff[key].memberId,
+      })),
+      {
+        name: CONTACTS.margaret.name,
+        email: contactEmail(CONTACTS.margaret),
+        password: PASSWORD,
+        role: 'CLIENT (pure)',
+        title: CONTACTS.margaret.position,
+        seatedOn: 'Chief Financial Officer',
+      },
+    ],
+    outstandingInvitations: [
+      { email: emailOf(OUTSTANDING_INVITE.local), as: 'staff MEMBER' },
+      ...['robert', 'amira'].map((key) => ({
+        email: contactEmail(CONTACTS[key]),
+        as: `client contact, ${CONTACTS[key].position}`,
+      })),
+    ],
+    clients,
+    clientContacts: contacts,
+    projects: {
+      cfo: {
+        id: projects.cfo,
+        title: 'Chief Financial Officer',
+        client: 'Halden Consumer Group',
+        type: 'SEARCH',
+        lead: 'Eleanor Whitfield, James Okafor',
+      },
+      coo: {
+        id: projects.coo,
+        title: 'Chief Operating Officer',
+        client: 'Gulf Table Group',
+        type: 'MAPPING',
+        lead: 'James Okafor',
+      },
+      hr: {
+        id: projects.hr,
+        title: 'Group HR Director',
+        client: 'Al Bayan Group',
+        type: 'SEARCH',
+        lead: 'Sofia Marchetti',
+      },
+      archived: {
+        id: projects.archived,
+        title: 'Head of Supply Chain',
+        client: 'Gulf Table Group',
+        archived: true,
+      },
+    },
+    candidates: pick(filed.cfoPeople, [
+      'Sarah Mitchell',
+      'Karim Aziz',
+      'Daniel Weber',
+      'Nadia Haddad',
+      'Priya Raman',
+      'Wei Chen',
+      'Omar Khalil',
+    ]),
+    companies: {
+      alderwickDairy: filed.cfoCompanies.docs0003,
+      khorFoodIndustries: filed.cfoCompanies.docs0018,
+    },
+    dashboards,
+    routes: {
+      home: `${web}/`,
+      positions: `${web}/positions`,
+      cfoBrief: `${web}/projects/${projects.cfo}`,
+      cfoStrategy: `${web}/projects/${projects.cfo}/strategy`,
+      cfoCompanies: `${web}/projects/${projects.cfo}/companies/universe`,
+      cfoPipeline: `${web}/projects/${projects.cfo}/pipeline`,
+      cfoReports: `${web}/projects/${projects.cfo}/reports`,
+      cfoTeam: `${web}/projects/${projects.cfo}/team`,
+      cooCompanies: `${web}/projects/${projects.coo}/companies/universe`,
+      candidates: `${web}/candidates`,
+      dashboards: `${web}/dashboards`,
+      tasks: `${web}/tasks`,
+      clients: `${web}/clients`,
+      team: `${web}/team`,
+      emailTemplates: `${web}/settings/email-templates`,
+      signature: `${web}/settings/signature`,
+      tags: `${web}/settings/candidate-tags`,
+    },
+    skipped,
+  };
+  writeFileSync(OUTPUT, `${JSON.stringify(summary, null, 2)}\n`);
+  console.warn(`\n${JSON.stringify(summary, null, 2)}\nWritten to ${OUTPUT}`);
 }
 
 main().catch((error) => {

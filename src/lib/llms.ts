@@ -27,9 +27,10 @@ export function absolutizeLinks(markdown: string): string {
 export function describeScreens(markdown: string): string {
   return markdown
     .replace(/!\[([^\]]*)\]\(\.[^)\s]*\)/g, (_, alt: string) => `[Screen: ${alt}]`)
-    .replace(/<video\b[^>]*\baria-label="([^"]*)"[\s\S]*?<\/video>/g, (_, label: string) => {
-      return `[Walkthrough: ${label}]`;
-    });
+    .replace(
+      /<(figure|video)\b[\s\S]*?\baria-label="([^"]*)"[\s\S]*?<\/\1>/g,
+      (_, _tag: string, label: string) => `[Walkthrough: ${label}]`,
+    );
 }
 
 export function renderMarkdownPage(page: MarkdownPage): string {

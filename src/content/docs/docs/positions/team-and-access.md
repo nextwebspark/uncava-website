@@ -18,6 +18,13 @@ Each position has its own team. The **Team & access** page decides who works on 
 Only a position’s lead, or a workspace admin, can change its team or its client access. Everyone else sees the page read-only.
 :::
 
+<figure class="walkthrough">
+  <video controls muted playsinline preload="none" width="1440" height="900" poster="/docs-media/positions/add-a-team-member.webp" aria-label="Adding a colleague to a position’s team">
+    <source src="/docs-media/positions/add-a-team-member.mp4" type="video/mp4" />
+  </video>
+  <figcaption>Walkthrough: adding a colleague to a position’s team. Press play to watch; there is no sound.</figcaption>
+</figure>
+
 ## Add a team member
 
 1. **Open Team & access**

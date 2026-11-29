@@ -40,8 +40,8 @@ _Ranking: the agreed baseline beside an exploration scenario, and how ranks shif
    Tick two candidates to see how the choice between them changes under **How the shortlist changes**.
 3. **Save the scenario**
    Choose **Save scenario** and add an optional rationale — for example “Client now values transformation experience over sector”. The scenario is shared with everyone on the position.
-4. **Clear it**
-   **Clear scenario** returns to the baseline.
+4. **Reset it**
+   **Reset entire scenario** returns to the baseline.
 
 :::note[The brief never changes]
 A position keeps one **agreed baseline** (the brief’s own weights) and one **exploration scenario**. Saving a scenario never changes the brief. If the brief’s competencies change, the scenario must be saved again.

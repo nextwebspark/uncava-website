@@ -18,6 +18,13 @@ The assistant is a research partner on a position’s **Strategy** page. Ask it 
 The assistant is for your team, on positions you work on. It opens on wide screens. Your chats are private to you.
 :::
 
+<figure class="walkthrough">
+  <video controls muted playsinline preload="none" width="1440" height="900" poster="/docs-media/ai/the-assistant.webp" aria-label="Asking the assistant for companies and reviewing its suggestions">
+    <source src="/docs-media/ai/the-assistant.mp4" type="video/mp4" />
+  </video>
+  <figcaption>Walkthrough: asking the assistant for companies and reviewing its suggestions. Press play to watch; there is no sound.</figcaption>
+</figure>
+
 ## Ask the assistant
 
 1. **Open it**

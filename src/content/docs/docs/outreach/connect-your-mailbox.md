@@ -22,8 +22,8 @@ Each consultant connects their own mailbox. Your admin decides how your firm con
 
 ## Connect your mailbox
 
-1. **Find the Connect card**
-   On a position’s **Outreach** page, or on Home (“Connect mailbox”).
+1. **Choose Connect mailbox**
+   At the top of a position’s **Outreach** page, or from the nudge on Home.
 2. **Choose your provider**
    **Connect Gmail** or **Connect Outlook**.
 3. **Sign in and allow access**
@@ -31,8 +31,8 @@ Each consultant connects their own mailbox. Your admin decides how your firm con
 4. **Check it is connected**
    Outreach’s header shows your mailbox. Its menu offers a test email and **Disconnect**.
 
-![The Connect your mailbox card on Outreach](../../../../assets/docs/outreach/connect-mailbox.webp)
-_Connect your mailbox: send from your own email, and see replies in Uncava._
+![Outreach with the Connect mailbox button in its header](../../../../assets/docs/outreach/connect-mailbox.webp)
+_**Connect mailbox** sits at the top of Outreach until your mailbox is connected._
 
 :::note[What Uncava reads]
 Uncava only reads the threads it starts, and only keeps meetings with people you have mapped.

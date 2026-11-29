@@ -20,6 +20,13 @@ Creating a workspace takes three steps: your account, a confirmation email, and 
 Use your **work** email address. Uncava refuses personal addresses (such as Gmail or Outlook.com), because your email domain is how it knows which firm you work at. If a colleague has already set up your firm’s workspace, ask them to [invite you](/docs/workspace/invite-your-team) instead — nobody joins a workspace just by having a matching email domain.
 :::
 
+<figure class="walkthrough">
+  <video controls muted playsinline preload="none" width="1440" height="900" poster="/docs-media/getting-started/create-your-workspace.webp" aria-label="Signing up, confirming the email and creating a search firm’s workspace">
+    <source src="/docs-media/getting-started/create-your-workspace.mp4" type="video/mp4" />
+  </video>
+  <figcaption>Walkthrough: signing up, confirming the email and creating a search firm’s workspace. Press play to watch; there is no sound.</figcaption>
+</figure>
+
 ## Step 1: Your account
 
 1. **Open the sign-up page**

@@ -19,6 +19,13 @@ Every position has a live report under **Dashboard** in its sidebar. It is built
 Your team sees every chapter. A hiring manager or client contact attached to the position sees the first four chapters, without your researchers’ performance and without the ranking.
 :::
 
+<figure class="walkthrough">
+  <video controls muted playsinline preload="none" width="1440" height="900" poster="/docs-media/reports/the-position-report.webp" aria-label="Moving through the chapters of the position report">
+    <source src="/docs-media/reports/the-position-report.mp4" type="video/mp4" />
+  </video>
+  <figcaption>Walkthrough: moving through the chapters of the position report. Press play to watch; there is no sound.</figcaption>
+</figure>
+
 ## The chapters
 
 Choose a chapter from the numbered rail on the left.

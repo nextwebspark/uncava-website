@@ -19,6 +19,13 @@ The pipeline board shows a position’s executives as cards in columns, one colu
 The board is for your team. Open **In universe** and switch the view to **Pipeline**.
 :::
 
+<figure class="walkthrough">
+  <video controls muted playsinline preload="none" width="1440" height="900" poster="/docs-media/candidates/the-pipeline-board.webp" aria-label="Dragging an executive to the next stage on the pipeline board">
+    <source src="/docs-media/candidates/the-pipeline-board.mp4" type="video/mp4" />
+  </video>
+  <figcaption>Walkthrough: dragging an executive to the next stage on the pipeline board. Press play to watch; there is no sound.</figcaption>
+</figure>
+
 ![The pipeline board with cards in the Research, Approach, Assessment, Shortlist and Offer columns](../../../../assets/docs/candidates/pipeline.webp)
 _The pipeline board: one column per stage, and the Out of process band underneath._
 

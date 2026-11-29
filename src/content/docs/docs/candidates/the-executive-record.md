@@ -14,8 +14,8 @@ lastUpdated: 2026-11-29
 
 Select an executive on **In universe**, the pipeline board or **Outreach** to open their record. It holds everything your team knows about them for this position.
 
-![An executive's record with the Profile tab open](../../../../assets/docs/candidates/executive-record.webp)
-_The executive record: contacts and tags at the top, then the tabs._
+![An executive's record in the full-page view, with the list of executives, the profile and the details rail](../../../../assets/docs/candidates/executive-record.webp)
+_The record in full-page view: the position’s executives on the left, the profile in the middle, and status, next action, contacts and tags on the right._
 
 ## The tabs
 
@@ -30,13 +30,15 @@ _The executive record: contacts and tags at the top, then the tabs._
 
 While a live interview copilot runs, a **Copilot** tab appears first. A hiring manager sees **Profile** only.
 
-## The action row
+## The action buttons
 
-- **Write email** — opens the email composer.
-- **Sequence** — adds them to a sequence.
+In the full-page view the buttons sit at the foot of the record; in the side panel they are on the **Outreach** tab.
+
+- **Write email** — opens the email composer. Shown once your mailbox is connected.
+- **Sequence** — adds them to a sequence. Shown once your mailbox is connected.
 - **Add note** — a note on this position, or for all positions.
 - **Log** — record a call, meeting, LinkedIn or WhatsApp message. See [Log calls and messages](/docs/outreach/log-calls-and-messages).
-- **⋯** — **Book a meeting**, **Set next action** and **Remove from mandate**.
+- **⋯** — **Add note**, **Set next action**, **Book a meeting** and **Remove from mandate**.
 
 ## Move through your list
 

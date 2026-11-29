@@ -51,6 +51,19 @@ describe('describeScreens', () => {
     );
   });
 
+  it('replaces a whole walkthrough figure, caption included, with its label', () => {
+    const body = [
+      'Before',
+      '<figure class="walkthrough">',
+      '  <video controls aria-label="Creating a position"><source src="/docs-media/a.mp4" /></video>',
+      '  <figcaption>Walkthrough: creating a position.</figcaption>',
+      '</figure>',
+      'After',
+    ].join('\n');
+
+    expect(describeScreens(body)).toBe('Before\n[Walkthrough: Creating a position]\nAfter');
+  });
+
   it('leaves remote images and ordinary links alone', () => {
     const body = '![Logo](https://uncava.com/logo.png) and [a link](/docs/x)';
 

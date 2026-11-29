@@ -20,7 +20,7 @@ Open **Advanced** and choose **Show / hide columns**, then tick the columns you 
 
 ## Add a custom column
 
-Custom columns are this position’s own fields — for example “Notice period”, “Relocation” or “Board experience”.
+Custom columns are this position’s own fields — for example “Board experience”, “Board seats” or “Relocation”.
 
 1. **Open the columns dialog**
    On **In universe**, open **Advanced** and choose **Manage custom columns…**.

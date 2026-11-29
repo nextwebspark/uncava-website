@@ -19,6 +19,13 @@ A position is one role you are filling. Creating it takes one dialog; you become
 Any admin or member can create a position. You can pick an existing business unit or client, or name a new one in the dialog.
 :::
 
+<figure class="walkthrough">
+  <video controls muted playsinline preload="none" width="1440" height="900" poster="/docs-media/positions/create-a-position.webp" aria-label="Creating a Chief Commercial Officer position for Halden Consumer Group">
+    <source src="/docs-media/positions/create-a-position.mp4" type="video/mp4" />
+  </video>
+  <figcaption>Walkthrough: creating a Chief Commercial Officer position for Halden Consumer Group. Press play to watch; there is no sound.</figcaption>
+</figure>
+
 ## Steps
 
 1. **Choose New position**

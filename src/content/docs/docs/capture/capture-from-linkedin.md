@@ -30,9 +30,6 @@ With Uncava Capture connected, a LinkedIn profile becomes an executive on your p
 5. **Add to position**
    Choose **Add to position**. Uncava then researches the profile — the photo and career follow in a moment. **Undo** reverses it.
 
-![The Uncava Capture side panel on a LinkedIn profile](../../../../assets/docs/capture/capture-person.webp)
-_Capture: the position you are filing to, the status, tags and an optional note._
-
 ## Capture a company
 
 Open a LinkedIn company page (`linkedin.com/company/…`), open the panel and choose **Add to universe**. The company joins the position’s **In universe** page.

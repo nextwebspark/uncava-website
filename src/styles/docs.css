@@ -80,7 +80,7 @@ h1#_top {
   line-height: 1.72;
 }
 
-.sl-markdown-content p:first-child {
+.sl-markdown-content > p:first-child {
   font-size: 1.1875rem;
   color: var(--sl-color-gray-2);
 }
@@ -211,6 +211,14 @@ starlight-toc a[aria-current='true'] {
 
 .sl-markdown-content tr:last-child td:not(:where(.not-content *)) {
   border-bottom: none;
+}
+
+/* A table wider than a phone scrolls inside itself rather than pushing the page sideways. */
+@media (max-width: 50rem) {
+  .sl-markdown-content table:not(:where(.not-content *)) {
+    display: block;
+    overflow-x: auto;
+  }
 }
 
 .sl-markdown-content .table-wrap {

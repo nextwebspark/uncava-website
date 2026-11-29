@@ -25,8 +25,8 @@ Before you email someone, add them to a sequence or add them to a position, Unca
 
 A position you do not work on is shown as “another position”.
 
-![The Recently approached warning before an email is sent](../../../../assets/docs/outreach/recently-approached.webp)
-_Recently approached: who already reached this person, when and for what._
+![Add to sequence with a recently approached executive left unticked and the approach named](../../../../assets/docs/outreach/recently-approached.webp)
+_In Add to sequence, someone a colleague recently reached starts unticked, with who reached them and when._
 
 ## Going ahead anyway
 

@@ -19,6 +19,13 @@ The brief records what the role is, why it exists, what it pays and how candidat
 You need to be on the position’s team, or be an admin. If you have the client’s position description, attach it first — Uncava reads it and fills in much of the brief. See [Read the brief from a document](/docs/positions/read-from-a-document).
 :::
 
+<figure class="walkthrough">
+  <video controls muted playsinline preload="none" width="1440" height="900" poster="/docs-media/positions/write-the-brief.webp" aria-label="Moving through the five steps of a published brief">
+    <source src="/docs-media/positions/write-the-brief.mp4" type="video/mp4" />
+  </video>
+  <figcaption>Walkthrough: moving through the five steps of a published brief. Press play to watch; there is no sound.</figcaption>
+</figure>
+
 ## The five steps
 
 | Step                    | What it records                                                                | Done when                                              |

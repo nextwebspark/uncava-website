@@ -2,12 +2,7 @@ import { docsLoader } from '@astrojs/starlight/loaders';
 import { docsSchema } from '@astrojs/starlight/schema';
 import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
-import {
-  authorSchema,
-  blogSchema,
-  docsExtensionSchema,
-  legalSchema,
-} from './lib/content-schemas';
+import { authorSchema, blogSchema, docsExtensionSchema, legalSchema } from './lib/content-schemas';
 
 const blog = defineCollection({
   loader: glob({ base: './src/content/blog', pattern: '**/*.md' }),

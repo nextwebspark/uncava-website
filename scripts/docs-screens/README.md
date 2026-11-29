@@ -41,6 +41,6 @@ every person. Never point these scripts at a real workspace.
 
 - Screens: 1440×900 at twice the pixels, the app's dark theme, written as 1600px WebP. Pages show
   them as Markdown images with an italic caption in the same paragraph.
-- Walkthroughs: a drawn cursor and click rings, H.264 MP4 at 1440px with a WebP poster (the last
-  frame). Pages embed them as a `<figure class="walkthrough">` with `controls`, `preload="none"` and
+- Walkthroughs: a drawn cursor and click rings, H.264 MP4 at 1440px with a WebP poster taken three
+  seconds before the end, once the screen has settled. Pages embed them as a `<figure class="walkthrough">` with `controls`, `preload="none"` and
   no autoplay, so nothing moves until the reader presses play.

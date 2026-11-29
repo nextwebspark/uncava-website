@@ -15,6 +15,13 @@ lastUpdated: 2026-11-29
 
 Not every conversation happens by email. Log calls, meetings, LinkedIn messages and WhatsApp so the record shows the whole story, and your team does not approach someone twice.
 
+<figure class="walkthrough">
+  <video controls muted playsinline preload="none" width="1440" height="900" poster="/docs-media/outreach/log-a-call.webp" aria-label="Logging a connected call with its note">
+    <source src="/docs-media/outreach/log-a-call.mp4" type="video/mp4" />
+  </video>
+  <figcaption>Walkthrough: logging a connected call with its note. Press play to watch; there is no sound.</figcaption>
+</figure>
+
 ## Log a call or message
 
 1. **Choose Log**

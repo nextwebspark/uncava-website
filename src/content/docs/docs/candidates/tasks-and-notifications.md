@@ -16,17 +16,22 @@ lastUpdated: 2026-11-29
 
 Every next step with a candidate is a task: a call to make, a CV to chase, a client interview to arrange. Tasks reach Home, **My tasks** and the bell, so nothing is forgotten.
 
+<figure class="walkthrough">
+  <video controls muted playsinline preload="none" width="1440" height="900" poster="/docs-media/candidates/set-next-action.webp" aria-label="Setting a next action on an executive">
+    <source src="/docs-media/candidates/set-next-action.mp4" type="video/mp4" />
+  </video>
+  <figcaption>Walkthrough: setting a next action on an executive. Press play to watch; there is no sound.</figcaption>
+</figure>
+
 ## Set a next action
 
 1. **Open Set next action**
    On the executive’s record, choose **⋯**, then **Set next action**. You can also use the next-action bar or the note composer’s save-and-set option.
 2. **Say what needs doing**
-   Pick one of your team’s presets, or type your own.
-3. **Choose the type**
-   **Call**, **Email**, **Meeting**, **Follow-up** or **To-do**.
-4. **Assign it and set the due time**
-   **Assign to** lists this position’s team. Pick a due date and time, or a quick choice: **Today 17:00**, **Tomorrow 09:00**, **In 3 days**, **Next Monday**. Add **Detail** if it helps.
-5. **Save**
+   Under **What needs doing**, pick one of your team’s presets, or type your own.
+3. **Assign it and set the due time**
+   The assignee list holds this position’s team. Pick a due date and time, or a quick choice: **Today 17:00**, **Tomorrow 09:00**, **In 3 days**, **Next Monday**. Add **Detail** if it helps.
+4. **Save**
    **Save**, or **Save & notify {name}** when you assign a colleague.
 
 ![The Set next action dialog](../../../../assets/docs/candidates/next-action.webp)

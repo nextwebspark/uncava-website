@@ -78,6 +78,7 @@ export async function signedInContext(browser, { email, password, stubs = [], vi
   const videoDir = video ? mkdtempSync(join(tmpdir(), 'docs-video-')) : null;
   if (videoDir) options.recordVideo = { dir: videoDir, size: VIEWPORT };
   const context = await browser.newContext(options);
+  context.setDefaultTimeout(12000);
   await installStubs(context, stubs);
   return { context, videoDir };
 }
@@ -87,13 +88,17 @@ export async function installStubs(context, stubs) {
     await context.route(stub.match, async (route) => {
       const request = route.request();
       if (stub.method && request.method() !== stub.method) return route.fallback();
-      const body = typeof stub.body === 'function' ? await stub.body(request) : stub.body;
+      const body = typeof stub.body === 'function' ? await stub.body(request, route) : stub.body;
       if (body === undefined) return route.fallback();
-      await route.fulfill({
-        status: stub.status ?? 200,
-        contentType: 'application/json',
-        body: JSON.stringify(body),
-      });
+      // A string is sent as it is (an event stream); anything else as JSON.
+      await route
+        .fulfill({
+          status: stub.status ?? 200,
+          contentType:
+            stub.contentType ?? (typeof body === 'string' ? 'text/plain' : 'application/json'),
+          body: typeof body === 'string' ? body : JSON.stringify(body),
+        })
+        .catch(() => {});
     });
   }
 }
@@ -110,12 +115,31 @@ export async function signIn(context, email, password) {
 }
 
 export async function settle(page, ms = 900) {
-  await page.waitForLoadState('networkidle').catch(() => {});
+  // The app holds a live connection open for updates, so the network is never idle for long.
+  await page.waitForLoadState('networkidle', { timeout: 4000 }).catch(() => {});
   await page.waitForTimeout(ms);
+}
+
+/** The local stack's own address would read as a broken link to a reader; show the product's instead. */
+export async function showProductAddress(page) {
+  /* global document, NodeFilter -- this function runs inside the page */
+  await page.evaluate(() => {
+    const local = /https?:\/\/localhost:\d+|localhost:\d+/g;
+    const product = 'beta.uncava.com';
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      if (local.test(node.nodeValue ?? ''))
+        node.nodeValue = node.nodeValue.replace(local, `https://${product}`);
+    }
+    for (const field of document.querySelectorAll('input, textarea')) {
+      if (local.test(field.value)) field.value = field.value.replace(local, product);
+    }
+  });
 }
 
 /** Writes `src/assets/docs/<name>.webp` from the page, or from one element when `target` is given. */
 export async function screen(page, name, { target, clip } = {}) {
+  await showProductAddress(page);
   const buffer = target
     ? await target.screenshot({ animations: 'disabled' })
     : await page.screenshot({ animations: 'disabled', ...(clip ? { clip } : {}) });
@@ -127,7 +151,7 @@ export async function screen(page, name, { target, clip } = {}) {
     .resize({ width: Math.min(SCREEN_WIDTH, width), withoutEnlargement: true })
     .webp({ quality: 82, effort: 6 })
     .toFile(file);
-  console.log(`  screen  ${name}`);
+  console.warn(`  screen  ${name}`);
   return file;
 }
 
@@ -213,5 +237,31 @@ export async function walkthrough(browser, name, login, script) {
     .webp({ quality: 80 })
     .toFile(out.replace(/\.mp4$/, '.webp'));
   rmSync(videoDir, { recursive: true, force: true });
-  console.log(`  video   ${name}`);
+  console.warn(`  video   ${name}`);
+}
+
+/** Where the app's `log` email provider prints, as `e2e/stack/up.sh` lays it out beside this repo. */
+const API_LOG = process.env.API_LOG ?? join(ROOT, '../app-lightmove/e2e/results/current/api.log');
+
+/** The newest `…/auth/<kind>?token=` link the `log` email provider printed for `address`. */
+export async function emailedLink(address, kind = 'verify', { tries = 20 } = {}) {
+  const { readFileSync } = await import('node:fs');
+  for (let attempt = 0; attempt < tries; attempt += 1) {
+    let mine = false;
+    let link = null;
+    for (const line of readFileSync(API_LOG, 'utf8').split('\n')) {
+      if (line.includes('To:')) mine = line.includes(address);
+      const match = mine && line.match(new RegExp(`https?://\\S+/auth/${kind}\\?token=[\\w%.~-]+`));
+      if (match) link = match[0];
+    }
+    if (link) return link;
+    await new Promise((done) => setTimeout(done, 500));
+  }
+  throw new Error(`No ${kind} link for ${address}`);
+}
+
+/** Hides the drawn cursor, for a still taken in the middle of a walkthrough. */
+export async function withoutCursor(page, work) {
+  await page.mouse.move(-50, -50);
+  return work();
 }

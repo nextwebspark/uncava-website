@@ -36,14 +36,14 @@ You need Google Chrome, an Uncava account, and a place on the team of the positi
 3. **Let it pair**
    The extension connects on its own. You will see “Uncava Capture is connected” and can close the tab.
 
-![The extension's connect screen in Uncava](../../../../assets/docs/capture/connect.webp)
-_Connecting Uncava Capture: open Uncava, and the extension pairs on its own._
-
 :::tip[Where to find the connection]
 The extension appears in Settings → **Security** among your active sessions, as **Uncava Capture**. End it there, or from the extension’s own settings.
 :::
 
 ## Troubleshooting
+
+![The Extension not detected message on Uncava's connect page](../../../../assets/docs/capture/connect.webp)
+_If Uncava cannot reach the extension, the connect page says so and offers **Try again**._
 
 | You see                    | What to do                                                                                   |
 | -------------------------- | -------------------------------------------------------------------------------------------- |

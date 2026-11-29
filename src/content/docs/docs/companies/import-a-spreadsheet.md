@@ -39,12 +39,12 @@ _Check how each of your columns will be imported before anything is written._
 
 Headers Uncava already knows are matched at once. Only a header in doubt goes to the AI — and it receives the header and the shape of its values, never the values themselves. If the AI cannot be reached, Uncava matches known spellings on its own and tells you to check them.
 
-| Your header     | Imports as | Matched by         |
-| --------------- | ---------- | ------------------ |
-| `Full Name`     | Name       | Known spelling     |
-| `Co.`           | Company    | Known spelling     |
-| `Current role`  | Title      | AI (header only)   |
-| `Notice period` | New column | No field covers it |
+| Your header    | Imports as | Matched by         |
+| -------------- | ---------- | ------------------ |
+| `Full Name`    | Name       | Known spelling     |
+| `Co.`          | Company    | Known spelling     |
+| `Current role` | Title      | AI (header only)   |
+| `Board seats`  | New column | No field covers it |
 
 ## What the import does with your data
 

@@ -19,6 +19,13 @@ Everyone joins a workspace by invitation. An admin sends it from the **Team** pa
 You need the **Admin** role to invite people, change roles or remove someone. Members can see the team but not change it.
 :::
 
+<figure class="walkthrough">
+  <video controls muted playsinline preload="none" width="1440" height="900" poster="/docs-media/workspace/invite-your-team.webp" aria-label="Inviting a colleague from the Team page">
+    <source src="/docs-media/workspace/invite-your-team.mp4" type="video/mp4" />
+  </video>
+  <figcaption>Walkthrough: inviting a colleague from the Team page. Press play to watch; there is no sound.</figcaption>
+</figure>
+
 ## Invite a colleague
 
 1. **Open Team**

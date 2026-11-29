@@ -1,12 +1,14 @@
 /**
  * Captures every docs screen and walkthrough from a seeded local stack (see README.md).
  *
- *   node scripts/docs-screens/capture.mjs [--only <group-or-name>]
+ *   node scripts/docs-screens/capture.mjs [--only <group-or-name>] [--stills]
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, WEB, launchBrowser, signedInContext, screen, settle, walkthrough } from './lib.mjs';
 import { SCENES } from './scenes.mjs';
+import { STUBBED, STUBBED_WALKTHROUGHS } from './stubbed.mjs';
+import { WALKTHROUGHS } from './walkthroughs.mjs';
 
 const API = process.env.API ?? 'http://localhost:8080/api/v1';
 const seed = JSON.parse(readFileSync(join(ROOT, 'scripts/docs-screens/seed-output.json'), 'utf8'));
@@ -35,21 +37,26 @@ async function lookups(login) {
     if (!found) throw new Error(`No position titled ${title}`);
     return found;
   };
-  const candidates = async (projectId) => {
-    const page = await get(`/projects/${projectId}/candidates?size=200`);
-    return page.content ?? page.items ?? page.candidates ?? page;
-  };
-  return { get, projects, project, candidates };
+  return { get, projects, project };
 }
 
 const browser = await launchBrowser();
-const admin = seed.logins.admin;
+/** Logins by role (`admin`, `client`) and by lower-case first name (`james`, `sofia`…). */
+const logins = Object.fromEntries(
+  seed.logins.flatMap((login) => [
+    [login.name.split(' ')[0].toLowerCase(), login],
+    ...(login.role === 'ADMIN' ? [['admin', login]] : []),
+    ...(login.role.startsWith('CLIENT') ? [['client', login]] : []),
+  ]),
+);
+const admin = logins.admin;
 const data = await lookups(admin);
 const failures = [];
 
-for (const scene of SCENES) {
-  if (only && !scene.name.startsWith(only)) continue;
-  const login = scene.login === null ? {} : seed.logins[scene.login ?? 'admin'];
+for (const scene of [...SCENES, ...STUBBED, ...WALKTHROUGHS, ...STUBBED_WALKTHROUGHS]) {
+  if (only && !only.split(',').some((prefix) => scene.name.startsWith(prefix))) continue;
+  if (process.argv.includes('--stills') && scene.walkthrough) continue;
+  const login = scene.login === null ? {} : logins[scene.login ?? 'admin'];
   try {
     if (scene.walkthrough) {
       await walkthrough(
@@ -64,19 +71,29 @@ for (const scene of SCENES) {
         stubs: scene.stubs?.(data, seed) ?? [],
       });
       const page = await context.newPage();
-      const target = await scene.run(page, { data, seed, WEB });
-      await settle(page, 600);
-      await screen(page, scene.name, target ? { target } : {});
-      await context.close();
+      try {
+        const target = await scene.run(page, { data, seed, WEB });
+        await settle(page, 600);
+        await screen(page, scene.name, target ? { target } : {});
+      } catch (error) {
+        if (process.env.FAILURE_DIR) {
+          await page.screenshot({
+            path: join(process.env.FAILURE_DIR, `${scene.name.replace('/', '-')}.png`),
+          });
+        }
+        throw error;
+      } finally {
+        await context.close();
+      }
     }
   } catch (error) {
     failures.push(`${scene.name}: ${error.message.split('\n')[0]}`);
-    console.log(`  FAILED  ${scene.name}`);
+    console.warn(`  FAILED  ${scene.name}`);
   }
 }
 
 await browser.close();
 if (failures.length > 0) {
-  console.log(`\n${failures.length} failed:\n${failures.join('\n')}`);
+  console.warn(`\n${failures.length} failed:\n${failures.join('\n')}`);
   process.exitCode = 1;
 }

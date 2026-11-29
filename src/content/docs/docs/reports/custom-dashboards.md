@@ -19,6 +19,13 @@ Beside each position’s report, you can build your own dashboards from a librar
 Dashboards are for your team. A new dashboard is private until you share it.
 :::
 
+<figure class="walkthrough">
+  <video controls muted playsinline preload="none" width="1440" height="900" poster="/docs-media/reports/custom-dashboards.webp" aria-label="Adding a chart to a dashboard">
+    <source src="/docs-media/reports/custom-dashboards.mp4" type="video/mp4" />
+  </video>
+  <figcaption>Walkthrough: adding a chart to a dashboard. Press play to watch; there is no sound.</figcaption>
+</figure>
+
 ## Create a dashboard
 
 1. **Choose where it lives**

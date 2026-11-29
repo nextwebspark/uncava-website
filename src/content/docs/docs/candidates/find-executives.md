@@ -19,6 +19,13 @@ lastUpdated: 2026-11-29
 You need to be on the position’s team, with companies **In universe**. Each profile Uncava buys uses your workspace’s contact credits; counting the matches before you search is free.
 :::
 
+<figure class="walkthrough">
+  <video controls muted playsinline preload="none" width="1440" height="900" poster="/docs-media/candidates/find-executives.webp" aria-label="Finding executives at three target companies and reviewing the results">
+    <source src="/docs-media/candidates/find-executives.mp4" type="video/mp4" />
+  </video>
+  <figcaption>Walkthrough: finding executives at three target companies and reviewing the results. Press play to watch; there is no sound.</figcaption>
+</figure>
+
 ## Steps
 
 1. **Choose the companies**

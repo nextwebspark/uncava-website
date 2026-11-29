@@ -19,6 +19,13 @@ lastUpdated: 2026-11-29
 You need to be on the position’s team. A hiring manager or client contact can read Strategy but cannot change it.
 :::
 
+<figure class="walkthrough">
+  <video controls muted playsinline preload="none" width="1440" height="900" poster="/docs-media/companies/filter-the-market.webp" aria-label="Ticking companies on Strategy to add them to the universe">
+    <source src="/docs-media/companies/filter-the-market.mp4" type="video/mp4" />
+  </video>
+  <figcaption>Walkthrough: ticking companies on Strategy to add them to the universe. Press play to watch; there is no sound.</figcaption>
+</figure>
+
 ## Filter the companies
 
 1. **Open Strategy**

@@ -19,6 +19,13 @@ Each candidate on a position has a scorecard built from the brief’s [assessmen
 The brief needs competencies on its **Assessment Criteria** step. Assessments are for your team only — client contacts never see them.
 :::
 
+<figure class="walkthrough">
+  <video controls muted playsinline preload="none" width="1440" height="900" poster="/docs-media/meetings/assess-a-candidate.webp" aria-label="Scoring competencies on a candidate’s assessment">
+    <source src="/docs-media/meetings/assess-a-candidate.mp4" type="video/mp4" />
+  </video>
+  <figcaption>Walkthrough: scoring competencies on a candidate’s assessment. Press play to watch; there is no sound.</figcaption>
+</figure>
+
 ## Score the competencies
 
 1. **Open the Assessment tab**
