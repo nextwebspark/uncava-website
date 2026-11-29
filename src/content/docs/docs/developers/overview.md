@@ -20,8 +20,11 @@ Uncava has three ways in for your own software. Each reads and changes the same 
 | **For**           | Your ATS, a BI dashboard, a sync script   | Claude, ChatGPT, Cursor and your own agents           | Anything that should react the moment something changes |
 | **Direction**     | You ask Uncava                            | An AI app asks Uncava                                 | Uncava tells you                                        |
 | **Signs in with** | An API key                                | OAuth, or an API key with AI access                   | A signing secret on each message                        |
-| **Address**       | `https://beta.uncava.com/api/v1/public`   | `https://beta.uncava.com/api/v1/mcp`                  | An `https://` address you choose                        |
 | **Start here**    | [Quickstart](/docs/developers/quickstart) | [Connect an MCP client](/docs/developers/mcp-connect) | [Set up a webhook](/docs/developers/webhooks-setup)     |
+
+- **API address:** `https://beta.uncava.com/api/v1/public`
+- **MCP server address:** `https://beta.uncava.com/api/v1/mcp`
+- **Webhooks** are sent to an `https://` address you choose.
 
 :::note[What your workspace must switch on]
 

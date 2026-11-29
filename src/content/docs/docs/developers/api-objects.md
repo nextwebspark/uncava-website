@@ -12,6 +12,8 @@ sidebar:
 
 <!-- Generated from public/docs/developers/openapi.json by scripts/sync-developer-contracts.mjs. Do not edit by hand. -->
 
+Every object the API sends and accepts, field by field.
+
 Fields that are not always present can be `null`. Ignore fields you do not know: new ones can be added within `v1`.
 
 ## CallingKey

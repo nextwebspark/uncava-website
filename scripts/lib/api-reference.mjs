@@ -189,7 +189,10 @@ export function renderApiReference(spec) {
   const pages = new Map();
   API_REFERENCE_PAGES.forEach((page, index) => {
     const operations = operationsFor(spec, page.tags);
+    const topic = page.title.replace('API reference: ', '');
     const intro = [
+      `Every route for ${topic}, with its parameters and answers.`,
+      '',
       `Base address: \`${spec.servers?.[0]?.url ?? ''}\`. Every route needs \`Authorization: Bearer <key>\`; see [Authentication and API keys](/docs/developers/authentication). Errors are described on [API errors](/docs/developers/errors).`,
       '',
     ];
@@ -217,6 +220,8 @@ export function renderApiReference(spec) {
       frontmatter(API_OBJECTS_PAGE, FIRST_ORDER + API_REFERENCE_PAGES.length),
       '',
       GENERATED_NOTICE,
+      '',
+      'Every object the API sends and accepts, field by field.',
       '',
       'Fields that are not always present can be `null`. Ignore fields you do not know: new ones can be added within `v1`.',
       '',

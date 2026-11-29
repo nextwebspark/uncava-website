@@ -13,6 +13,8 @@ sidebar:
 
 <!-- Generated from public/docs/developers/openapi.json by scripts/sync-developer-contracts.mjs. Do not edit by hand. -->
 
+Every route for positions, with its parameters and answers.
+
 Base address: `https://beta.uncava.com`. Every route needs `Authorization: Bearer <key>`; see [Authentication and API keys](/docs/developers/authentication). Errors are described on [API errors](/docs/developers/errors).
 
 ## Describe the calling key

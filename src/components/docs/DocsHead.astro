@@ -1,5 +1,7 @@
 ---
 import Default from '@astrojs/starlight/components/Head.astro';
+import geistLatin from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
+import monoLatin from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url';
 import JsonLd from '~/components/seo/JsonLd.astro';
 import { markdownPathFor } from '~/lib/llms';
 import { breadcrumbList, techArticle } from '~/lib/seo/jsonld';
@@ -23,6 +25,8 @@ const trail = [
 ---
 
 <Default />
+<link rel="preload" href={geistLatin} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={monoLatin} as="font" type="font/woff2" crossorigin />
 <meta property="og:image" content={imageUrl} />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
