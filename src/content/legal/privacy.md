@@ -1,5 +1,5 @@
 ---
-lastUpdated: 2026-11-28
+lastUpdated: 2026-12-02
 reviewedByCounsel: false
 ---
 
@@ -35,7 +35,7 @@ We are not established in the European Union or the United Kingdom. Our represen
 
 **Data from connected mailboxes and calendars.** Only when you connect Google, Microsoft or Zoom, and only what is described in [Google, Microsoft and Zoom data](#google-microsoft-and-zoom-data).
 
-**Information about executives.** Uncava holds professional information about executives so that search firms can research a market: name, current and past roles and employers, location, education, the public LinkedIn profile URL and profile content, and, where a firm requests it, business email and phone. Firms may add notes, documents, compensation and notice period they learn from the executive. Where a firm turns the features on, Uncava's AI may propose gender, nationality, seniority and years of experience, and draft an assessment against a role; see [AI, profiling and automated decisions](#ai-profiling-and-automated-decisions). Where this information comes from is in [Executives: where your data comes from](#executives-where-your-data-comes-from).
+**Information about executives.** Uncava holds professional information about executives so that search firms can research a market: name, current and past roles and employers, location, education, the public LinkedIn profile URL and profile content, and, where a firm requests it, business email and phone. Firms may add notes, documents, compensation and notice period they learn from the executive. Where a firm turns the features on, Uncava's AI may propose seniority and years of experience, and draft an assessment against a role for a consultant to confirm; it never infers gender or nationality, which only a person records; see [AI, profiling and automated decisions](#ai-profiling-and-automated-decisions). Where this information comes from is in [Executives: where your data comes from](#executives-where-your-data-comes-from).
 
 **Website visits.** uncava.com is a static site. It runs analytics or advertising measurement only with your consent; the [Cookie notice](/cookies) lists any it uses. Our hosting provider records standard server logs (IP address, requested URL, time, user agent) for security and operations.
 
@@ -80,12 +80,13 @@ We do not sell personal data, use it for advertising, or use your workspace cont
 
 Uncava uses Google's Vertex AI. Contact details are removed from what the model reads, and it is never given compensation or a firm's own columns. Every AI output is marked as the AI's on screen until a consultant confirms or changes it.
 
-- **Gender, years of experience and seniority.** When one is missing, the model proposes the most probable value from the profile: gender from the first name and any pronouns in the profile; years of experience from the earliest dated role or graduation year; seniority from the current title, employer size and career. A value already on the record is never replaced.
-- **Nationality.** The model places a person in one of eleven groups — the six Gulf states by name, Western expat, South Asian, Asian, Arab expat (non-GCC) and Other expat — or answers Unknown, with its confidence and the evidence for and against. Appearance, photos, religion and inferred ethnicity are never used as evidence. Only a high-confidence reading fills the field. [How nationality is handled for people in the EU, EEA and UK is to be confirmed.]
-- **Assessment drafts.** When a consultant asks, the model drafts the consultant's assessment against a position's brief: evidence and a 0–10 score per competency, and a report. The weighted total is calculated by the software. The consultant edits and submits it.
+- **Years of experience and seniority.** When one is missing, the model proposes the most probable value from the profile: years of experience from the earliest dated role or graduation year; seniority from the current title, employer size and career. A value already on the record is never replaced.
+- **Gender and nationality are never inferred.** Only a person records them, and reports count recorded values only.
+- **Assessment drafts.** When a consultant asks, the model drafts the consultant's assessment against a position's brief: evidence and a 0–10 score per competency, and a report. Behavioural scores are drafted only from the firm's notes and recorded calls, and each drafted score names its sources. The consultant confirms each drafted score on its own before the assessment can be submitted, and what the AI drafted is kept beside what was submitted. The weighted total is calculated by the software.
+- **No AI verdict.** The model never shortlists or declines anyone, and never moves anyone through a process.
 - **Finding executives.** Which search results are suggested to a consultant is decided by fixed rules about the role, the company and the person's seniority, not by a model.
 
-Each firm decides whether these features run in its workspace. Gender inference, nationality inference, AI assessment drafts and automatic enrichment after capture are separate switches, and they start switched off in every new workspace. Turning gender or nationality inference off removes every value the AI proposed that no consultant confirmed.
+Each firm decides whether these features run in its workspace. AI assessment drafts and automatic enrichment after capture are separate switches, and they start switched off in every new workspace. Every privacy email a firm sends through Uncava, and the page it links to, tells the executive how AI is used and that a person decides.
 
 **No decision about you is made by automated means alone.** A consultant decides what to keep, what to change and whether to approach you. You can ask for a human to review anything, give your view, and contest it, through [privacy@uncava.com](mailto:privacy@uncava.com) or the firm that holds your record.
 
