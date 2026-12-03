@@ -67,7 +67,8 @@ jobs:
         if: steps.config.outputs.enabled == 'true'
         run: |
           npx --yes firebase-tools@15.30.0 hosting:channel:deploy "$CHANNEL_ID" \
-            --project "$FIREBASE_PROJECT_ID" --expires 7d --json > channel.json
+            --project "$FIREBASE_PROJECT_ID" --expires 7d --json > channel.json \
+            || { cat channel.json; exit 1; }
           url=$(node -e "const r=require('./channel.json').result; console.log(Object.values(r)[0].url)")
           echo "url=$url" >> "$GITHUB_OUTPUT"
 

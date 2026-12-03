@@ -17,7 +17,7 @@ SITE="$(node -p 'require("./firebase.json").hosting.site')"
 DEPLOY_SA="uncava-website-deployer"
 ENQUIRY_SA="uncava-website-enquiry"   # the enquiry function runs as this, and it can read one secret
 ENQUIRY_SECRET="RESEND_API_KEY"       # defineSecret() name in functions/src/index.ts
-FUNCTION_REGION="us-central1"
+FUNCTION_REGION="europe-west4"
 POOL="github-pool"                 # shared with the other apps in this project
 PROVIDER="uncava-website-provider" # its own: every existing provider is pinned to another repository
 

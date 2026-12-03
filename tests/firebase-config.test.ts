@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import astroConfig from '../astro.config.mjs';
 import {
@@ -114,8 +115,15 @@ describe('enquiry endpoint', () => {
   const rewrite = hosting.rewrites.find((rule) => rule.source === '/api/enquiry');
 
   it('is served from our own origin, so the form posts under form-action self', () => {
-    expect(rewrite?.function).toEqual({ functionId: 'enquiry', region: 'us-central1' });
+    expect(rewrite?.function).toEqual({ functionId: 'enquiry' });
     expect(cspFor('/contact').get('form-action')).toEqual(["'self'"]);
+  });
+
+  // A region pinned on the rewrite fails every preview deploy while the deployed function still
+  // runs elsewhere; without one, Hosting follows the region the function is deployed in.
+  it('runs in the EU, with the region set once, on the function', () => {
+    const source = readFileSync('functions/src/index.ts', 'utf8');
+    expect(source).toContain("region: 'europe-west4'");
   });
 
   it('deploys as its own codebase, so a website deploy never touches other functions in the project', () => {
