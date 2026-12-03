@@ -114,7 +114,7 @@ describe('enquiry endpoint', () => {
   const rewrite = hosting.rewrites.find((rule) => rule.source === '/api/enquiry');
 
   it('is served from our own origin, so the form posts under form-action self', () => {
-    expect(rewrite?.function).toEqual({ functionId: 'enquiry', region: 'us-central1' });
+    expect(rewrite?.function).toEqual({ functionId: 'enquiry', region: 'europe-west4' });
     expect(cspFor('/contact').get('form-action')).toEqual(["'self'"]);
   });
 

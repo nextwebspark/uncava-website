@@ -1,6 +1,6 @@
 ---
-lastUpdated: 2026-10-05
-reviewedByCounsel: false
+lastUpdated: 2026-12-03
+reviewedByCounsel: true
 ---
 
 This policy is part of the [Terms of service](/terms). It applies to everyone using Uncava, including the browser extension and connected mailboxes.
@@ -19,7 +19,7 @@ Uncava is for researching markets, finding and assessing executives, and approac
 ## Respect the data
 
 - Use data supplied by Uncava only inside your own search work. Do not export it in bulk, publish it, resell it or use it to train models.
-- Do not use Uncava to discriminate against anyone on grounds such as gender, nationality, religion, age or disability. AI-derived attributes are for diversity reporting and research, not for excluding people.
+- Do not use Uncava to discriminate against anyone on grounds such as gender, nationality, religion, age or disability. Gender and nationality, where your team records them, are for diversity reporting in aggregate, never for excluding people.
 - Do not upload information you have no right to hold, or special categories of data (such as health or religious belief) that the search does not need.
 - Respect off-limits lists agreed with your clients.
 

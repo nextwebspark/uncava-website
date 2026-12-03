@@ -23,7 +23,7 @@ const EMULATOR_ORIGIN = /^http:\/\/(localhost|127\.0\.0\.1):\d+$/;
 
 export const enquiry = onRequest(
   {
-    region: 'us-central1',
+    region: 'europe-west4',
     maxInstances: 3,
     concurrency: 20,
     memory: '256MiB',

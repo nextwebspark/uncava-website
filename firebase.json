@@ -191,7 +191,7 @@
         "source": "/api/enquiry",
         "function": {
           "functionId": "enquiry",
-          "region": "us-central1"
+          "region": "europe-west4"
         }
       }
     ]

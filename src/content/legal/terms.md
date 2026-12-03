@@ -1,6 +1,6 @@
 ---
-lastUpdated: 2026-10-05
-reviewedByCounsel: false
+lastUpdated: 2026-12-03
+reviewedByCounsel: true
 ---
 
 These terms govern your use of uncava.com, the Uncava application and the UNCAVA Capture browser extension (together, "the service"), provided by Uncava ("Uncava", "we", "us"). Where your organisation has signed an order form or master agreement with us, that agreement takes precedence over these terms where they conflict.
@@ -41,7 +41,7 @@ You must follow the [Acceptable use policy](/acceptable-use). We may suspend acc
 
 ## Fees and payment
 
-Fees, subscription term and payment terms are set out in your order form [or: pricing to be confirmed]. Unless your order form says otherwise, fees exclude taxes, including UAE VAT, which you pay in addition.
+Fees, subscription term and payment terms are set out in your order form or invoice. Unless your order form says otherwise, fees exclude taxes, including UAE VAT, which you pay in addition.
 
 ## Confidentiality
 
@@ -57,20 +57,20 @@ We will provide the service with reasonable skill and care. Otherwise, to the ex
 
 ## Limitation of liability
 
-To the extent the law allows, neither party is liable for indirect or consequential loss, or loss of profit, revenue, goodwill or data, and each party's total liability under these terms is limited to [the fees you paid in the 12 months before the claim]. Nothing limits liability that cannot be limited by law, or your obligation to pay fees.
+To the extent the law allows, neither party is liable for indirect or consequential loss, or loss of profit, revenue, goodwill or data, and each party's total liability under these terms is limited to the fees you paid in the 12 months before the claim. Nothing limits liability that cannot be limited by law, or your obligation to pay fees.
 
 ## Term and termination
 
-These terms apply while you use the service. You may stop using the service at any time; a paid subscription runs to the end of its term. Either party may terminate for material breach not cured within 30 days of notice. On termination your access ends, and customer data is available for export for [30] days and then deleted.
+These terms apply while you use the service. You may stop using the service at any time; a paid subscription runs to the end of its term. Either party may terminate for material breach not cured within 30 days of notice. On termination your access ends, so export what you need first. Customer data is deleted 30 days later, and until then we can restore your workspace at your request, as the [Data processing addendum](/dpa#deletion-and-return) describes.
 
 ## Changes to these terms
 
-We may update these terms. We will update the date at the top and, for material changes, notify account owners at least [30] days before they take effect. Continued use after that means you accept the change.
+We may update these terms. We will update the date at the top and, for material changes, notify account owners at least 30 days before they take effect, and we may ask you to accept the new version in the application before you continue. Continued use after that means you accept the change.
 
 ## Governing law
 
-These terms are governed by the laws of [the United Arab Emirates / the Dubai International Financial Centre / Abu Dhabi Global Market], and the courts of [jurisdiction] have exclusive jurisdiction, unless your order form says otherwise.
+These terms are governed by the laws of the United Arab Emirates, and the competent courts of the emirate where Uncava is registered have exclusive jurisdiction, unless your order form says otherwise.
 
 ## Contact
 
-Uncava, [Registered address]. Email [legal@uncava.com](mailto:legal@uncava.com).
+Email [legal@uncava.com](mailto:legal@uncava.com).

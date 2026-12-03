@@ -9,7 +9,7 @@ keywords:
   - activity history
 sidebar:
   order: 3
-lastUpdated: 2026-11-29
+lastUpdated: 2026-12-03
 ---
 
 Select an executive on **In universe**, the pipeline board or **Outreach** to open their record. It holds everything your team knows about them for this position.
@@ -45,7 +45,7 @@ In the full-page view the buttons sit at the foot of the record; in the side pan
 Use **Previous** and **Next** (or the K and J keys) to walk the grid without closing the record. **Open full page** gives the record the whole screen; on a wide screen a details rail shows their status, next action, contacts, tags, client visibility and other positions.
 
 :::tip[Fill the profile with AI]
-In **Background**, **Suggest with AI** proposes details such as nationality, marked as suggestions until someone on your team saves them. Your admin decides whether these suggestions are on. See [How Uncava uses AI](/docs/ai/how-uncava-uses-ai).
+In **Background**, **Suggest with AI** proposes years of experience and seniority while they are missing, marked as suggestions until someone on your team saves them. It never guesses nationality or gender. Your admin decides whether these suggestions are on. See [How Uncava uses AI](/docs/ai/how-uncava-uses-ai).
 :::
 
 ## Notes on a position or for all positions

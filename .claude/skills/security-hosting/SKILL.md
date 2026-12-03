@@ -57,7 +57,7 @@ that origin to `form-action` for `**` — the audit fails until you do.
 ## The enquiry form (`/api/enquiry`)
 
 The site's one server endpoint. `/contact` posts to `/api/enquiry`; `hosting.rewrites` sends that to
-the `enquiry` Cloud Function (`functions/`, 2nd gen, `us-central1`, codebase `website`), so the post
+the `enquiry` Cloud Function (`functions/`, 2nd gen, `europe-west4`, codebase `website`), so the post
 is same-origin and `form-action 'self'` holds. The function never stores anything: it validates,
 emails the enquiry to support@uncava.com through **Resend** (the account and verified uncava.com
 domain the app already uses, with the website's own sending-only key in Secret Manager as

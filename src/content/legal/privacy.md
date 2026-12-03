@@ -1,13 +1,13 @@
 ---
-lastUpdated: 2026-11-28
-reviewedByCounsel: false
+lastUpdated: 2026-12-03
+reviewedByCounsel: true
 ---
 
 This policy explains how Uncava ("Uncava", "we", "us") handles personal data when you visit uncava.com, use the Uncava application, connect a mailbox or calendar to it, or install the UNCAVA Capture browser extension. It also explains what we do with information about executives held in Uncava, and how an executive can find out what is held and object to it.
 
 ## Who we are
 
-Uncava is operated by Uncava, a company registered in the United Arab Emirates [free zone or emirate, licence number], with its registered address at [Registered address].
+Uncava is operated by Uncava, a company registered in the United Arab Emirates. The service and its data are hosted in the European Union.
 
 - For **account, website and billing data**, and for the **company and executive data Uncava itself sources**, we are the controller.
 - For the **data a search firm or hiring team puts into its workspace** — candidates, notes, documents, outreach — the firm is the controller and we process it on its behalf, under our [Data processing addendum](/dpa).
@@ -16,14 +16,11 @@ Privacy questions and requests: [privacy@uncava.com](mailto:privacy@uncava.com).
 
 ## Data protection officer
 
-[Name and contact of our data protection officer, or: We have not appointed a data protection officer because [reason]. Privacy questions go to [privacy@uncava.com](mailto:privacy@uncava.com).]
+We have not appointed a data protection officer. Our privacy team answers every privacy question and request at [privacy@uncava.com](mailto:privacy@uncava.com).
 
 ## Our EU and UK representatives
 
-We are not established in the European Union or the United Kingdom. Our representatives there, whom you or a supervisory authority may contact on any data protection matter, are:
-
-- **European Union:** [EU representative name, address and email].
-- **United Kingdom:** [UK representative name, address and email].
+We are not established in the European Union or the United Kingdom. We will name our representatives there on this page once they are appointed. Until then, you or a supervisory authority can reach us directly at [privacy@uncava.com](mailto:privacy@uncava.com) on any data protection matter.
 
 ## Information we collect
 
@@ -35,11 +32,11 @@ We are not established in the European Union or the United Kingdom. Our represen
 
 **Data from connected mailboxes and calendars.** Only when you connect Google, Microsoft or Zoom, and only what is described in [Google, Microsoft and Zoom data](#google-microsoft-and-zoom-data).
 
-**Information about executives.** Uncava holds professional information about executives so that search firms can research a market: name, current and past roles and employers, location, education, the public LinkedIn profile URL and profile content, and, where a firm requests it, business email and phone. Firms may add notes, documents, compensation and notice period they learn from the executive. Where a firm turns the features on, Uncava's AI may propose gender, nationality, seniority and years of experience, and draft an assessment against a role; see [AI, profiling and automated decisions](#ai-profiling-and-automated-decisions). Where this information comes from is in [Executives: where your data comes from](#executives-where-your-data-comes-from).
+**Information about executives.** Uncava holds professional information about executives so that search firms can research a market: name, current and past roles and employers, location, education, the public LinkedIn profile URL and profile content, and, where a firm requests it, business email and phone. Firms may add notes, documents, compensation and notice period they learn from the executive, and may record a person's nationality and gender. Uncava's AI may propose seniority and years of experience, summarise a person's background, notes and calls, and, where a firm turns the feature on, draft an assessment against a role; it never guesses gender or nationality. See [AI, profiling and automated decisions](#ai-profiling-and-automated-decisions). Where this information comes from is in [Executives: where your data comes from](#executives-where-your-data-comes-from).
 
 **Website visits.** uncava.com is a static site. It runs analytics or advertising measurement only with your consent; the [Cookie notice](/cookies) lists any it uses. Our hosting provider records standard server logs (IP address, requested URL, time, user agent) for security and operations.
 
-**Website forms.** If you book a demo or subscribe to the newsletter, we receive what you type into the form: your name, work email, company and message, or your email address alone for the newsletter. The enquiry form is received by a Google Cloud function and sent to our support inbox as an email through Resend; the website itself stores nothing you type.
+**Website forms.** If you book a demo or subscribe to the newsletter, we receive what you type into the form: your name, work email, company and message, or your email address alone for the newsletter. The enquiry form is received by a Google Cloud function in the EU and sent to our support inbox as an email through Resend; the website itself stores nothing you type.
 
 ## Executives: where your data comes from
 
@@ -50,27 +47,29 @@ If you are an executive and have never used Uncava, your information reached it 
 - **Members of a firm using Uncava.** A consultant may capture your LinkedIn page with the UNCAVA Capture extension, which sends only your name and profile address; type in what they know; or upload a spreadsheet their firm already holds.
 - **Your own contact with a firm.** Emails you exchange with a consultant through Uncava, and calls with you that a consultant records with the Notetaker, if that firm uses those features.
 
-Uncava keeps the professional profiles it fetches from providers for up to [30] days so that it does not fetch the same profile twice. A firm that saves you to one of its records becomes the controller of that record.
+Uncava keeps the professional profiles it fetches from providers for up to 30 days so that it does not fetch the same profile twice. A firm that saves you to one of its records becomes the controller of that record.
 
-**When you are told.** The firm that holds your record is responsible for telling you, at the latest when it first contacts you or within one month of obtaining your data. [Whether and where Uncava relies on the exception for disproportionate effort, Art. 14(5)(b) GDPR, is to be confirmed with counsel.]
+**When you are told.** A firm that saves you to its workspace is responsible for telling you, at the latest when it first contacts you or within one month of obtaining your data. For the professional profiles Uncava obtains from data providers itself, this policy is our notice to you. If a firm adds you but never contacts you, your record is deleted six months after you were added or after the last position you were on closed, unless the firm is still working with you or has chosen to keep you.
 
 ## How we use information and why we may
 
-| Purpose                                                               | Whose data                        | Legal basis                                                                                                         | How long                                                        |
-| --------------------------------------------------------------------- | --------------------------------- | ------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
-| Providing the service: workspaces, records, search, reports           | users; executives (for each firm) | contract with you; for executives, the firm's legitimate interests                                                  | while the account or workspace exists                           |
-| Mapping executives, sourcing and enrichment, so firms can find talent | executives                        | legitimate interests: researching a market and approaching people about senior roles                                | the firm's chosen period; our provider cache [30 days]          |
-| Outreach the consultant writes, and reading the replies               | executives; users                 | the firm's legitimate interests; contract with the user                                                             | with the executive's record                                     |
-| AI features the firm turns on                                         | executives; users                 | the firm's legitimate interests; see [AI, profiling and automated decisions](#ai-profiling-and-automated-decisions) | with the record; a consultant can change or remove any AI value |
-| Connecting a mailbox, calendar or Zoom                                | users                             | consent, withdrawn by disconnecting                                                                                 | until you disconnect                                            |
-| Security: sign-in protection, rate limits, audit log                  | users                             | legitimate interests: keeping the service and its data safe                                                         | sessions [30 days] after expiry; audit log [period]             |
-| Service email: verification, invitations, resets, security notices    | users and invitees                | contract                                                                                                            | links [30 days] after expiry; invitations [90 days]             |
-| Billing                                                               | the paying admin                  | contract; legal obligation for tax records                                                                          | [statutory period]                                              |
-| Demo requests                                                         | website visitors                  | steps at your request before a contract                                                                             | [period]                                                        |
-| Newsletter                                                            | subscribers                       | consent [confirmed by double opt-in]; withdrawn by unsubscribing                                                    | until you unsubscribe                                           |
-| Answering legal requests and meeting legal duties                     | anyone                            | legal obligation                                                                                                    | as the law requires                                             |
+| Purpose                                                               | Whose data                        | Legal basis                                                                                                         | How long                                                              |
+| --------------------------------------------------------------------- | --------------------------------- | ------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| Providing the service: workspaces, records, search, reports           | users; executives (for each firm) | contract with you; for executives, the firm's legitimate interests                                                  | while the account or workspace exists                                 |
+| Mapping executives, sourcing and enrichment, so firms can find talent | executives                        | legitimate interests: researching a market and approaching people about senior roles                                | the firm's chosen period; our provider cache 30 days                  |
+| Outreach the consultant writes, and reading the replies               | executives; users                 | the firm's legitimate interests; contract with the user                                                             | with the executive's record                                           |
+| AI features the firm turns on                                         | executives; users                 | the firm's legitimate interests; see [AI, profiling and automated decisions](#ai-profiling-and-automated-decisions) | with the record; a consultant can change or remove any AI value       |
+| Connecting a mailbox, calendar or Zoom                                | users                             | consent, withdrawn by disconnecting                                                                                 | until you disconnect                                                  |
+| Security: sign-in protection, rate limits, audit log                  | users                             | legitimate interests: keeping the service and its data safe                                                         | sessions 30 days after expiry; audit log as long as security needs it |
+| Service email: verification, invitations, resets, security notices    | users and invitees                | contract                                                                                                            | links 30 days after expiry; invitations 90 days after use or expiry   |
+| Billing                                                               | the paying admin                  | contract; legal obligation for tax records                                                                          | as long as tax and accounting law requires                            |
+| Demo requests                                                         | website visitors                  | steps at your request before a contract                                                                             | 12 months after our last contact, unless you become a customer        |
+| Newsletter                                                            | subscribers                       | consent, withdrawn by unsubscribing                                                                                 | until you unsubscribe                                                 |
+| Answering legal requests and meeting legal duties                     | anyone                            | legal obligation                                                                                                    | as the law requires                                                   |
 
 Where we rely on legitimate interests we have weighed them against your interests and rights; the assessment is available on request from [privacy@uncava.com](mailto:privacy@uncava.com).
+
+Where a firm works under a law that offers no legitimate-interests basis, such as the UAE's federal data protection law, Uncava runs its workspace in consent mode: the firm asks each person for consent, and a request nobody answers is never treated as consent.
 
 We do not sell personal data, use it for advertising, or use your workspace content or mailbox data to train AI models.
 
@@ -78,14 +77,15 @@ We do not sell personal data, use it for advertising, or use your workspace cont
 
 ## AI, profiling and automated decisions
 
-Uncava uses Google's Vertex AI. Contact details are removed from what the model reads, and it is never given compensation or a firm's own columns. Every AI output is marked as the AI's on screen until a consultant confirms or changes it.
+Uncava uses Google's Gemini models on Vertex AI, through Google Cloud's EU endpoint. Contact details are removed from what the model reads, and it is never given compensation or a firm's own columns. Every AI output is marked as the AI's on screen until a person confirms or changes it.
 
-- **Gender, years of experience and seniority.** When one is missing, the model proposes the most probable value from the profile: gender from the first name and any pronouns in the profile; years of experience from the earliest dated role or graduation year; seniority from the current title, employer size and career. A value already on the record is never replaced.
-- **Nationality.** The model places a person in one of eleven groups — the six Gulf states by name, Western expat, South Asian, Asian, Arab expat (non-GCC) and Other expat — or answers Unknown, with its confidence and the evidence for and against. Appearance, photos, religion and inferred ethnicity are never used as evidence. Only a high-confidence reading fills the field. [How nationality is handled for people in the EU, EEA and UK is to be confirmed.]
-- **Assessment drafts.** When a consultant asks, the model drafts the consultant's assessment against a position's brief: evidence and a 0–10 score per competency, and a report. The weighted total is calculated by the software. The consultant edits and submits it.
+- **Summaries.** The model summarises a person's professional background, and the notes and recorded calls a firm holds about them, so that a consultant can read them quickly.
+- **Years of experience and seniority.** When one is missing, the model proposes the most probable value from the profile: years of experience from the earliest dated role or graduation year; seniority from the current title, employer size and career. A value already on the record is never replaced.
+- **Gender and nationality are never inferred.** Uncava does not guess anyone's gender, nationality or origin. A firm may record them only from what it knows; they are visible only to the firm's own team, and reports to its clients show them only as totals.
+- **Assessment drafts.** When a consultant asks, the model drafts the consultant's assessment against a position's brief: evidence and a 0–10 score per competency, and a report. The consultant must confirm, change or clear each drafted score before the assessment can be submitted, and the weighted total is calculated by the software.
 - **Finding executives.** Which search results are suggested to a consultant is decided by fixed rules about the role, the company and the person's seniority, not by a model.
 
-Each firm decides whether these features run in its workspace. Gender inference, nationality inference, AI assessment drafts and automatic enrichment after capture are separate switches, and they start switched off in every new workspace. Turning gender or nationality inference off removes every value the AI proposed that no consultant confirmed.
+Each firm decides whether these features run in its workspace. AI assessment drafts and automatic enrichment after a profile is captured are separate switches, and they start switched off in every new workspace.
 
 **No decision about you is made by automated means alone.** A consultant decides what to keep, what to change and whether to approach you. You can ask for a human to review anything, give your view, and contest it, through [privacy@uncava.com](mailto:privacy@uncava.com) or the firm that holds your record.
 
@@ -93,7 +93,7 @@ Each firm decides whether these features run in its workspace. Gender inference,
 
 **You can object at any time to the use of your data based on legitimate interests**, including to being mapped, enriched or approached about roles. Where the use is for direct marketing, we and the firms stop without needing a reason.
 
-Tell the firm that contacted you, or write to [privacy@uncava.com](mailto:privacy@uncava.com). A firm can stop all contact with you, restrict its use of your record, or delete it and add you to its suppression list so that you are not added again. See [Requests about you](#requests-about-you).
+Every outreach email a firm sends through Uncava ends with a link that stops any further contact from that firm, and from which you can also ask for a copy of your data or its deletion. You can also tell the firm that contacted you, or write to [privacy@uncava.com](mailto:privacy@uncava.com). A firm can stop all contact with you, restrict its use of your record, or delete it and add you to its suppression list so that you are not added again. See [Requests about you](#requests-about-you).
 
 ## Google, Microsoft and Zoom data
 
@@ -135,17 +135,23 @@ We share personal data only with:
 
 ## International transfers
 
-Uncava is hosted on Google Cloud in the United States (`us-central1`). Its AI processing on Vertex AI runs in [region to confirm], and some sub-processors operate in the United States. Personal data from the UAE, Saudi Arabia, the EU, the UK and elsewhere is therefore transferred to the United States. We rely on [the EU-US Data Privacy Framework where the recipient is certified / the European Commission's standard contractual clauses / the UK International Data Transfer Addendum — mechanism per recipient to confirm], and on the equivalent mechanisms under the UAE and Saudi laws. A copy of the safeguards is available on request from [privacy@uncava.com](mailto:privacy@uncava.com).
+**Uncava is hosted in the European Union.** The application, its database, documents and logs run on Google Cloud in the Netherlands (`europe-west4`), and its AI runs on Vertex AI's EU endpoint. The mailbox and calendar connector (Nylas) and the Notetaker (Recall.ai) run in the EU, and our email is sent from Ireland through Resend.
+
+**Some providers process data outside the EU.** Resend keeps its account records and email logs in the United States; Stripe, ContactOut and Mapbox operate in the United States; and our other data providers are not limited to the EU. Each is named, with its location, on the [Sub-processors](/subprocessors) page. For these transfers we rely on the European Commission's standard contractual clauses, or on the EU-US Data Privacy Framework where the provider is certified, together with the UK International Data Transfer Addendum for data from the UK. If you allow optional cookies on uncava.com, their providers, named in the [Cookie notice](/cookies), may also process your data outside the EU.
+
+**Uncava is a UAE company.** Our staff may reach data held in the EU from the UAE to provide and support the service; for customer data from the EU or UK, that access is covered by the standard contractual clauses in our [Data processing addendum](/dpa#annex-2-transfer-mechanisms). Personal data from the UAE and Saudi Arabia is transferred to the EU under the conditions each country's data protection law sets for transfers abroad.
+
+A copy of the safeguards is available on request from [privacy@uncava.com](mailto:privacy@uncava.com).
 
 ## Retention
 
 - **Account data** — while your account exists. When you delete your account, your name, email, sessions, sign-in methods and second factor are deleted at once; what you did for a workspace stays the workspace's, recorded against an anonymous former member.
-- **Workspace content** — for as long as the workspace exists, under the firm's control. A firm chooses how long a candidate nobody is working with is kept (12 to 60 months, or until it deletes them) and reviews them before deletion. When a workspace is deleted, everything in it is deleted [30] days later and the firm receives a deletion certificate.
-- **Executive profiles from data providers** — cached for up to [30] days unless a firm saves them to a record.
+- **Workspace content** — for as long as the workspace exists, under the firm's control. A firm chooses how long a candidate nobody is working with is kept (12 to 60 months, 24 unless it chooses otherwise) and reviews them before deletion. Someone the firm added but never contacted is deleted after six months without review, as set out in [Executives: where your data comes from](#executives-where-your-data-comes-from). When a workspace is deleted, its members lose access at once and everything in it is deleted 30 days later; until then Uncava can restore it at the firm's request. The firm then receives a deletion certificate.
+- **Executive profiles from data providers** — cached for up to 30 days unless a firm saves them to a record.
 - **AI assessments and readings** — with the record they belong to; a consultant can change or remove them at any time.
-- **Security and server logs** — application logs 30 days; the audit log [retention period].
-- **Backups** — a deleted record remains in our backups until they age out, within [21] days. Backups are never restored to bring deleted data back.
-- **Website forms** — demo requests [period]; newsletter until you unsubscribe.
+- **Security and server logs** — application logs 30 days; the audit log, which records people by id only, for as long as it is needed to investigate misuse and meet legal duties.
+- **Backups** — a deleted record remains in our backups until they age out, within 21 days. Backups are never restored to bring deleted data back: a restore applies every deletion again.
+- **Website forms** — demo requests 12 months after our last contact unless you become a customer; newsletter until you unsubscribe.
 - **Mailbox and calendar access** — until you disconnect, which revokes it.
 
 ## Your rights
@@ -171,8 +177,8 @@ You may also complain to a data protection authority — in the UAE, the UAE Dat
 
 If you are an executive and want to know whether a firm using Uncava holds information about you, or want it corrected, deleted or no longer used:
 
-1. **Email [privacy@uncava.com](mailto:privacy@uncava.com)** with your full name, your LinkedIn profile address, and any email addresses or phone numbers you think may be held. We ask for nothing else, and only enough to be sure the request is yours — usually a reply from one of those addresses.
-2. **We find each firm whose workspace holds you** and pass your request to it, because each firm is the controller of its own records and answers you itself, within one month.
+1. **Email [privacy@uncava.com](mailto:privacy@uncava.com)** with your full name, your LinkedIn profile address, any email addresses or phone numbers you think may be held, and the firm that contacted you if you know it. We ask for nothing else, and only enough to be sure the request is yours — usually a reply from one of those addresses.
+2. **We pass your request to the firm**, because each firm is the controller of its own records and answers you itself, within one month. If you do not know which firm holds you, say so and we will check for you.
 3. **We act on what Uncava holds itself**: the professional profiles in our provider cache.
 
 You can also write to a firm directly if you know which one contacted you.
@@ -191,7 +197,7 @@ Uncava is a professional tool and is not directed at anyone under 18.
 
 ## Contact
 
-Uncava, [Registered address]. Email [privacy@uncava.com](mailto:privacy@uncava.com).
+Uncava, United Arab Emirates. Email [privacy@uncava.com](mailto:privacy@uncava.com).
 
 ## Changes to this policy
 
