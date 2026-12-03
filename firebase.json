@@ -190,8 +190,7 @@
       {
         "source": "/api/enquiry",
         "function": {
-          "functionId": "enquiry",
-          "region": "europe-west4"
+          "functionId": "enquiry"
         }
       }
     ]

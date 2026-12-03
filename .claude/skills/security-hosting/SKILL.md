@@ -58,7 +58,10 @@ that origin to `form-action` for `**` — the audit fails until you do.
 
 The site's one server endpoint. `/contact` posts to `/api/enquiry`; `hosting.rewrites` sends that to
 the `enquiry` Cloud Function (`functions/`, 2nd gen, `europe-west4`, codebase `website`), so the post
-is same-origin and `form-action 'self'` holds. The function never stores anything: it validates,
+is same-origin and `form-action 'self'` holds. The region is set only in `functions/src/index.ts`; the
+rewrite names none, so Hosting follows the region the function is deployed in. **Trap:** a region
+pinned on the rewrite breaks every preview deploy while a region move is unreleased ("present but in
+the wrong region"), because a preview deploys Hosting only. The function never stores anything: it validates,
 emails the enquiry to support@uncava.com through **Resend** (the account and verified uncava.com
 domain the app already uses, with the website's own sending-only key in Secret Manager as
 `RESEND_API_KEY`), and answers 303 to `/contact/thanks` or `/contact/error`. Guards: POST only;
