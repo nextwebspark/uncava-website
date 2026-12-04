@@ -10,16 +10,19 @@
 # Needs gcloud logged in as a project owner. No service-account key is ever created.
 set -euo pipefail
 
-PROJECT="${GCP_PROJECT:-hak-talent-mapping-fe0e5}"  # the Firebase project (number 760406747757), not the app's hak-talent-mapping
+# The website's own project, beside the app's uncava-prod in the same EU folder, so a website deployer
+# can never touch the app. The folder allows EU locations only (no 'global'), which is why the secret
+# below is pinned to the function's region.
+PROJECT="${GCP_PROJECT:-uncava-web}"
 REPO="${GITHUB_REPO:-nextwebspark/uncava-website}"
 SITE="$(node -p 'require("./firebase.json").hosting.site')"
 
 DEPLOY_SA="uncava-website-deployer"
 ENQUIRY_SA="uncava-website-enquiry"   # the enquiry function runs as this, and it can read one secret
 ENQUIRY_SECRET="RESEND_API_KEY"       # defineSecret() name in functions/src/index.ts
-FUNCTION_REGION="europe-west4"
-POOL="github-pool"                 # shared with the other apps in this project
-PROVIDER="uncava-website-provider" # its own: every existing provider is pinned to another repository
+FUNCTION_REGION="europe-west4"        # region in functions/src/index.ts
+POOL="github-pool"
+PROVIDER="uncava-website-provider"
 
 PROJECT_NUMBER="$(gcloud projects describe "$PROJECT" --format='value(projectNumber)')"
 DEPLOY_SA_EMAIL="${DEPLOY_SA}@${PROJECT}.iam.gserviceaccount.com"
@@ -119,7 +122,8 @@ fi
 if gcloud secrets describe "$ENQUIRY_SECRET" --project="$PROJECT" &>/dev/null; then
     echo "  ✓ secret ${ENQUIRY_SECRET} exists"
 else
-    gcloud secrets create "$ENQUIRY_SECRET" --project="$PROJECT" --replication-policy=automatic
+    gcloud secrets create "$ENQUIRY_SECRET" --project="$PROJECT" \
+        --replication-policy=user-managed --locations="$FUNCTION_REGION"
     echo "  ✓ created secret ${ENQUIRY_SECRET} (empty: add the key, see the steps below)"
 fi
 gcloud secrets add-iam-policy-binding "$ENQUIRY_SECRET" --project="$PROJECT" --quiet \
@@ -138,11 +142,17 @@ gcloud iam service-accounts add-iam-policy-binding "$ENQUIRY_SA_EMAIL" --project
     --member="serviceAccount:${DEPLOY_SA_EMAIL}" --role=roles/iam.serviceAccountUser >/dev/null
 echo "  ✓ deployer may act as ${ENQUIRY_SA} only"
 # firebase-tools refuses any functions deploy unless the deployer may act as the App Engine default
-# account, even when the function runs as its own. That account holds no roles here; keep it so.
-gcloud iam service-accounts add-iam-policy-binding "${PROJECT}@appspot.gserviceaccount.com" \
-    --project="$PROJECT" --quiet \
-    --member="serviceAccount:${DEPLOY_SA_EMAIL}" --role=roles/iam.serviceAccountUser >/dev/null
-echo "  ✓ deployer passes firebase-tools' App Engine account check"
+# account, even when the function runs as its own. That account holds no roles here; keep it so. A
+# project that never had App Engine has no such account, so there is nothing to allow.
+APPENGINE_SA_EMAIL="${PROJECT}@appspot.gserviceaccount.com"
+if gcloud iam service-accounts describe "$APPENGINE_SA_EMAIL" --project="$PROJECT" &>/dev/null; then
+    gcloud iam service-accounts add-iam-policy-binding "$APPENGINE_SA_EMAIL" \
+        --project="$PROJECT" --quiet \
+        --member="serviceAccount:${DEPLOY_SA_EMAIL}" --role=roles/iam.serviceAccountUser >/dev/null
+    echo "  ✓ deployer passes firebase-tools' App Engine account check"
+else
+    echo "  ✓ no App Engine default account in ${PROJECT}; nothing to allow"
+fi
 # firebase-tools reads the secret's version and policy at deploy time; scoped to this one secret.
 gcloud secrets add-iam-policy-binding "$ENQUIRY_SECRET" --project="$PROJECT" --quiet \
     --member="serviceAccount:${DEPLOY_SA_EMAIL}" --role=roles/secretmanager.admin >/dev/null

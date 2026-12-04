@@ -18,7 +18,7 @@ const limiter = new SubmissionLimiter(5, 10 * 60 * 1000);
 
 const SITE_ORIGINS = new Set(['https://uncava.com', 'https://www.uncava.com']);
 /* Preview channels (preview.yml) live on the Hosting site's own domain. */
-const PREVIEW_ORIGIN = /^https:\/\/uncava-website(--[a-z0-9-]+)?\.web\.app$/;
+const PREVIEW_ORIGIN = /^https:\/\/uncava-web(--[a-z0-9-]+)?\.web\.app$/;
 const EMULATOR_ORIGIN = /^http:\/\/(localhost|127\.0\.0\.1):\d+$/;
 
 export const enquiry = onRequest(
@@ -31,7 +31,7 @@ export const enquiry = onRequest(
     secrets: [resendApiKey],
     // Its own identity (scripts/gcp-bootstrap.sh), able to read the Resend key and nothing else. The
     // full address: firebase-tools does not expand the 'name@' shorthand when it binds the secret.
-    serviceAccount: 'uncava-website-enquiry@hak-talent-mapping-fe0e5.iam.gserviceaccount.com',
+    serviceAccount: 'uncava-website-enquiry@uncava-web.iam.gserviceaccount.com',
     invoker: 'public',
   },
   async (req, res) => {

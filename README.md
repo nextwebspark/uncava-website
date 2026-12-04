@@ -132,8 +132,16 @@ Hosting → release history → **Rollback**, then redeploy the tag so `version.
 
 ### One-time Google Cloud setup
 
-The site lives in the `hak-talent-mapping-fe0e5` Firebase project (not the app's `hak-talent-mapping`) as its own Hosting site (`hosting.site` in
-`firebase.json`), deployed by a keyless Workload Identity Federation identity. All of it is created by
+The site lives in its own GCP project, `uncava-web`, in the same EU-only folder as the app's
+`uncava-prod` but apart from it. The project is created by hand, once, as an owner of that folder:
+
+```bash
+gcloud projects create uncava-web --folder=582183464133 --name="Uncava website"
+gcloud billing projects link uncava-web --billing-account=<the account uncava-prod uses>
+```
+
+Its Hosting site is `hosting.site` in `firebase.json`, deployed by a keyless Workload Identity
+Federation identity. Everything after the project itself is created by
 one idempotent, re-runnable script:
 
 ```bash

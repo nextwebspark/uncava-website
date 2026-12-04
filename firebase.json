@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "site": "uncava-website",
+    "site": "uncava-web",
     "public": "dist",
     "cleanUrls": true,
     "trailingSlash": false,
