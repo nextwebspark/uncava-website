@@ -10,9 +10,9 @@ description: Security and hosting for uncava.com — Firebase Hosting config, se
 - `public: dist`, `cleanUrls: true`, `trailingSlash: false` — must match Astro's `trailingSlash:
 'never'` + `build.format: 'file'` (asserted by `tests/firebase-config.test.ts`).
 - `redirects` is where every retired URL gets its 301. Redirects run before static files.
-- `site: uncava-web` pins the Hosting site; `.firebaserc` names `uncava-web`, the website's own GCP
-  project, kept apart from the app's `uncava-prod` (same EU folder) so website CI can never deploy the
-  app. CI still passes `--project` explicitly.
+- `site: uncava-web` pins the Hosting site; `.firebaserc` names `uncava-website`, the website's own
+  GCP project (org folder `shared`), kept apart from the app's `uncava-prod` so website CI can never
+  deploy the app. CI still passes `--project` explicitly.
 
 ## Header rules: order is the mechanism
 
@@ -91,16 +91,17 @@ Repository (or `production` environment) variables — not secrets, they are ide
 `PUBLIC_NEWSLETTER_FORM_ENDPOINT`. Workflows skip with a notice when the
 first three are unset.
 
-GCP lives in `scripts/gcp-bootstrap.sh` (idempotent, re-runnable): project `uncava-web`, Hosting
+GCP lives in `scripts/gcp-bootstrap.sh` (idempotent, re-runnable): project `uncava-website`, Hosting
 site from `hosting.site` in `firebase.json`, a `github-pool` with this repo's own provider
 `uncava-website-provider` (condition `assertion.repository == 'nextwebspark/uncava-website'`), and the
 `uncava-website-deployer` account with `roles/firebasehosting.admin` +
 `roles/serviceusage.serviceUsageConsumer`, plus what a function deploy needs
 (`cloudfunctions.admin`, `run.admin`, `artifactregistry.admin`, `serviceAccountUser` on the
 enquiry runtime account only, `secretmanager.admin` on its one secret only). It also checks billing
-(Blaze) and creates the `RESEND_API_KEY` secret shell, replicated in `europe-west4` only: the folder's
-`gcp.resourceLocations` policy allows EU locations and rejects `global`, so anything new in the project
-must name an EU region. Change roles there, never in the console.
+(Blaze), creates the `RESEND_API_KEY` secret shell replicated in `europe-west4` only, and routes the
+`_Default` log sink into an EU bucket (`website-logs`; the project's own `_Default` bucket is `global`
+and cannot move). The org's `gcp.resourceLocations` policy allows EU locations and rejects `global`, so
+anything new in the project must name an EU region. Change roles there, never in the console.
 
 ## Workflows
 
