@@ -31,7 +31,7 @@ export const enquiry = onRequest(
     secrets: [resendApiKey],
     // Its own identity (scripts/gcp-bootstrap.sh), able to read the Resend key and nothing else. The
     // full address: firebase-tools does not expand the 'name@' shorthand when it binds the secret.
-    serviceAccount: 'uncava-website-enquiry@uncava-web.iam.gserviceaccount.com',
+    serviceAccount: 'uncava-website-enquiry@uncava-website.iam.gserviceaccount.com',
     invoker: 'public',
   },
   async (req, res) => {
