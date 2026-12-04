@@ -153,7 +153,7 @@ describe('handleEnquiry', () => {
   it('accepts a preview channel by its origin', async () => {
     const { all } = deps({ isAllowedOrigin: (origin) => origin.endsWith('.web.app') });
     const response = await handleEnquiry(
-      request(validForm, { headers: { origin: 'https://uncava-website--pr-12-abc.web.app' } }),
+      request(validForm, { headers: { origin: 'https://uncava-web--pr-12-abc.web.app' } }),
       all,
     );
 
