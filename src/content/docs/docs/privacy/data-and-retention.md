@@ -9,7 +9,7 @@ keywords:
   - data export
 sidebar:
   order: 1
-lastUpdated: 2026-11-29
+lastUpdated: 2026-12-04
 ---
 
 This page covers your own account and your workspace as a whole. For candidates’ privacy — notices, consent and their requests — see [Candidate privacy](/docs/privacy/candidate-privacy).
@@ -43,7 +43,7 @@ Deleting a workspace cannot be undone once it is purged. Keep a copy of anything
 
 ## Sub-processor changes (admins)
 
-Uncava announces any new outside provider that will handle your workspace’s data — a sub-processor — 30 days before it starts. Settings → **Data & retention** → **Sub-processor changes** lists each change, with **Object…** to send your objection before it takes effect.
+Uncava announces any new outside provider that will handle your workspace’s data — a sub-processor — 30 days before it starts. Settings → **Data & retention** → **Sub-processor changes** lists each change, with **Object…** to send your objection before it takes effect. Every other card on that page is explained in [Data & retention settings](/docs/privacy/data-and-retention-settings).
 
 ## Who can see what
 
