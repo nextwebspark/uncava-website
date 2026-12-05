@@ -11,7 +11,7 @@ keywords:
   - suppression list
 sidebar:
   order: 2
-lastUpdated: 2026-11-29
+lastUpdated: 2026-12-04
 ---
 
 Executive search holds personal details about people who never applied for a job. Uncava’s data protection features help your firm tell them, respect their choices and answer their requests, under data protection laws such as the GDPR.
@@ -22,12 +22,7 @@ These features appear once data protection is switched on for your workspace. If
 
 ## Set up your firm’s privacy details (admins)
 
-In Settings → **Data & retention** → **Candidate privacy**, record your firm as the controller:
-
-1. **Legal name** and **privacy contact**.
-2. **Notice link** — your firm’s own privacy notice.
-3. **Default lawful basis** — **Legitimate interest**, **Consent** or **Contract**, used unless another is recorded on the person.
-4. **Mode** — **Notices**, or **Notices and consent requests**.
+In Settings → **Data & retention** → **Candidate privacy**, record your firm as the controller: its jurisdiction, legal name, privacy contact, notice link, default lawful basis and mode. [Data & retention settings](/docs/privacy/data-and-retention-settings#candidate-privacy) explains each one, notice versions and the consent request options.
 
 ## Tell a candidate you hold their details
 
@@ -63,6 +58,8 @@ Requests a candidate makes on their privacy page reach your admins in the bell.
 - **Candidate retention** — how long candidates are kept. **Due for deletion** lists those past it, to **Keep** or **Delete**.
 - Anyone never contacted, and without consent, is deleted automatically six months after they were added.
 - **Export workspace data** downloads your whole workspace.
+
+Each is explained in [Data & retention settings](/docs/privacy/data-and-retention-settings#candidate-retention).
 
 :::caution[Your firm is the controller]
 Uncava gives you the tools; your firm decides its lawful basis, its notice and its retention period. Check these with your data protection adviser.
