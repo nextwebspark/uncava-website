@@ -10,10 +10,11 @@
 # Needs gcloud logged in as a project owner. No service-account key is ever created.
 set -euo pipefail
 
-# The website's own project, beside the app's uncava-prod in the same EU folder, so a website deployer
-# can never touch the app. The folder allows EU locations only (no 'global'), which is why the secret
-# below is pinned to the function's region.
-PROJECT="${GCP_PROJECT:-uncava-web}"
+# The website's own project (org folder 'shared'), apart from the app's uncava-prod, so a website
+# deployer can never touch the app. The org allows EU locations only (no 'global'), which is why the
+# secret and the log bucket below are pinned to the function's region. The Hosting site is not named
+# after the project: 'uncava-website' is held by the site in the old project.
+PROJECT="${GCP_PROJECT:-uncava-website}"
 REPO="${GITHUB_REPO:-nextwebspark/uncava-website}"
 SITE="$(node -p 'require("./firebase.json").hosting.site')"
 
@@ -60,8 +61,26 @@ gcloud services enable \
     iam.googleapis.com iamcredentials.googleapis.com sts.googleapis.com \
     cloudfunctions.googleapis.com run.googleapis.com cloudbuild.googleapis.com \
     artifactregistry.googleapis.com secretmanager.googleapis.com eventarc.googleapis.com pubsub.googleapis.com \
-    storage.googleapis.com cloudbilling.googleapis.com \
+    storage.googleapis.com cloudbilling.googleapis.com logging.googleapis.com \
     --project="$PROJECT"
+
+# ── Logs ──────────────────────────────────────────────────────────────────────
+# The project's _Default bucket was created in 'global', and a bucket cannot move. The function's
+# request logs carry visitors' IP addresses, so _Default is routed into a bucket in the EU instead.
+# _Required (admin audit logs, no visitor data) cannot be rerouted and stays where Google keeps it.
+say "Logs"
+LOG_BUCKET="website-logs"
+if gcloud logging buckets describe "$LOG_BUCKET" --location="$FUNCTION_REGION" --project="$PROJECT" &>/dev/null; then
+    echo "  ✓ log bucket ${LOG_BUCKET} exists in ${FUNCTION_REGION}"
+else
+    gcloud logging buckets create "$LOG_BUCKET" --location="$FUNCTION_REGION" --retention-days=30 \
+        --project="$PROJECT" --description="uncava.com logs, kept in the EU"
+    echo "  ✓ created log bucket ${LOG_BUCKET} in ${FUNCTION_REGION}"
+fi
+gcloud logging sinks update _Default \
+    "logging.googleapis.com/projects/${PROJECT}/locations/${FUNCTION_REGION}/buckets/${LOG_BUCKET}" \
+    --project="$PROJECT" --quiet >/dev/null
+echo "  ✓ _Default logs go to ${LOG_BUCKET}"
 
 # ── Firebase and the Hosting site ─────────────────────────────────────────────
 say "Firebase"
