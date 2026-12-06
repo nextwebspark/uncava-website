@@ -8,6 +8,7 @@ import {
   loadHostingConfig,
   parseCsp,
 } from '../scripts/lib/firebase-headers';
+import { providerOrigins } from '../src/lib/consent';
 
 const hosting = loadHostingConfig();
 const headersFor = (path: string) => effectiveHeaders(hosting.headers, path);
@@ -48,19 +49,24 @@ describe('hosting config', () => {
     },
   );
 
-  it('keeps marketing pages on a self-only policy with no inline code', () => {
+  it('keeps marketing pages self-only, plus the consented analytics tag, with no inline code', () => {
     const csp = cspFor('/contact');
 
-    expect(csp.get('script-src')).toEqual(["'self'"]);
+    expect(csp.get('script-src')).toEqual([
+      "'self'",
+      ...providerOrigins['google-analytics']['script-src'],
+    ]);
     expect(csp.get('style-src')).toEqual(["'self'"]);
     expect(headersFor('/contact').get('cross-origin-opener-policy')).toBe('same-origin');
   });
 
-  it('loosens the docs only as far as Starlight and Pagefind need', () => {
+  it('loosens the docs only as far as Starlight, Pagefind and the consented analytics tag need', () => {
     const scriptSrc = cspFor('/docs/companies/import-a-spreadsheet').get('script-src') ?? [];
 
     expect(scriptSrc).toContain("'wasm-unsafe-eval'");
-    expect(scriptSrc.some((source) => source.startsWith('https:'))).toBe(false);
+    expect(scriptSrc.filter((source) => source.startsWith('https:'))).toEqual(
+      providerOrigins['google-analytics']['script-src'],
+    );
   });
 
   it('allows the CMS its CDN and GitHub only under /admin, which is never indexed', () => {
