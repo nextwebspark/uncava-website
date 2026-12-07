@@ -32,7 +32,9 @@ export const enquiry = onRequest(
     // Its own identity (scripts/gcp-bootstrap.sh), able to read the Resend key and nothing else. The
     // full address: firebase-tools does not expand the 'name@' shorthand when it binds the secret.
     serviceAccount: 'uncava-website-enquiry@uncava-website.iam.gserviceaccount.com',
-    invoker: 'public',
+    // No `invoker`: the org policy (iam.managed.allowedPolicyMembers) forbids granting allUsers, so
+    // `invoker: 'public'` fails every deploy. The function is public because its Cloud Run service
+    // skips the invoker IAM check instead, set by deploy.yml after each deploy.
   },
   async (req, res) => {
     const dryRun = process.env['ENQUIRY_DRY_RUN'] === 'true';

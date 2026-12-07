@@ -106,6 +106,18 @@ jobs:
             --project "$FIREBASE_PROJECT_ID" \
             --message "${REF} ($(git rev-parse --short HEAD))" --non-interactive --force
 
+      # Hosting's /api/enquiry rewrite calls the function unauthenticated. The org policy forbids an
+      # allUsers invoker binding, so the service skips the invoker IAM check instead (Google's
+      # recommended route under domain-restricted sharing). Re-applied each time in case a deploy resets it.
+      - name: Keep the enquiry function reachable from Hosting
+        if: steps.config.outputs.enabled == 'true'
+        run: |
+          REGION="$(gcloud run services list --project "$FIREBASE_PROJECT_ID" \
+            --filter='metadata.name=enquiry' --format='value(metadata.labels."cloud.googleapis.com/location")')"
+          [ -n "$REGION" ] || { echo "::error::No enquiry service in ${FIREBASE_PROJECT_ID}."; exit 1; }
+          gcloud run services update enquiry --project "$FIREBASE_PROJECT_ID" --region "$REGION" \
+            --no-invoker-iam-check --quiet
+
       # A successful deploy means Firebase accepted the files, not that the site serves them as intended.
       - name: Smoke test
         if: steps.config.outputs.enabled == 'true'

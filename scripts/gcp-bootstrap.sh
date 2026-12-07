@@ -150,7 +150,8 @@ gcloud secrets add-iam-policy-binding "$ENQUIRY_SECRET" --project="$PROJECT" --q
 echo "  ✓ ${ENQUIRY_SA} can read ${ENQUIRY_SECRET}, and no other secret"
 
 # Deploying a 2nd-gen function: create and update it (functions + Cloud Run), make it publicly
-# invocable (run.admin sets that policy), and clean up old build images (artifactregistry).
+# invocable by turning off the service's invoker IAM check (run.admin; the org policy forbids an
+# allUsers binding), and clean up old build images (artifactregistry).
 for ROLE in roles/cloudfunctions.admin roles/run.admin roles/artifactregistry.admin; do
     gcloud projects add-iam-policy-binding "$PROJECT" \
         --member="serviceAccount:${DEPLOY_SA_EMAIL}" --role="$ROLE" --condition=None --quiet >/dev/null
