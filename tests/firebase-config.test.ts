@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { parse } from 'yaml';
 import astroConfig from '../astro.config.mjs';
 import {
   effectiveHeaders,
@@ -77,6 +78,16 @@ describe('hosting config', () => {
 
     expect(cspFor('/blog').get('script-src')).not.toContain('https://unpkg.com');
     expect(headersFor('/blog').get('x-robots-tag')).toBeUndefined();
+  });
+
+  it('lets the CMS reach its sign-in Worker, which refreshes expiring GitHub tokens', () => {
+    const cms = parse(readFileSync('public/admin/config.yml', 'utf8')) as {
+      backend: { base_url: string };
+    };
+    const authOrigin = new URL(cms.backend.base_url).origin;
+
+    expect(cspFor('/admin').get('connect-src')).toContain(authOrigin);
+    expect(cspFor('/blog').get('connect-src') ?? []).not.toContain(authOrigin);
   });
 
   it('caches hashed assets forever and HTML not at all', () => {
