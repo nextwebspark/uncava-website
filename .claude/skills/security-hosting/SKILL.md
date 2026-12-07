@@ -72,6 +72,15 @@ no CR/LF in single-line fields (header injection); five posts per address per te
 instance (hashed). Logs carry the outcome only, never what was typed. No auto-reply, so the form
 cannot mail a third party. It runs as `uncava-website-enquiry`, which can read that one secret.
 
+**Public without `allUsers`.** The project sits in the org, whose `iam.managed.allowedPolicyMembers`
+policy rejects any `allUsers` binding, and that constraint cannot list `allUsers` as an exception. So
+the function sets no `invoker`, and its Cloud Run service runs with the invoker IAM check off
+(`run.googleapis.com/invoker-iam-disabled`), which `deploy.yml` re-applies after every deploy. **Trap:**
+adding `invoker: 'public'` back fails every deploy at "Unable to set the invoker". A first deploy into
+a fresh org project fails the same way, because firebase-tools makes a new function public by default:
+the function is created anyway, so run `gcloud run services update enquiry --no-invoker-iam-check`
+once and re-run Deploy. If the org ever enforces `run.managed.requireInvokerIam`, this stops working.
+
 Why not post to the app (beta/app.uncava.com): the app's API is one origin with its SPA and assumes a
 signed-in, workspace-scoped caller; a public form there widens its surface, couples the two deploys,
 and needs a cross-origin `form-action`.
