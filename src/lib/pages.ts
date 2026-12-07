@@ -2,7 +2,10 @@ import { site } from './site';
 
 export interface StaticPageMeta {
   readonly path: string;
+  /** The page's name: breadcrumbs, the OG image label, llms.txt. */
   readonly title: string;
+  /** The `<title>` when it should carry the words people search for, not just the page's name. */
+  readonly searchTitle?: string;
   readonly ogTitle: string;
   readonly description: string;
   readonly noindex?: boolean;
@@ -19,6 +22,7 @@ export const staticPages = {
   forSearchFirms: {
     path: '/for-search-firms',
     title: 'Uncava for search firms',
+    searchTitle: 'Executive search software for search firms',
     ogTitle: 'Deliver more searches with the same team.',
     description:
       'Uncava for retained executive search firms: faster from brief to longlist, consistent quality across consultants, client-ready evidence at every stage.',
@@ -26,6 +30,7 @@ export const staticPages = {
   forInHouseTeams: {
     path: '/for-in-house-teams',
     title: 'Uncava for in-house talent teams',
+    searchTitle: 'Executive search software for in-house teams',
     ogTitle: 'Run senior searches with search-firm rigour.',
     description:
       'Uncava for in-house talent teams: run senior searches with search-firm rigour, earn credibility with hiring managers and shorten time to hire.',
@@ -33,6 +38,7 @@ export const staticPages = {
   about: {
     path: '/about',
     title: 'About Uncava',
+    searchTitle: 'About Uncava: built by executive search partners',
     ogTitle: 'Built by practitioners of retained executive search.',
     description:
       'Uncava is the operating system for executive search, designed by retained search partners for search firms and in-house talent teams in the Gulf.',
@@ -40,6 +46,7 @@ export const staticPages = {
   pricing: {
     path: '/pricing',
     title: 'Pricing',
+    searchTitle: 'Executive search software pricing',
     ogTitle: 'Pricing that fits how your team searches.',
     description:
       'Uncava pricing for search firms and in-house talent teams: what every workspace includes, and how to get a quote for your team.',
@@ -47,6 +54,7 @@ export const staticPages = {
   blog: {
     path: '/blog',
     title: 'Blog',
+    searchTitle: 'Executive search blog: research and market mapping',
     ogTitle: 'Field notes on executive search.',
     description:
       'Field notes on executive search: how research teams map markets, decide on companies and keep clients close to the search.',
@@ -77,6 +85,7 @@ export const staticPages = {
   security: {
     path: '/security',
     title: 'Security',
+    searchTitle: 'Security for confidential executive search',
     ogTitle: 'Confidential by design.',
     description:
       'How Uncava keeps executive search confidential: isolated workspaces, invitation-only membership, read-only client seats, and names masked before AI.',
@@ -141,3 +150,7 @@ export const staticPages = {
 } as const satisfies Record<string, StaticPageMeta>;
 
 export type StaticPageKey = keyof typeof staticPages;
+
+export function documentTitle(page: StaticPageMeta): string {
+  return page.searchTitle ?? page.title;
+}

@@ -20,11 +20,10 @@ export const site = {
 } as const;
 
 /**
- * The blog is built and reachable by its URL, but nothing links to it while this is false: no nav or
- * footer link, no RSS discovery link, and it stays out of the sitemap and llms.txt. Owner's call
- * (2026-11): hidden until there is more to read.
+ * While false, the blog is still built and reachable by its URL, but nothing links to it: no nav or
+ * footer link, no RSS discovery link, and it stays out of the sitemap and llms.txt.
  */
-export const blogListed = false;
+export const blogListed = true;
 
 /** Every published mailbox, by the job it does. The enquiry form delivers to `support`. */
 export const emails = {
@@ -48,6 +47,7 @@ export const primaryNav: readonly NavLink[] = [
   { label: 'FAQ', href: '/#faq' },
   { label: 'About', href: '/about' },
   { label: 'Pricing', href: '/pricing' },
+  ...(blogListed ? [{ label: 'Blog', href: '/blog' }] : []),
 ];
 
 export interface FooterColumn {

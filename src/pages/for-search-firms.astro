@@ -8,7 +8,7 @@ import PageHero from '~/components/marketing/PageHero.astro';
 import PointGrid from '~/components/marketing/PointGrid.astro';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import { buyerQuestions } from '~/lib/faq';
-import { staticPages } from '~/lib/pages';
+import { documentTitle, staticPages } from '~/lib/pages';
 import { breadcrumbList } from '~/lib/seo/jsonld';
 
 const page = staticPages.forSearchFirms;
@@ -42,7 +42,7 @@ const points = [
 ---
 
 <BaseLayout
-  title={page.title}
+  title={documentTitle(page)}
   description={page.description}
   ogTitle={page.ogTitle}
   theme="dark"

@@ -1,7 +1,7 @@
 ---
 import ButtonLink from '~/components/site/ButtonLink.astro';
 import BaseLayout from '~/layouts/BaseLayout.astro';
-import { staticPages } from '~/lib/pages';
+import { documentTitle, staticPages } from '~/lib/pages';
 import { blogListed } from '~/lib/site';
 
 const page = staticPages.notFound;
@@ -16,7 +16,7 @@ const destinations = [
 ---
 
 <BaseLayout
-  title={page.title}
+  title={documentTitle(page)}
   description={page.description}
   ogTitle={page.ogTitle}
   canonical={page.path}

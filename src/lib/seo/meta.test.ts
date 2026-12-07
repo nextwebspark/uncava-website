@@ -11,6 +11,10 @@ describe('composeTitle', () => {
     expect(composeTitle('Blog')).toBe('Blog — Uncava');
   });
 
+  it('does not repeat the brand in a title that already names it', () => {
+    expect(composeTitle('About Uncava')).toBe('About Uncava');
+  });
+
   it('drops the brand rather than push a long title past sixty characters', () => {
     const title = 'How to map an executive market before the kickoff call';
 

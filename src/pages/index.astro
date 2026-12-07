@@ -11,7 +11,7 @@ import StagesSection from '~/components/home/StagesSection.astro';
 import UncoverSection from '~/components/home/UncoverSection.astro';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import { homeFaq } from '~/lib/faq';
-import { staticPages } from '~/lib/pages';
+import { documentTitle, staticPages } from '~/lib/pages';
 import { organization, softwareApplication, webSite } from '~/lib/seo/jsonld';
 
 const page = staticPages.home;
@@ -31,7 +31,7 @@ const productFeatures = [
 ---
 
 <BaseLayout
-  title={page.title}
+  title={documentTitle(page)}
   description={page.description}
   ogTitle={page.ogTitle}
   ogImagePath="/og-image.png"

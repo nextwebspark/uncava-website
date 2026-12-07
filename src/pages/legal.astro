@@ -3,7 +3,7 @@ import { getEntry } from 'astro:content';
 import Icon from '~/components/site/Icon.astro';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import { legalDocuments } from '~/lib/legal-documents';
-import { staticPages } from '~/lib/pages';
+import { documentTitle, staticPages } from '~/lib/pages';
 import { breadcrumbList } from '~/lib/seo/jsonld';
 
 const page = staticPages.legal;
@@ -18,7 +18,7 @@ const listed = await Promise.all(
 ---
 
 <BaseLayout
-  title={page.title}
+  title={documentTitle(page)}
   description={page.description}
   ogTitle={page.ogTitle}
   jsonLd={[breadcrumbList([{ name: page.title, path: page.path }])]}
