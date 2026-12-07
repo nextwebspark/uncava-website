@@ -4,7 +4,13 @@ import sitemap from '@astrojs/sitemap';
 import starlight from '@astrojs/starlight';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
-import { blogListed } from './src/lib/site.ts';
+import { lastModifiedByPath } from './src/lib/sitemap-lastmod.ts';
+
+const lastModified = lastModifiedByPath({
+  blog: './src/content/blog',
+  docs: './src/content/docs',
+  legal: './src/content/legal',
+});
 
 export default defineConfig({
   site: 'https://uncava.com',
@@ -33,6 +39,7 @@ export default defineConfig({
       credits: false,
       titleDelimiter: '—',
       customCss: ['./src/styles/docs.css'],
+      routeMiddleware: './src/docs-route-middleware.ts',
       head: [{ tag: 'meta', attrs: { name: 'theme-color', content: '#08090b' } }],
       components: {
         Footer: './src/components/docs/DocsFooter.astro',
@@ -76,8 +83,11 @@ export default defineConfig({
     sitemap({
       filter: (page) =>
         !/\/(admin|404|contact\/thanks|contact\/error)(\/|$)/.test(new URL(page).pathname) &&
-        !page.endsWith('/docs') &&
-        (blogListed || !/^\/blog(\/|$)/.test(new URL(page).pathname)),
+        !page.endsWith('/docs'),
+      serialize: (item) => {
+        const date = lastModified.get(new URL(item.url).pathname);
+        return date ? { ...item, lastmod: date.toISOString() } : item;
+      },
     }),
   ],
   vite: {

@@ -5,26 +5,21 @@ export const site = {
   locale: 'en',
   ogLocale: 'en_GB',
   themeColor: '#08090b',
-  tagline: 'The operating system for executive search',
+  tagline: 'Executive search & talent mapping software',
   description:
-    'Uncava is the operating system for executive search: map the market, find who is in role, assess on evidence and agree the shortlist, in one place.',
+    'Executive search and talent mapping software for the UAE and Saudi Arabia: map the market, find who is in role, assess on evidence and agree the shortlist.',
   legalName: 'Uncava',
   registeredAddress: '[Registered address]',
   linkedIn: 'https://www.linkedin.com/company/uncava/',
   sameAs: ['https://www.linkedin.com/company/uncava/'] as readonly string[],
+  /** The markets Uncava is built for, as the About page states them. */
+  marketCountries: ['United Arab Emirates', 'Saudi Arabia'] as readonly string[],
   founder: {
     name: 'Hakan Alac',
     role: 'Founder',
     linkedIn: 'https://www.linkedin.com/in/hakanalac/',
   },
 } as const;
-
-/**
- * The blog is built and reachable by its URL, but nothing links to it while this is false: no nav or
- * footer link, no RSS discovery link, and it stays out of the sitemap and llms.txt. Owner's call
- * (2026-11): hidden until there is more to read.
- */
-export const blogListed = false;
 
 /** Every published mailbox, by the job it does. The enquiry form delivers to `support`. */
 export const emails = {
@@ -48,6 +43,7 @@ export const primaryNav: readonly NavLink[] = [
   { label: 'FAQ', href: '/#faq' },
   { label: 'About', href: '/about' },
   { label: 'Pricing', href: '/pricing' },
+  { label: 'Blog', href: '/blog' },
 ];
 
 export interface FooterColumn {
@@ -72,6 +68,8 @@ export const footerColumns: readonly FooterColumn[] = [
     links: [
       { label: 'For search firms', href: '/for-search-firms' },
       { label: 'For in-house teams', href: '/for-in-house-teams' },
+      { label: 'In the UAE', href: '/executive-search-software-uae' },
+      { label: 'In Saudi Arabia', href: '/executive-search-software-saudi-arabia' },
     ],
   },
   {
@@ -85,7 +83,7 @@ export const footerColumns: readonly FooterColumn[] = [
   {
     title: 'Resources',
     links: [
-      ...(blogListed ? [{ label: 'Blog', href: '/blog' }] : []),
+      { label: 'Blog', href: '/blog' },
       { label: 'Docs', href: '/docs' },
       { label: 'Sign in', href: site.appUrl },
       { label: 'Legal', href: '/legal' },

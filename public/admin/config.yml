@@ -37,8 +37,14 @@ collections:
       - name: title
         label: Title
         widget: string
-        hint: The headline. Up to 100 characters; under 60 reads best in search results.
+        hint: The headline. Up to 100 characters; over 60, also fill in the search title below.
         pattern: ['^.{1,100}$', 'Use between 1 and 100 characters.']
+      - name: seoTitle
+        label: Search title
+        widget: string
+        required: false
+        hint: Shown in search results and browser tabs instead of the headline. Up to 60 characters. Needed only when the headline is longer.
+        pattern: ['^.{1,60}$', 'Use between 1 and 60 characters.']
       - name: description
         label: Description
         widget: text
@@ -72,6 +78,7 @@ collections:
           - { label: Research craft, value: research-craft }
           - { label: Client delivery, value: client-delivery }
           - { label: Product, value: product }
+          - { label: Hiring in the Gulf, value: hiring-in-the-gulf }
       - name: cover
         label: Cover image
         widget: image

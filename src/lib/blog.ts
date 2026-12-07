@@ -31,3 +31,13 @@ export function relatedPosts<T extends DatedEntry>(
     )
     .slice(0, limit);
 }
+
+export function authorPath(authorId: string): string {
+  return `/blog/author/${authorId}`;
+}
+
+/** The author page's search description, kept inside the 50–160 character budget. */
+export function authorDescription(name: string, role: string | undefined): string {
+  const who = role ? `${name}, ${role}` : name;
+  return `Articles on executive search, talent mapping and hiring in the Gulf by ${who}.`;
+}

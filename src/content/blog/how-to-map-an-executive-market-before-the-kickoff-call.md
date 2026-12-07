@@ -2,7 +2,7 @@
 title: How to map an executive market before the kickoff call
 description: A mandate is won or lost in its first week. A practical method for turning a role title into a defensible universe of companies and people.
 pubDate: 2026-09-14
-author: author-name
+author: hakan-alac
 tags:
   - market-mapping
   - research-craft
