@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { relatedPosts, selectPublished } from './blog';
+import { authorDescription, authorPath, relatedPosts, selectPublished } from './blog';
+import { DESCRIPTION_MAX, DESCRIPTION_MIN } from './seo/meta';
 
 const post = (id: string, pubDate: string, tags: string[], draft = false) => ({
   id,
@@ -38,5 +39,21 @@ describe('relatedPosts', () => {
       'one-shared-recent',
       'one-shared-older',
     ]);
+  });
+});
+
+describe('author pages', () => {
+  it('live under the blog at the author file name', () => {
+    expect(authorPath('hakan-alac')).toBe('/blog/author/hakan-alac');
+  });
+
+  it('describe the author within the search result budget', () => {
+    for (const description of [
+      authorDescription('Hakan Alac', 'Founder, Uncava'),
+      authorDescription('Al', undefined),
+    ]) {
+      expect(description.length).toBeGreaterThanOrEqual(DESCRIPTION_MIN);
+      expect(description.length).toBeLessThanOrEqual(DESCRIPTION_MAX);
+    }
   });
 });

@@ -45,7 +45,7 @@ Optional build-time environment variables (copy into `.env`, never commit it):
 | Variable                          | Effect                                                                                                                                                             |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `PUBLIC_DEMO_FORM_ENDPOINT`       | The `/contact` form posts here. Unset: the form shows the contact email instead of a submit button. Add the endpoint's origin to `form-action` in `firebase.json`. |
-| `PUBLIC_NEWSLETTER_FORM_ENDPOINT` | The blog's newsletter form posts here. Unset: a placeholder is shown. Same `form-action` rule.                                                                     |
+| `PUBLIC_NEWSLETTER_FORM_ENDPOINT` | The blog's newsletter form posts here. Unset: the newsletter band is left out. Same `form-action` rule.                                                            |
 | `PUBLIC_GA4_MEASUREMENT_ID`       | Google Analytics 4 (`G-…`), loaded only after a visitor allows analytics. Unset: no banner. See [Analytics and cookie consent](#analytics-and-cookie-consent).     |
 | `PUBLIC_LINKEDIN_PARTNER_ID`      | LinkedIn Insight Tag, loaded only after a visitor allows marketing. Unset: no banner. Same section.                                                                |
 

@@ -41,7 +41,7 @@ const necessaryItems: readonly StoredItem[] = [CONSENT_ITEM, THEME_ITEM];
       hidden
       class="consent-banner fixed inset-x-4 bottom-4 z-50 rounded-2xl border border-hairline bg-ink-3 p-5 text-d-text shadow-float sm:right-auto sm:w-[440px]"
     >
-      <div data-consent-question class="flex flex-col gap-3">
+      <div class="flex flex-col gap-3">
         <h2 id="consent-banner-title" class="text-[16px] leading-snug font-semibold">
           Cookies on uncava.com
         </h2>
@@ -60,21 +60,6 @@ const necessaryItems: readonly StoredItem[] = [CONSENT_ITEM, THEME_ITEM];
           </button>
           <button type="button" data-consent-open hidden class={quietButton}>
             Choose cookies
-          </button>
-        </div>
-      </div>
-      <div data-consent-confirmation hidden class="flex flex-col gap-3">
-        <p
-          data-consent-confirmation-text
-          tabindex="-1"
-          class="text-[15px] font-semibold outline-none"
-        />
-        <p class="text-[14px] leading-[1.55] text-d-text-2">
-          You can change this at any time in Cookie settings, at the foot of every page.
-        </p>
-        <div>
-          <button type="button" data-consent-action="hide" class={quietButton}>
-            Hide this message
           </button>
         </div>
       </div>
@@ -201,8 +186,6 @@ const necessaryItems: readonly StoredItem[] = [CONSENT_ITEM, THEME_ITEM];
 <style>
   /* Starlight has no Tailwind preflight, so [hidden] needs saying for the docs. */
   [data-consent-banner][hidden],
-  [data-consent-question][hidden],
-  [data-consent-confirmation][hidden],
   [data-consent-gpc][hidden] {
     display: none;
   }

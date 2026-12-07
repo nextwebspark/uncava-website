@@ -17,7 +17,9 @@ browser to see the motion. Its stylesheet is ported rule for rule into `src/styl
 
 **Don't build ahead of the design**: no new section, page or variant without an artboard or an
 explicit request. Dark pages without an artboard — `/contact`, `/about`, `/pricing`,
-`/for-search-firms`, `/for-in-house-teams`, `/contact/thanks|error` — reuse the home artboard's
+`/for-search-firms`, `/for-in-house-teams`, the Gulf country pages
+(`/executive-search-software-uae|saudi-arabia`, one `GulfMarketPage` fed by `src/lib/gulf-markets.ts`),
+`/contact/thanks|error` — reuse the home artboard's
 square-grid vocabulary (`sq-sec`, `sq-frame`, `sq-head`, `sq-list3`, `fk-*`, `faq`) through
 `SectionHead`, `PageHero` and `PointGrid`. `/security`, `/legal`, the legal documents and `/404` reuse
 the blog vocabulary and are dark only, with the home header and footer.
@@ -131,7 +133,7 @@ variant="paper" size="home"`), secondary the hairline `ghost`; on light pages th
 ## Header and footer
 
 Per the home artboard, on every page (`tone` dark, or `adaptive` on the blog with its light/dark
-toggle): mark (`BrandMark weight="fine"`) and wordmark; Product, How it works, FAQ, About, Pricing |
+toggle): mark (`BrandMark weight="fine"`) and wordmark; Product, How it works, FAQ, About, Pricing, Blog |
 Sign in, Book a demo. The header stays in view while the page scrolls (owner's request; the artboard
 draws it absolute): `sticky` on every page, `fixed` over the home hero, where it starts clear and
 turns translucent ink over the first 120px of scrolling (a CSS scroll timeline, `.site-header-overlay`
@@ -142,8 +144,8 @@ The docs header follows Linear's docs (owner's reference): a left column exactly
 (mark → `/`, divider, "Docs" → `/docs`, round search button) and a bar with the breadcrumb (Home /
 section), the round theme switch and a pill "Sign in".
 
-The blog is unlisted while `blogListed` in `src/lib/site.ts` is false (owner's call, 2026-11): no
-link to it anywhere, no RSS discovery link, out of the sitemap and llms.txt. Flip the flag to list it.
+The blog is listed (owner's call, 2026-12, matching the Blog artboard's header): Blog is the last
+header link and sits in the footer's Resources column.
 
 The footer departs from the artboard at the owner's request: a link directory. Logo, then five
 columns from `footerColumns` in `site.ts` (Product, Solutions, Company, Resources, Connect), then a
