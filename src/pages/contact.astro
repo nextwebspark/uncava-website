@@ -10,7 +10,7 @@ import {
   notBlankPattern,
   teamSizes,
 } from '~/lib/enquiry';
-import { staticPages } from '~/lib/pages';
+import { documentTitle, staticPages } from '~/lib/pages';
 import { breadcrumbList } from '~/lib/seo/jsonld';
 import { emails } from '~/lib/site';
 
@@ -46,7 +46,7 @@ const optional = 'font-normal text-d-text-3';
 ---
 
 <BaseLayout
-  title={page.title}
+  title={documentTitle(page)}
   description={page.description}
   ogTitle={page.ogTitle}
   theme="dark"

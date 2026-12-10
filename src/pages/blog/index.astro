@@ -3,7 +3,7 @@ import BlogListing from '~/components/blog/BlogListing.astro';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import { BLOG_TAG_SLUGS } from '~/lib/blog-tags';
 import { getPublishedPosts } from '~/lib/content';
-import { staticPages } from '~/lib/pages';
+import { documentTitle, staticPages } from '~/lib/pages';
 import { breadcrumbList } from '~/lib/seo/jsonld';
 
 const page = staticPages.blog;
@@ -15,7 +15,7 @@ const availableTags = BLOG_TAG_SLUGS.filter((slug) =>
 
 <BaseLayout
   themeSwitch
-  title={page.title}
+  title={documentTitle(page)}
   description={page.description}
   ogTitle={page.ogTitle}
   jsonLd={[breadcrumbList([{ name: 'Blog', path: page.path }])]}

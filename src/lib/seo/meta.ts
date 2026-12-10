@@ -4,11 +4,15 @@ export const TITLE_MAX = 60;
 export const DESCRIPTION_MIN = 50;
 export const DESCRIPTION_MAX = 160;
 
-/** Appends the brand unless doing so would push the title past what search results display. */
+/**
+ * Appends the brand unless the title already names it, or appending would push the title past what
+ * search results display.
+ */
 export function composeTitle(pageTitle: string | undefined): string {
   if (!pageTitle || pageTitle === site.name) {
     return `${site.name} — ${site.tagline}`;
   }
+  if (pageTitle.includes(site.name)) return pageTitle;
   const branded = `${pageTitle} — ${site.name}`;
   return branded.length <= TITLE_MAX ? branded : pageTitle;
 }

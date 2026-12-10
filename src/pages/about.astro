@@ -4,7 +4,7 @@ import SectionHead from '~/components/home/SectionHead.astro';
 import PageHero from '~/components/marketing/PageHero.astro';
 import PointGrid from '~/components/marketing/PointGrid.astro';
 import BaseLayout from '~/layouts/BaseLayout.astro';
-import { staticPages } from '~/lib/pages';
+import { documentTitle, staticPages } from '~/lib/pages';
 import { breadcrumbList, organization, type JsonLdNode } from '~/lib/seo/jsonld';
 import { absoluteUrl } from '~/lib/seo/url';
 import { emails, site } from '~/lib/site';
@@ -40,7 +40,7 @@ const aboutPage: JsonLdNode = {
 ---
 
 <BaseLayout
-  title={page.title}
+  title={documentTitle(page)}
   description={page.description}
   ogTitle={page.ogTitle}
   theme="dark"

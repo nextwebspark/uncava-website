@@ -4,7 +4,24 @@ import sitemap from '@astrojs/sitemap';
 import starlight from '@astrojs/starlight';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
+import { readFileSync, readdirSync } from 'node:fs';
+import { lastModifiedByPath } from './src/lib/sitemap-lastmod.ts';
 import { blogListed } from './src/lib/site.ts';
+
+/** @param {string} base @param {string} urlPrefix */
+function markdownFiles(base, urlPrefix) {
+  return readdirSync(base, { recursive: true, encoding: 'utf8' })
+    .filter((file) => /\.mdx?$/.test(file))
+    .map((file) => ({
+      path: `${urlPrefix}/${file.replace(/\.mdx?$/, '').replaceAll('\\', '/')}`,
+      source: readFileSync(`${base}/${file}`, 'utf8'),
+    }));
+}
+
+const lastModified = lastModifiedByPath(
+  markdownFiles('./src/content/blog', '/blog'),
+  markdownFiles('./src/content/docs/docs', '/docs'),
+);
 
 export default defineConfig({
   site: 'https://uncava.com',
@@ -78,6 +95,10 @@ export default defineConfig({
         !/\/(admin|404|contact\/thanks|contact\/error)(\/|$)/.test(new URL(page).pathname) &&
         !page.endsWith('/docs') &&
         (blogListed || !/^\/blog(\/|$)/.test(new URL(page).pathname)),
+      serialize: (item) => {
+        const date = lastModified.get(new URL(item.url).pathname);
+        return date ? { ...item, lastmod: date.toISOString() } : item;
+      },
     }),
   ],
   vite: {

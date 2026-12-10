@@ -6,7 +6,7 @@ import ButtonLink from '~/components/site/ButtonLink.astro';
 import PageHero from '~/components/marketing/PageHero.astro';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import type { FaqEntry } from '~/lib/faq';
-import { staticPages } from '~/lib/pages';
+import { documentTitle, staticPages } from '~/lib/pages';
 import { breadcrumbList } from '~/lib/seo/jsonld';
 import { emails } from '~/lib/site';
 
@@ -66,7 +66,7 @@ const pricingFaq: readonly FaqEntry[] = [
 ---
 
 <BaseLayout
-  title={page.title}
+  title={documentTitle(page)}
   description={page.description}
   ogTitle={page.ogTitle}
   theme="dark"

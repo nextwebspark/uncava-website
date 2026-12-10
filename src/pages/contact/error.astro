@@ -1,14 +1,14 @@
 ---
 import StatusPage from '~/components/site/StatusPage.astro';
 import BaseLayout from '~/layouts/BaseLayout.astro';
-import { staticPages } from '~/lib/pages';
+import { documentTitle, staticPages } from '~/lib/pages';
 import { emails } from '~/lib/site';
 
 const page = staticPages.contactError;
 ---
 
 <BaseLayout
-  title={page.title}
+  title={documentTitle(page)}
   description={page.description}
   ogTitle={page.ogTitle}
   noindex={page.noindex}
