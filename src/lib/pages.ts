@@ -5,6 +5,8 @@ export interface StaticPageMeta {
   readonly title: string;
   readonly ogTitle: string;
   readonly description: string;
+  /** A short name for the OG card's label when the title is written for search results. */
+  readonly section?: string;
   readonly noindex?: boolean;
 }
 
@@ -18,38 +20,59 @@ export const staticPages = {
   },
   forSearchFirms: {
     path: '/for-search-firms',
-    title: 'Uncava for search firms',
+    title: 'Executive search software for search firms',
+    section: 'For search firms',
     ogTitle: 'Deliver more searches with the same team.',
     description:
-      'Uncava for retained executive search firms: faster from brief to longlist, consistent quality across consultants, client-ready evidence at every stage.',
+      'Executive search software for retained search firms in the UAE and Saudi Arabia: faster from brief to longlist, consistent quality, client-ready evidence.',
   },
   forInHouseTeams: {
     path: '/for-in-house-teams',
-    title: 'Uncava for in-house talent teams',
+    title: 'Executive search software for in-house teams',
+    section: 'For in-house teams',
     ogTitle: 'Run senior searches with search-firm rigour.',
     description:
-      'Uncava for in-house talent teams: run senior searches with search-firm rigour, earn credibility with hiring managers and shorten time to hire.',
+      'Run C-suite and senior searches in-house with search-firm rigour: talent mapping, evidence-based assessment and shortlists hiring managers trust.',
   },
   about: {
     path: '/about',
-    title: 'About Uncava',
+    title: 'About us: executive search software for the Gulf',
+    section: 'About',
     ogTitle: 'Built by practitioners of retained executive search.',
     description:
-      'Uncava is the operating system for executive search, designed by retained search partners for search firms and in-house talent teams in the Gulf.',
+      'Uncava is executive search and talent mapping software, designed by retained search partners for search firms and in-house talent teams in the Gulf.',
   },
   pricing: {
     path: '/pricing',
-    title: 'Pricing',
+    title: 'Executive search software pricing',
+    section: 'Pricing',
     ogTitle: 'Pricing that fits how your team searches.',
     description:
-      'Uncava pricing for search firms and in-house talent teams: what every workspace includes, and how to get a quote for your team.',
+      'Uncava pricing for executive search firms and in-house talent teams: what every workspace includes, and how to get a quote for your team.',
   },
   blog: {
     path: '/blog',
-    title: 'Blog',
+    title: 'Executive search & talent mapping blog',
+    section: 'Blog',
     ogTitle: 'Field notes on executive search.',
     description:
-      'Field notes on executive search: how research teams map markets, decide on companies and keep clients close to the search.',
+      'Field notes on executive search and talent mapping in the Gulf: how research teams map markets, assess executives and keep clients close to the search.',
+  },
+  executiveSearchUae: {
+    path: '/executive-search-software-uae',
+    title: 'Executive search software for the UAE',
+    section: 'UAE',
+    ogTitle: 'Executive search software for the UAE.',
+    description:
+      'Executive search and talent mapping software for search firms and in-house teams in Dubai, Abu Dhabi and across the UAE: map the market, assess, shortlist.',
+  },
+  executiveSearchSaudiArabia: {
+    path: '/executive-search-software-saudi-arabia',
+    title: 'Executive search software for Saudi Arabia',
+    section: 'Saudi Arabia',
+    ogTitle: 'Executive search software for Saudi Arabia.',
+    description:
+      'Executive search and talent mapping software for search firms and in-house teams in Riyadh, Jeddah and across Saudi Arabia: map, assess and shortlist.',
   },
   contact: {
     path: '/contact',

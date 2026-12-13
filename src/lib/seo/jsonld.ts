@@ -11,6 +11,8 @@ export interface JsonLdGraph {
 const ORGANIZATION_ID = `${site.url}/#organization`;
 const WEBSITE_ID = `${site.url}/#website`;
 
+const areaServed = site.marketCountries.map((name) => ({ '@type': 'Country', name }));
+
 export function organization(): JsonLdNode {
   return {
     '@type': 'Organization',
@@ -20,6 +22,7 @@ export function organization(): JsonLdNode {
     legalName: site.legalName,
     logo: absoluteUrl('/apple-touch-icon.png'),
     email: emails.contact,
+    areaServed,
     ...(site.sameAs.length > 0 ? { sameAs: [...site.sameAs] } : {}),
     founder: {
       '@type': 'Person',
@@ -58,8 +61,43 @@ export function softwareApplication(input: {
     applicationCategory: 'BusinessApplication',
     applicationSubCategory: 'C-suite executive search, search strategy and talent mapping',
     operatingSystem: 'Web',
+    areaServed,
     ...(input.featureList && { featureList: [...input.featureList] }),
     publisher: { '@id': ORGANIZATION_ID },
+  };
+}
+
+export interface PersonInput {
+  readonly name: string;
+  /** The person's page on this site, when they have one. */
+  readonly path?: string | undefined;
+  readonly jobTitle?: string | undefined;
+  readonly description?: string | undefined;
+  readonly sameAs?: readonly string[] | undefined;
+}
+
+export function person(input: PersonInput): JsonLdNode {
+  const url = input.path ? absoluteUrl(input.path) : undefined;
+  return {
+    '@type': 'Person',
+    ...(url ? { '@id': `${url}#person`, url } : {}),
+    name: input.name,
+    ...(input.jobTitle ? { jobTitle: input.jobTitle } : {}),
+    ...(input.description ? { description: input.description } : {}),
+    ...(input.sameAs && input.sameAs.length > 0 ? { sameAs: [...input.sameAs] } : {}),
+  };
+}
+
+/** An author's page: the profile is the page's main entity, so search engines tie the posts to them. */
+export function profilePage(input: PersonInput & { readonly path: string }): JsonLdNode {
+  const url = absoluteUrl(input.path);
+  return {
+    '@type': 'ProfilePage',
+    '@id': `${url}#page`,
+    url,
+    inLanguage: site.locale,
+    mainEntity: person(input),
+    isPartOf: { '@id': WEBSITE_ID },
   };
 }
 
@@ -70,8 +108,7 @@ export interface BlogPostingInput {
   readonly imagePath: string;
   readonly publishedAt: Date;
   readonly updatedAt?: Date | undefined;
-  readonly authorName: string;
-  readonly authorUrl?: string | undefined;
+  readonly author: PersonInput;
   readonly tags: readonly string[];
 }
 
@@ -89,11 +126,7 @@ export function blogPosting(input: BlogPostingInput): JsonLdNode {
     dateModified: (input.updatedAt ?? input.publishedAt).toISOString(),
     inLanguage: site.locale,
     keywords: input.tags.join(', '),
-    author: {
-      '@type': 'Person',
-      name: input.authorName,
-      ...(input.authorUrl ? { url: input.authorUrl } : {}),
-    },
+    author: person(input.author),
     publisher: { '@id': ORGANIZATION_ID },
     isPartOf: { '@id': WEBSITE_ID },
   };

@@ -1,0 +1,42 @@
+---
+import DemoCta from '~/components/home/DemoCta.astro';
+import FaqSection from '~/components/home/FaqSection.astro';
+import MidCta from '~/components/home/MidCta.astro';
+import PageHero from '~/components/marketing/PageHero.astro';
+import PointGrid from '~/components/marketing/PointGrid.astro';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import type { GulfMarket } from '~/lib/gulf-markets';
+import { breadcrumbList } from '~/lib/seo/jsonld';
+
+interface Props {
+  market: GulfMarket;
+}
+
+const { market } = Astro.props;
+const { page, hero, context, cta, questions } = market;
+---
+
+<BaseLayout
+  title={page.title}
+  description={page.description}
+  ogTitle={page.ogTitle}
+  theme="dark"
+  jsonLd={[breadcrumbList([{ name: market.breadcrumb, path: page.path }])]}
+>
+  <PageHero
+    eyebrow={hero.eyebrow}
+    title={hero.title}
+    muted={hero.muted}
+    intro={hero.intro}
+    secondary={{ label: 'For search firms', href: '/for-search-firms' }}
+  />
+  <PointGrid
+    title={context.title}
+    muted={context.muted}
+    intro={context.intro}
+    points={context.points}
+  />
+  <MidCta title={cta.title} body={cta.body} />
+  <FaqSection questions={questions} />
+  <DemoCta />
+</BaseLayout>

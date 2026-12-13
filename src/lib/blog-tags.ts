@@ -3,6 +3,7 @@ export const BLOG_TAGS = [
   { slug: 'research-craft', label: 'Research craft' },
   { slug: 'client-delivery', label: 'Client delivery' },
   { slug: 'product', label: 'Product' },
+  { slug: 'hiring-in-the-gulf', label: 'Hiring in the Gulf' },
 ] as const;
 
 export type BlogTagSlug = (typeof BLOG_TAGS)[number]['slug'];

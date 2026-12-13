@@ -10,7 +10,7 @@ const validPost = {
   description:
     'A practical method for turning a role title into a defensible universe of companies and people.',
   pubDate: '2026-09-14',
-  author: 'author-name',
+  author: 'hakan-alac',
   tags: ['market-mapping'],
   cover: './cover.png',
   coverAlt: 'A globe with amber arcs linking cities.',
@@ -34,6 +34,15 @@ describe('blog frontmatter', () => {
 
   it('rejects a cover without alt text', () => {
     expect(blog.safeParse({ ...validPost, coverAlt: '  ' }).success).toBe(false);
+  });
+
+  it('asks for a shorter search title when the headline would be cut off in results', () => {
+    const longTitle = 'x'.repeat(61);
+
+    expect(blog.safeParse({ ...validPost, title: longTitle }).success).toBe(false);
+    expect(blog.safeParse({ ...validPost, title: longTitle, seoTitle: 'Short' }).success).toBe(
+      true,
+    );
   });
 
   it('keeps the in-product aside pointing inside the site', () => {

@@ -1,6 +1,6 @@
 import { z } from 'astro/zod';
 import { BLOG_TAG_SLUGS } from './blog-tags';
-import { DESCRIPTION_MAX, DESCRIPTION_MIN } from './seo/meta';
+import { DESCRIPTION_MAX, DESCRIPTION_MIN, TITLE_MAX } from './seo/meta';
 
 /**
  * The frontmatter contracts for the blog and authors collections. `image` and the author reference
@@ -11,25 +11,31 @@ export function blogSchema<TImage extends z.ZodType, TAuthor extends z.ZodType>(
   image: () => TImage;
   author: TAuthor;
 }) {
-  return z.object({
-    title: z.string().trim().min(1).max(100),
-    description: z.string().trim().min(DESCRIPTION_MIN).max(DESCRIPTION_MAX),
-    pubDate: z.coerce.date(),
-    updatedDate: z.coerce.date().optional(),
-    author: deps.author,
-    tags: z.array(z.enum(BLOG_TAG_SLUGS)).min(1),
-    cover: deps.image(),
-    coverAlt: z.string().trim().min(1).max(200),
-    draft: z.boolean().default(false),
-    canonical: z.url().optional(),
-    inUncava: z
-      .object({
-        text: z.string().trim().min(1).max(240),
-        href: z.string().startsWith('/'),
-        label: z.string().trim().min(1).max(40),
-      })
-      .optional(),
-  });
+  return z
+    .object({
+      title: z.string().trim().min(1).max(100),
+      seoTitle: z.string().trim().min(1).max(TITLE_MAX).optional(),
+      description: z.string().trim().min(DESCRIPTION_MIN).max(DESCRIPTION_MAX),
+      pubDate: z.coerce.date(),
+      updatedDate: z.coerce.date().optional(),
+      author: deps.author,
+      tags: z.array(z.enum(BLOG_TAG_SLUGS)).min(1),
+      cover: deps.image(),
+      coverAlt: z.string().trim().min(1).max(200),
+      draft: z.boolean().default(false),
+      canonical: z.url().optional(),
+      inUncava: z
+        .object({
+          text: z.string().trim().min(1).max(240),
+          href: z.string().startsWith('/'),
+          label: z.string().trim().min(1).max(40),
+        })
+        .optional(),
+    })
+    .refine((post) => post.seoTitle !== undefined || post.title.length <= TITLE_MAX, {
+      path: ['seoTitle'],
+      message: `A title over ${TITLE_MAX} characters is cut off in search results; add a shorter search title.`,
+    });
 }
 
 export function authorSchema<TImage extends z.ZodType>(deps: { image: () => TImage }) {

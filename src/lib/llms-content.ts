@@ -6,16 +6,18 @@ import type { MarkdownPage } from './llms';
 import { staticPages } from './pages';
 import { containsPlaceholder } from './placeholder';
 import { securityPoints, securityQuestions } from './security-points';
-import { blogListed, emails, site } from './site';
+import { emails, site } from './site';
 
 const listedPages: readonly LinkedPage[] = [
   staticPages.forSearchFirms,
   staticPages.forInHouseTeams,
+  staticPages.executiveSearchUae,
+  staticPages.executiveSearchSaudiArabia,
   staticPages.about,
   staticPages.pricing,
   staticPages.security,
   staticPages.contact,
-  ...(blogListed ? [staticPages.blog] : []),
+  staticPages.blog,
   staticPages.privacy,
   staticPages.terms,
   staticPages.subprocessors,
@@ -37,7 +39,7 @@ export function llmsInput(
     ],
     pages: listedPages,
     docs,
-    posts: blogListed ? posts : [],
+    posts,
   };
 }
 

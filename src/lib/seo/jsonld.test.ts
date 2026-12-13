@@ -5,6 +5,8 @@ import {
   faqPage,
   graph,
   organization,
+  person,
+  profilePage,
   serializeJsonLd,
   softwareApplication,
   techArticle,
@@ -47,6 +49,16 @@ describe('softwareApplication', () => {
     expect(app).not.toHaveProperty('offers');
     expect(app).not.toHaveProperty('aggregateRating');
   });
+
+  it('names the markets it serves, as the organization does', () => {
+    const app = softwareApplication({ description: 'Executive search workspace.' });
+
+    expect(app['areaServed']).toEqual(organization()['areaServed']);
+    expect(app['areaServed']).toEqual([
+      { '@type': 'Country', name: 'United Arab Emirates' },
+      { '@type': 'Country', name: 'Saudi Arabia' },
+    ]);
+  });
 });
 
 describe('blogPosting', () => {
@@ -56,7 +68,11 @@ describe('blogPosting', () => {
     path: '/blog/how-to-map/',
     imagePath: '/og/blog/how-to-map.png',
     publishedAt: new Date('2026-09-01T00:00:00Z'),
-    authorName: 'Author',
+    author: {
+      name: 'Hakan Alac',
+      path: '/blog/author/hakan-alac',
+      sameAs: ['https://www.linkedin.com/in/hakanalac/'],
+    },
     tags: ['Market mapping', 'Research craft'],
   };
 
@@ -77,6 +93,23 @@ describe('blogPosting', () => {
 
     expect(post['url']).toBe('https://uncava.com/blog/how-to-map');
     expect(post['image']).toBe('https://uncava.com/og/blog/how-to-map.png');
+  });
+
+  it('names its author as the same person their author page describes', () => {
+    const post = blogPosting(base);
+    const profile = profilePage({ ...base.author, path: '/blog/author/hakan-alac' });
+
+    expect(post['author']).toEqual(profile['mainEntity']);
+    expect(post['author']).toMatchObject({
+      '@id': 'https://uncava.com/blog/author/hakan-alac#person',
+      sameAs: ['https://www.linkedin.com/in/hakanalac/'],
+    });
+  });
+});
+
+describe('person', () => {
+  it('claims no page, title or profiles the author does not have', () => {
+    expect(person({ name: 'Uncava team' })).toEqual({ '@type': 'Person', name: 'Uncava team' });
   });
 });
 

@@ -1,0 +1,87 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import type { CollectionEntry } from 'astro:content';
+import AuthorAvatar from '~/components/blog/AuthorAvatar.astro';
+import NewsletterBand from '~/components/blog/NewsletterBand.astro';
+import PostCard from '~/components/blog/PostCard.astro';
+import Icon from '~/components/site/Icon.astro';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { authorDescription, authorPath } from '~/lib/blog';
+import { getAuthor, getPublishedPosts, minutesToRead } from '~/lib/content';
+import { breadcrumbList, profilePage } from '~/lib/seo/jsonld';
+
+export const getStaticPaths = (async () => {
+  const byAuthor = new Map<
+    string,
+    { author: CollectionEntry<'authors'>; posts: CollectionEntry<'blog'>[] }
+  >();
+  for (const post of await getPublishedPosts()) {
+    const author = await getAuthor(post);
+    const entry = byAuthor.get(author.id) ?? { author, posts: [] };
+    entry.posts.push(post);
+    byAuthor.set(author.id, entry);
+  }
+  return [...byAuthor.values()].map(({ author, posts }) => ({
+    params: { author: author.id },
+    props: { author, posts },
+  }));
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { author, posts } = Astro.props;
+const { name, role, bio, avatar, url } = author.data;
+const path = authorPath(author.id);
+---
+
+<BaseLayout
+  themeSwitch
+  title={`${name} — Blog`}
+  description={authorDescription(name, role)}
+  ogTitle={name}
+  jsonLd={[
+    profilePage({ name, path, jobTitle: role, description: bio, sameAs: url ? [url] : [] }),
+    breadcrumbList([
+      { name: 'Blog', path: '/blog' },
+      { name, path },
+    ]),
+  ]}
+>
+  <header class="container-page flex flex-col gap-5 pt-14 pb-10 md:pt-[88px] md:pb-14">
+    <p class="eyebrow text-accent-deep">
+      <a href="/blog" class="hover:underline">
+        Blog
+      </a>{' '}
+      · Author
+    </p>
+    <div class="flex items-center gap-4">
+      <AuthorAvatar name={name} avatar={avatar} size={40} />
+      <h1 class="text-[40px] leading-[1.02] tracking-display md:text-[52px]">{name}</h1>
+    </div>
+    {role && <p class="font-mono text-[13px] text-text-3">{role}</p>}
+    {bio && <p class="max-w-[640px] text-[17px] leading-[1.6] text-text-2 md:text-lg">{bio}</p>}
+    {url && (
+      <a
+        href={url}
+        rel="me noopener"
+        class="inline-flex min-h-11 items-center gap-2 self-start text-[15px] font-medium text-accent-deep hover:underline"
+      >
+        <Icon name="linkedin" />
+        {name} on LinkedIn
+      </a>
+    )}
+  </header>
+
+  <section aria-labelledby="author-posts" class="container-page pb-16 md:pb-24">
+    <h2 id="author-posts" class="mb-8 text-[28px] leading-tight tracking-title md:text-[34px]">
+      Posts by {name}
+    </h2>
+    <div class="grid gap-x-7 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+      {posts.map((post) => (
+        <PostCard post={post} minutes={minutesToRead(post)} />
+      ))}
+    </div>
+  </section>
+
+  <NewsletterBand />
+</BaseLayout>

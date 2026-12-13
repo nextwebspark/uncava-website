@@ -42,14 +42,6 @@ function globalPrivacyControl(): boolean {
   );
 }
 
-const confirmations = {
-  accept: 'You’ve accepted optional cookies.',
-  reject: 'You’ve rejected optional cookies.',
-  save: 'Your cookie settings are saved.',
-} as const;
-
-type Decision = keyof typeof confirmations;
-
 function start(bannerElement: HTMLElement, dialogElement: HTMLDialogElement): void {
   const state = resolveConsent(
     parseRecord(readStored(), providers, new Date()),
@@ -58,11 +50,6 @@ function start(bannerElement: HTMLElement, dialogElement: HTMLDialogElement): vo
   let applied = choicesOf(state);
   startAllowedTags(providers, applied);
 
-  const question = bannerElement.querySelector<HTMLElement>('[data-consent-question]');
-  const confirmation = bannerElement.querySelector<HTMLElement>('[data-consent-confirmation]');
-  const confirmationText = bannerElement.querySelector<HTMLElement>(
-    '[data-consent-confirmation-text]',
-  );
   const toggles = [...dialogElement.querySelectorAll<HTMLInputElement>('[data-consent-category]')];
 
   if (state.kind === 'ask') bannerElement.hidden = false;
@@ -83,7 +70,7 @@ function start(bannerElement: HTMLElement, dialogElement: HTMLDialogElement): vo
     return choices;
   }
 
-  function decide(decision: Decision, choices: ConsentChoices): void {
+  function decide(choices: ConsentChoices): void {
     store(choices);
     const withdrawn = withdrawnCategories(applied, choices);
     if (withdrawn.length > 0) {
@@ -94,12 +81,7 @@ function start(bannerElement: HTMLElement, dialogElement: HTMLDialogElement): vo
     applied = choices;
     startAllowedTags(providers, applied);
     if (dialogElement.open) dialogElement.close();
-    if (!bannerElement.hidden && question && confirmation && confirmationText) {
-      question.hidden = true;
-      confirmation.hidden = false;
-      confirmationText.textContent = confirmations[decision];
-      confirmationText.focus();
-    }
+    bannerElement.hidden = true;
   }
 
   function openSettings(): void {
@@ -120,11 +102,10 @@ function start(bannerElement: HTMLElement, dialogElement: HTMLDialogElement): vo
   document.addEventListener('click', (event) => {
     const target = event.target instanceof Element ? event.target : null;
     const action = target?.closest<HTMLElement>('[data-consent-action]')?.dataset['consentAction'];
-    if (action === 'accept') decide('accept', allAllowed());
-    else if (action === 'reject') decide('reject', NOTHING_ALLOWED);
-    else if (action === 'save') decide('save', chosenInDialog());
+    if (action === 'accept') decide(allAllowed());
+    else if (action === 'reject') decide(NOTHING_ALLOWED);
+    else if (action === 'save') decide(chosenInDialog());
     else if (action === 'close') dialogElement.close();
-    else if (action === 'hide') bannerElement.hidden = true;
   });
 }
 

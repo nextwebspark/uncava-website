@@ -8,7 +8,7 @@ import PostMeta from '~/components/blog/PostMeta.astro';
 import ButtonLink from '~/components/site/ButtonLink.astro';
 import Icon from '~/components/site/Icon.astro';
 import BaseLayout from '~/layouts/BaseLayout.astro';
-import { relatedPosts } from '~/lib/blog';
+import { authorPath, relatedPosts } from '~/lib/blog';
 import { blogTagLabel } from '~/lib/blog-tags';
 import { getAuthor, getPublishedPosts, minutesToRead } from '~/lib/content';
 import { blogPosting, breadcrumbList } from '~/lib/seo/jsonld';
@@ -37,8 +37,9 @@ const shareUrl = absoluteUrl(path);
 
 <BaseLayout
   themeSwitch
-  title={post.data.title}
+  title={post.data.seoTitle ?? post.data.title}
   description={post.data.description}
+  ogTitle={post.data.title}
   ogType="article"
   hasMarkdown
   canonical={post.data.canonical ?? path}
@@ -56,8 +57,12 @@ const shareUrl = absoluteUrl(path);
       imagePath: ogImagePathFor(path),
       publishedAt: post.data.pubDate,
       updatedAt: post.data.updatedDate,
-      authorName: author.data.name,
-      authorUrl: author.data.url,
+      author: {
+        name: author.data.name,
+        path: authorPath(author.id),
+        jobTitle: author.data.role,
+        sameAs: author.data.url ? [author.data.url] : [],
+      },
       tags: tagLabels,
     }),
     breadcrumbList([
@@ -96,7 +101,13 @@ const shareUrl = absoluteUrl(path);
           <div class="flex items-center gap-3">
             <AuthorAvatar name={author.data.name} avatar={author.data.avatar} size={40} />
             <div class="flex flex-col">
-              <span class="text-[15px] font-medium">{author.data.name}</span>
+              <a
+                href={authorPath(author.id)}
+                rel="author"
+                class="text-[15px] font-medium hover:text-accent-deep hover:underline"
+              >
+                {author.data.name}
+              </a>
               <PostMeta date={post.data.pubDate} minutes={minutes} />
             </div>
           </div>
