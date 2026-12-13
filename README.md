@@ -94,16 +94,22 @@ the content schemas must change together — see `.claude/skills/content-cms/SKI
 
 ### OAuth for Sveltia CMS
 
-GitHub sign-in in the CMS needs a small OAuth relay, the
-[Sveltia CMS Authenticator](https://github.com/sveltia/sveltia-cms-auth) on Cloudflare Workers:
+GitHub sign-in in the CMS goes through a small relay, the
+[Sveltia CMS Authenticator](https://github.com/sveltia/sveltia-cms-auth), deployed as the Cloudflare
+Worker `sveltia-cms-auth` at `https://sveltia-cms-auth.uncava-site.workers.dev` (the `nextwebspark`
+Cloudflare account). It is `backend.base_url` in `public/admin/config.yml`, and its origin is in the
+`/admin` `connect-src` in `firebase.json`, because the CMS refreshes expiring tokens through it.
 
-1. Deploy the worker (its README has a one-click deploy, or `wrangler deploy`).
-2. Create a GitHub OAuth App: homepage `https://uncava.com`, authorization callback
-   `https://<worker-host>/callback`.
-3. Set worker variables `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` (encrypted), and
-   `ALLOWED_DOMAINS=uncava.com`.
-4. Replace `https://[SVELTIA_AUTH_WORKER_HOST]` in `public/admin/config.yml` (`backend.base_url`) with
-   the worker URL.
+- **GitHub App:** "Uncava CMS sign-in", owned by `nextwebspark`, installed on this repository only,
+  with Contents and Pull requests read and write. User tokens expire after 8 hours and refresh
+  automatically. Its callback is `<worker>/callback`.
+- **Worker variables:** `GITHUB_CLIENT_ID` (the app's Client ID), `ALLOWED_DOMAINS=uncava.com`, and the
+  encrypted secret `GITHUB_CLIENT_SECRET`, which lives only in Cloudflare.
+- **Redeploy or rotate:** clone the authenticator, then
+  `npx wrangler deploy --var ALLOWED_DOMAINS:uncava.com --var GITHUB_CLIENT_ID:<client id>`; rotate the
+  secret in the GitHub App and run `npx wrangler secret put GITHUB_CLIENT_SECRET`.
+- A preview channel's `/admin` cannot sign in with GitHub (only `uncava.com` is allowed); use
+  **Sign In Using Access Token** with a fine-grained token there.
 
 ## Deploying
 
