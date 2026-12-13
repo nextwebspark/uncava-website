@@ -139,15 +139,14 @@ collections:
           label: Photo,
           widget: image,
           required: false,
-          hint: Square,
-          at least 160×160.,
+          hint: 'Square, at least 160×160.',
         }
       - {
           name: url,
-          label: Profile URL,
+          label: LinkedIn profile,
           widget: string,
           required: false,
-          hint: 'A full URL, e.g. https://www.linkedin.com/in/…',
+          hint: 'The full link, e.g. https://www.linkedin.com/in/your-name. Shown on your author page and posts.',
         }
 
   - name: legal
