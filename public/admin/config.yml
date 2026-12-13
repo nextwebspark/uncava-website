@@ -6,7 +6,7 @@ backend:
   repo: nextwebspark/uncava-website
   branch: main
   # The Sveltia CMS Authenticator (Cloudflare Worker) that completes GitHub OAuth. See README.
-  base_url: https://[SVELTIA_AUTH_WORKER_HOST]
+  base_url: https://sveltia-cms-auth.uncava-site.workers.dev
 
 publish_mode: editorial_workflow
 
