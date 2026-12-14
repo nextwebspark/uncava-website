@@ -2,10 +2,9 @@
 import { primaryNav, site } from '~/lib/site';
 import BrandMark from './BrandMark.astro';
 import Icon from './Icon.astro';
-import ThemeToggle from './ThemeToggle.astro';
 
 interface Props {
-  /** `adaptive` follows the page's light/dark switch and shows the toggle. */
+  /** `adaptive` follows the page's light/dark switch; the toggle itself lives in the footer. */
   tone: 'dark' | 'adaptive';
   overlay?: boolean;
 }
@@ -39,12 +38,7 @@ const primary = isDark
   ]}
 >
   <nav aria-label="Primary" class="relative">
-    <div
-      class:list={[
-        isDark ? 'container-wide' : 'container-page',
-        'flex items-center justify-between gap-4 py-4',
-      ]}
-    >
+    <div class="container-wide flex items-center justify-between gap-4 py-4">
       <a href="/" class="flex items-center gap-2.5 text-current" aria-label={`${site.name} home`}>
         <BrandMark size={26} weight="fine" />
         <span class="wordmark text-[15px]">{site.name}</span>
@@ -77,10 +71,6 @@ const primary = isDark
           Book a demo
         </a>
       </div>
-
-      {!isDark && (
-        <ThemeToggle class="ml-auto border-line text-text-2 hover:border-slate-line hover:text-text lg:ml-0" />
-      )}
 
       <details class="group lg:hidden">
         <summary class="grid size-11 cursor-pointer list-none place-items-center rounded-lg [&::-webkit-details-marker]:hidden">

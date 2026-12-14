@@ -2,6 +2,7 @@
 import { footerColumns, footerLegal, site } from '~/lib/site';
 import BrandMark from './BrandMark.astro';
 import CookieSettingsButton from './CookieSettingsButton.astro';
+import ThemeToggle from './ThemeToggle.astro';
 
 interface Props {
   tone?: 'dark' | 'adaptive';
@@ -27,12 +28,7 @@ function relFor(href: string): string | undefined {
 ---
 
 <footer class:list={['border-t text-[14px]', rule, isDark ? 'bg-ink' : 'bg-paper']}>
-  <div
-    class:list={[
-      isDark ? 'container-wide' : 'container-page',
-      'flex flex-col gap-14 pt-16 pb-12 md:pt-20',
-    ]}
-  >
+  <div class="container-wide flex flex-col gap-14 pt-16 pb-12 md:pt-20">
     <nav
       aria-label="Footer"
       class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-6"
@@ -91,9 +87,14 @@ function relFor(href: string): string | undefined {
           />
         </li>
       </ul>
-      <span class={isDark ? 'text-d-text-3' : 'text-text-3'}>
-        © {year} {site.name}. All rights reserved.
-      </span>
+      <div class="flex items-center gap-4">
+        <span class={isDark ? 'text-d-text-3' : 'text-text-3'}>
+          © {year} {site.name}. All rights reserved.
+        </span>
+        {!isDark && (
+          <ThemeToggle class="border-line text-text-2 hover:border-slate-line hover:text-text" />
+        )}
+      </div>
     </div>
   </div>
 </footer>

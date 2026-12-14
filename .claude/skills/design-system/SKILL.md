@@ -28,7 +28,7 @@ the blog vocabulary and are dark only, with the home header and footer.
 (`paper`, `panel`, `text`, `line` …); on a reading page (`BaseLayout theme="reading"`,
 `<html data-theme="dark">`) `global.css` maps those tokens to the ink values, so one set of markup
 serves both schemes. Only the blog (`themeSwitch`) and the docs offer a light mode, through
-`ThemeToggle` in the header; the choice is shared (`uncava-theme` in localStorage, `src/lib/theme.ts`)
+`ThemeToggle` (in the site footer on the blog, in the docs header); the choice is shared (`uncava-theme` in localStorage, `src/lib/theme.ts`)
 and applied before first paint by `public/theme-init.js`. In dark, `accent` stays the white-text
 fill and `accent-deep` (accent as text, links) becomes `d-accent`: write link and accent text as
 `accent-deep`, never `text-accent`. Use `text-panel` for text on a `bg-text` fill, never
@@ -132,8 +132,9 @@ variant="paper" size="home"`), secondary the hairline `ghost`; on light pages th
 
 ## Header and footer
 
-Per the home artboard, on every page (`tone` dark, or `adaptive` on the blog with its light/dark
-toggle): mark (`BrandMark weight="fine"`) and wordmark; Product, How it works, FAQ, About, Pricing, Blog |
+Per the home artboard, identical on every page (`tone` dark, or `adaptive` on the blog, which only
+recolours it), always `container-wide` so nothing shifts between pages; the blog's light/dark toggle
+sits in the footer's bottom row for that reason: mark (`BrandMark weight="fine"`) and wordmark; Product, How it works, FAQ, About, Pricing, Blog |
 Sign in, Book a demo. The header stays in view while the page scrolls (owner's request; the artboard
 draws it absolute): `sticky` on every page, `fixed` over the home hero, where it starts clear and
 turns translucent ink over the first 120px of scrolling (a CSS scroll timeline, `.site-header-overlay`
