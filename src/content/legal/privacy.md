@@ -1,5 +1,5 @@
 ---
-lastUpdated: 2026-12-03
+lastUpdated: 2026-12-17
 reviewedByCounsel: true
 ---
 
@@ -119,9 +119,17 @@ Uncava does not use Google Drive.
 
 **Calendar sync and the Notetaker through Recall.ai.** If your workspace chooses calendar sync through Recall.ai, the connection keys and your calendar refresh token are shared with Recall.ai to keep the calendar in sync. If a consultant sends the Notetaker into a call, Recall.ai receives the call's audio to produce its transcript. See [Sub-processors](/subprocessors).
 
+<a id="extension"></a>
+
 ## The Capture extension
 
-When you choose to capture a LinkedIn page, the UNCAVA Capture extension reads that page and sends the person's name and profile address, or the company on the page, to your workspace. It does nothing on pages you do not capture, and reads no other sites. It keeps your sign-in token in the browser's extension storage.
+When you choose to capture a LinkedIn page, the UNCAVA Capture extension reads that page and sends the person's name and profile address, or the company on the page, to your workspace. It reads nothing else on the page, does nothing on pages you do not capture, and reads no site other than LinkedIn and your workspace. It makes no requests to LinkedIn of its own.
+
+- **Kept in your browser.** Your sign-in token, the position you last filed into and the panel's settings stay in the browser's extension storage. Signing out of the extension clears them; so does removing the extension. The connection also appears in your account's active sessions, where you can end it.
+- **Sent only to your workspace.** What you capture, and any status, tags or note you add, go only to your Uncava workspace. The extension contains no analytics, advertising or third-party code, and it does not load code from outside the extension.
+- **What you capture** is kept and deleted with the rest of your workspace's records, as described under [Retention](#retention) and [Your rights](#your-rights).
+
+**Use of data received through the extension.** Uncava's use of information received through the UNCAVA Capture extension adheres to the [Chrome Web Store User Data Policy](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq), including the Limited Use requirements. We use it only to provide the capture feature described here; we do not sell it, use it for advertising or to determine creditworthiness, or transfer it except as needed to provide the feature, for security, to comply with law, or as part of a merger or acquisition with notice; and no person reads it except with your consent, for security, or to comply with law.
 
 ## Sharing and sub-processors
 
