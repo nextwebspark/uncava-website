@@ -27,7 +27,7 @@
   "dependencies": {
     "@astrojs/preact": "6.1.7",
     "@astrojs/rss": "4.0.20",
-    "@astrojs/sitemap": "3.7.7",
+    "@astrojs/sitemap": "3.7.8",
     "@astrojs/starlight": "0.43.3",
     "@astrojs/starlight-tailwind": "5.0.0",
     "@fontsource-variable/geist": "5.3.1",
@@ -35,7 +35,7 @@
     "@fontsource/geist": "5.3.1",
     "@fontsource/montserrat": "5.3.1",
     "@tailwindcss/vite": "4.3.5",
-    "astro": "7.5.0",
+    "astro": "7.5.2",
     "preact": "11.3.0",
     "satori": "0.64.3",
     "sharp": "0.35.6",
