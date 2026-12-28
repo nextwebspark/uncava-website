@@ -1898,3 +1898,51 @@ export function assessWithAi({ projectId, candidateId } = {}) {
     },
   ];
 }
+
+/**
+ * What Claude asks for on the consent screen. A verified app is read from its own site, which a local
+ * stack does not fetch.
+ */
+export const claudeConsent = () => [
+  {
+    match: '**/api/v1/oauth/consent-context*',
+    body: {
+      clientId: 'https://claude.ai/oauth/client-metadata',
+      clientName: 'Claude',
+      clientKind: 'CIMD',
+      clientHost: 'claude.ai',
+      verified: true,
+      clientUri: 'https://claude.ai',
+      logoUri: null,
+      redirectHost: 'claude.ai',
+      requestedScopes: [
+        'projects:read',
+        'projects:write',
+        'companies:read',
+        'companies:write',
+        'candidates:read',
+        'candidates:write',
+        'tasks:read',
+        'tasks:write',
+        'meetings:read',
+        'meetings:write',
+        'people:read',
+        'people:write',
+        'notes:read',
+        'notes:write',
+        'documents:read',
+        'candidates.contacts:read',
+        'candidates.compensation:read',
+        'candidates.demographics:read',
+      ],
+      workspaces: [
+        {
+          id: '00000000-0000-4000-8000-000000000001',
+          name: 'Meridian Search Partners',
+          eligible: true,
+          changesAllowed: true,
+        },
+      ],
+    },
+  },
+];

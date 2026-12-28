@@ -10,7 +10,7 @@ keywords:
   - REST
 sidebar:
   order: 1
-lastUpdated: 2026-11-29
+lastUpdated: 2026-12-28
 ---
 
 Uncava has three ways in for your own software. Each reads and changes the same positions, companies and executives your team sees on screen, and each sees no more than the person or key behind it could see.
@@ -29,7 +29,7 @@ Uncava has three ways in for your own software. Each reads and changes the same 
 :::note[What your workspace must switch on]
 
 - **Reading** through the API works as soon as you have a key.
-- **Changing data** through the API or the MCP server is off until a workspace admin allows it. See [Writes and retries](/docs/developers/writes-and-retries).
+- **Changing data** is off until a workspace admin allows it, with one switch for AI apps and another for API keys. See [Let an app make changes](/docs/developers/mcp-connect#let-an-app-make-changes) and [Writes and retries](/docs/developers/writes-and-retries).
 - **The MCP server** is turned on for each Uncava deployment. If its address answers `404`, it is not on for yours yet: [contact us](/contact).
 - **Webhooks** are added by a workspace admin in Settings → **Webhooks**.
 
@@ -40,17 +40,16 @@ Uncava has three ways in for your own software. Each reads and changes the same 
 Some things are a person's to do, so no key or AI app can do them:
 
 - sending an email or enrolling executives in a sequence
-- booking a meeting
 - looking up an email address or phone number
 - importing a spreadsheet
 
-For each, the API and the MCP server answer a link to the screen in Uncava where a person does it. See [Links into Uncava](/docs/developers/quickstart#hand-a-person-to-the-right-screen).
+An AI app cannot remove an executive either; the API can, naming the version it read. For each of these, the API and the MCP server answer a link to the screen in Uncava where a person does it. See [Links into Uncava](/docs/developers/quickstart#hand-a-person-to-the-right-screen).
 
 ## What never leaves Uncava
 
 - **Personal data needs its own permission.** An executive's contacts, package, gender and nationality come back empty unless the key or connection was given that permission.
-- **A guess is not a fact.** Seniority, nationality, gender and years of experience stay empty while they are only an AI suggestion that nobody has confirmed.
-- **Never sent:** AI assessments, and who added a row.
+- **A guess is not a fact.** Seniority and years of experience stay empty while they are only an AI suggestion that nobody has confirmed.
+- **Never sent:** AI assessments, who added a row, and a brief's internal notes.
 - **Webhook messages carry ids only,** never a note, a document, a task or a contact.
 
 ## The guides

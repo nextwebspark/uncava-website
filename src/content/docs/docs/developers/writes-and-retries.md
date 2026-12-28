@@ -10,19 +10,19 @@ keywords:
   - external writes
 sidebar:
   order: 6
-lastUpdated: 2026-11-29
+lastUpdated: 2026-12-28
 ---
 
-A key can change data as the screens do: open a position, add an executive, move a company's stage, plan a task, file a document or add a note. Every change is audited with the key that made it, and lands in the record's history.
+A key can change data as the screens do: open a position, add an executive, move a company's stage, plan a task, file a document, add a note or book a call. Every change is audited with the key that made it, and lands in the record's history.
 
 ## Three things must say yes
 
-1. **The key holds the write scope**, such as `candidates:write`. See [scopes](/docs/developers/authentication#scopes).
-2. **The workspace allows it.** A workspace admin turns on **Changes through API keys** under **Changes from outside Uncava** in Settings → **API keys**. It is off until then, and a change answers `403 EXTERNAL_WRITES_DISABLED`. Changes through AI apps have their own switch.
+1. **The key holds the write scope.** For example, `candidates:write` to change an executive. See [scopes](/docs/developers/authentication#scopes).
+2. **The workspace allows it.** A workspace admin turns on **Changes through API keys** under **Changes from outside Uncava** in Settings → **API keys**. It is off until then, and a change answers `403 EXTERNAL_WRITES_DISABLED`. Changes through AI apps have [their own switch](/docs/developers/mcp-connect#let-an-app-make-changes).
 3. **Whoever the key acts as could make the change.** A personal key acts as its owner, who must be able to work the position. A workspace key acts as its own service account, or as the member it names with `Uncava-On-Behalf-Of`.
 
 :::note[Not every deployment has writes yet]
-Changing data through the API is turned on for each Uncava deployment. Where it is not on, every write route answers `404`. If you need it, [contact us](/contact).
+Changing data through the API is turned on for each Uncava deployment. Where it is not on, every write route answers `404`. If you need it, [contact us](/contact). Changes through a [connected AI app](/docs/developers/mcp-connect) do not depend on it.
 :::
 
 ## Example
@@ -36,9 +36,33 @@ curl -s -X PUT "$BASE/projects/$PROJECT_ID/candidates/$CANDIDATE_ID/status" \
 
 A write answers the record as it now stands.
 
+## Look up what a change asks for
+
+Some changes name a person, a reason or a time. Read the list first:
+
+- **`reasonId`**, for a status that leaves the process such as not interested: `GET /projects/{projectId}/exit-reasons`
+- **`assigneeUserId`**, for planning or changing a task: `GET /projects/{projectId}/task-assignees`
+- **`ownerUserId`**, for giving a person an owner: `GET /people/owners`
+- **`startsAt`**, for booking or moving a call: `GET /projects/{projectId}/candidates/{candidateId}/meetings/slots` answers the free times
+
+Each exit reason lists the statuses it is offered at and whether it needs a `note`. Repeating a status change with the same reason and note changes nothing. A different reason for a status already held is `409 EXIT_REASON_NOT_OFFERED`: change it on the executive's record in Uncava.
+
+## Book a call
+
+`POST /projects/{projectId}/candidates/{candidateId}/meetings` books a call from the connected calendar of whoever the key acts as.
+
+:::caution[It sends a real invite]
+The executive receives the invite at once and moves to Engaged. Moving or cancelling the call tells them too.
+:::
+
+- The time must be free on that calendar, and the invite goes only to an address on file for the executive. One marked do not contact is refused.
+- Send an `Idempotency-Key`, so a retry sends no second invite.
+- After `502 MEETING_BOOK_UNCONFIRMED` the invite may have gone. List the executive's meetings before you book again.
+- Only a call booked in Uncava, on your own calendar, can be moved or cancelled.
+
 ## Retry an add safely: Idempotency-Key
 
-Routes that add something (`POST`) take an `Idempotency-Key` header. Send a new value you make, such as a UUID, with each add, and the same value again if you retry it.
+Routes that add something (`POST`) take an `Idempotency-Key` header. The one exception puts talent-pool people on a position, and adds nobody twice on its own. Send a new value you make, such as a UUID, with each add, and the same value again if you retry it.
 
 ```bash
 curl -s -X POST "$BASE/projects/$PROJECT_ID/candidates" \

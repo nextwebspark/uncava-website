@@ -9,7 +9,7 @@ keywords:
   - v1
 sidebar:
   order: 7
-lastUpdated: 2026-11-29
+lastUpdated: 2026-12-28
 ---
 
 ## Versions
@@ -23,12 +23,16 @@ The [OpenAPI document](/docs/developers/openapi.json) is generated from the runn
 
 ## Change log
 
-| Date                   | What changed                                                                                                                 |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| November 2026          | `notes:read` and `notes:write`: keys can read and add notes. Keys made earlier send no notes                                 |
-| [date to be confirmed] | Webhooks: `candidate.status_changed`, `candidate.added`, `candidate.removed`, `company.stage_changed` and `position.created` |
-| [date to be confirmed] | MCP server with OAuth sign-in, and the `mcp:use` scope for keys                                                              |
-| [date to be confirmed] | Writes: positions, companies, executives, tasks, documents, column values and tags, behind the workspace switch              |
-| [date to be confirmed] | `v1`: reads of positions, companies and executives                                                                           |
+| Date                   | What changed                                                                                                                                                   |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| December 2026          | AI apps connected with OAuth can change data, once an admin allows it and the person ticks each change. Apps connected earlier only read until connected again |
+| December 2026          | `meetings:read` and `meetings:write`: an executive's meetings, free times, and booking, moving and cancelling calls                                            |
+| December 2026          | New reads: a position's brief, the companies to leave out, exit reasons, who a task can go to and who may own a person                                         |
+| December 2026          | New changes: rewriting and pinning notes, changing and cancelling tasks, a person's owner, do not contact, and putting people on a position                    |
+| November 2026          | `notes:read` and `notes:write`: keys can read and add notes. Keys made earlier send no notes                                                                   |
+| [date to be confirmed] | Webhooks: `candidate.status_changed`, `candidate.added`, `candidate.removed`, `company.stage_changed` and `position.created`                                   |
+| [date to be confirmed] | MCP server with OAuth sign-in, and the `mcp:use` scope for keys                                                                                                |
+| [date to be confirmed] | Writes: positions, companies, executives, tasks, documents, column values and tags, behind the workspace switch                                                |
+| [date to be confirmed] | `v1`: reads of positions, companies and executives                                                                                                             |
 
 Next: browse every route in the [API reference](/docs/developers/api-positions).

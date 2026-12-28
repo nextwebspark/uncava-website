@@ -1,6 +1,6 @@
 ---
 title: Connect an MCP client
-description: Connect Claude, Claude Code, ChatGPT, Cursor or your own agent to the Uncava MCP server, with OAuth sign-in or an API key, step by step.
+description: Connect Claude, Claude Code, ChatGPT, Cursor or your own agent to the Uncava MCP server, and allow it to make changes, step by step.
 keywords:
   - MCP
   - Model Context Protocol
@@ -10,14 +10,15 @@ keywords:
   - OAuth
   - Streamable HTTP
 sidebar:
-  order: 14
-lastUpdated: 2026-11-29
+  order: 15
+lastUpdated: 2026-12-28
 ---
 
-Uncava runs an MCP server, so an AI app can read your positions and the companies and executives on them, and answer questions such as "Who are the finance chiefs at the shortlisted companies on the Group CFO search?"
+Uncava runs an MCP server, so an AI app can work with your positions and the companies and executives on them. Ask it "Who are the finance chiefs at the shortlisted companies on the Group CFO search?", or tell it "Mark Nadia Haddad as contacted" once your workspace allows changes.
 
 - **Server URL:** `https://beta.uncava.com/api/v1/mcp`. Copy it from Settings → **Connected AI apps**.
 - **Transport:** Streamable HTTP. The server is stateless and never streams.
+- **Reads, and changes you allow:** an app can also change where an executive or a company stands, plan tasks, write notes and book calls. See [Let an app make changes](#let-an-app-make-changes). Nothing is ever removed through MCP.
 - **Who may connect:** staff only. A hiring manager's or client contact's account cannot connect an app.
 
 :::note[Is it on for you?]
@@ -26,15 +27,28 @@ The MCP server is turned on for each Uncava deployment. If the server URL answer
 
 ## Two ways to sign in
 
-|                     | OAuth (recommended)                                                                                           | API key with AI access                                                                                                          |
-| ------------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| **For**             | Claude.ai, Claude Desktop, Claude Code, ChatGPT and any app that signs in by itself                           | Cursor, scripts, the Claude and OpenAI APIs, and anything that sends a fixed header                                             |
-| **How**             | Give the app the server URL. It opens Uncava, where you sign in, pick the workspace and tick what it may read | [Make a key](/docs/developers/authentication) with `mcp:use` (**AI access**) ticked, and give the app the key as a bearer token |
-| **Reaches**         | The one workspace you picked, and only the positions you can open                                             | A personal key: the positions you can open. A workspace key: every position                                                     |
-| **Can change data** | No, reads only for now                                                                                        | Yes, with a write scope and the workspace's permission                                                                          |
-| **Ends**            | When you press **Disconnect**, leave the workspace or change your password                                    | When you revoke the key or it expires                                                                                           |
+|                     | OAuth (recommended)                                                                                                      | API key with AI access                                                                                                          |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| **For**             | Claude.ai, Claude Desktop, Claude Code, ChatGPT and any app that signs in by itself                                      | Cursor, scripts, the Claude and OpenAI APIs, and anything that sends a fixed header                                             |
+| **How**             | Give the app the server URL. It opens Uncava, where you sign in, pick the workspace and tick what it may read and change | [Make a key](/docs/developers/authentication) with `mcp:use` (**AI access**) ticked, and give the app the key as a bearer token |
+| **Reaches**         | The one workspace you picked, and only the positions you can open                                                        | A personal key: the positions you can open. A workspace key: every position                                                     |
+| **Can change data** | Yes, each change you tick, with the workspace's permission                                                               | Yes, with a write scope and the workspace's permission                                                                          |
+| **Ends**            | When you press **Disconnect**, leave the workspace or change your password                                               | When you revoke the key or it expires                                                                                           |
 
 Both re-check your access on every call, so a position you lose today is gone from the app on its next call.
+
+## Let an app make changes
+
+Reading works as soon as an app is connected. For changes, two people say yes:
+
+1. **An admin allows them for the workspace**
+   In Settings → **API keys**, turn on **Changes through AI apps**. It is off until then, and apart from **Changes through API keys**.
+2. **You tick them when you connect**
+   The consent screen draws a **Change** box beside each subject's **Read**. Every change starts unticked, and ticking one ticks its read.
+
+While the workspace allows no changes, the consent screen offers none. An app connected before that only reads: connect it again to tick the changes. Turning the switch off stops every connection's changes at once and leaves its reads working.
+
+What each change covers is on [MCP tools](/docs/developers/mcp-tools#tools-that-change-data).
 
 ## Claude.ai and Claude Desktop
 
@@ -44,8 +58,8 @@ Both re-check your access on every call, so a position you lose today is gone fr
    Name it "Uncava" and paste the server URL.
 3. **Connect**
    Press **Connect**. Uncava opens.
-4. **Choose what Claude may read**
-   Sign in, pick the workspace and tick what Claude may read.
+4. **Choose what Claude may read and change**
+   Sign in, pick the workspace and tick what Claude may read and change.
 
 The consent screen shows Claude as **Verified**. On a Team or Enterprise plan, an owner may have to add the connector for the organisation first.
 
@@ -72,8 +86,8 @@ claude mcp add --transport http uncava https://beta.uncava.com/api/v1/mcp \
    Under **Apps**, choose **Create**.
 3. **Point it at Uncava**
    Name it "Uncava", paste the server URL and choose **OAuth** authentication.
-4. **Choose what ChatGPT may read**
-   Sign in, pick the workspace and tick what ChatGPT may read.
+4. **Choose what ChatGPT may read and change**
+   Sign in, pick the workspace and tick what ChatGPT may read and change.
 
 ## Cursor
 
@@ -168,14 +182,15 @@ To try the server by hand, run the MCP Inspector (`npx @modelcontextprotocol/ins
 
 ## When something goes wrong
 
-| What you see                                                      | Why                                                        | What to do                                              |
-| ----------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------- |
-| `401` with `WWW-Authenticate: Bearer resource_metadata=…`         | No credential, or one that has ended                       | Reconnect the app, or use a live key                    |
-| `403 insufficient_scope`                                          | An OAuth connection called a tool it was not granted       | Grant it when the app asks, or reconnect and tick it    |
-| A tool error: "This connection lacks …"                           | A key called a tool it lacks the scope for                 | Make a key with that scope                              |
-| A tool error: "No position … is readable through this connection" | The position is in another workspace, or you are not on it | Call `uncava_search_positions` to see what you can read |
-| `403` from a web page                                             | The page is on another site                                | Call the server from an app, not a web page             |
-| `404` on the server URL                                           | The MCP server is not on for this deployment               | [Contact us](/contact)                                  |
+| What you see                                                      | Why                                                        | What to do                                                   |
+| ----------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------ |
+| `401` with `WWW-Authenticate: Bearer resource_metadata=…`         | No credential, or one that has ended                       | Reconnect the app, or use a live key                         |
+| `403 insufficient_scope`                                          | An OAuth connection called a tool it was not granted       | Grant it when the app asks, or reconnect and tick it         |
+| A tool error: "This connection lacks …"                           | A key called a tool it lacks the scope for                 | Make a key with that scope                                   |
+| A tool error saying the workspace does not allow changes          | No admin has turned on **Changes through AI apps**         | Ask an admin, then connect the app again to tick the changes |
+| A tool error: "No position … is readable through this connection" | The position is in another workspace, or you are not on it | Call `uncava_search_positions` to see what you can read      |
+| `403` from a web page                                             | The page is on another site                                | Call the server from an app, not a web page                  |
+| `404` on the server URL                                           | The MCP server is not on for this deployment               | [Contact us](/contact)                                       |
 
 ## Disconnect
 

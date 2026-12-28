@@ -107,7 +107,7 @@ Needs `notes:read` and `candidates:read`. The notes about them on this position 
 | 200 | The executive's notes | [Notes](/docs/developers/api-objects#notes) |
 | 400 | A field is missing, too long or not one of its values (VALIDATION_FAILED), a workspace key named no member to write as (API_KEY_ON_BEHALF_OF_REQUIRED), or the body names a field this route does not take | [Problem](/docs/developers/api-objects#problem) |
 | 401 | The key is missing, invalid, revoked or expired (API_KEY_INVALID) | [Problem](/docs/developers/api-objects#problem) |
-| 403 | The key lacks a scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), or the caller may not work the position (FORBIDDEN) | [Problem](/docs/developers/api-objects#problem) |
+| 403 | The key lacks a scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), the caller may not work the position (FORBIDDEN), or the note is someone else's (COMPANY_NOTE_NOT_YOURS, PERSON_NOTE_NOT_YOURS) | [Problem](/docs/developers/api-objects#problem) |
 | 404 | No such position, company or executive in the key's workspace (NOT_FOUND) | [Problem](/docs/developers/api-objects#problem) |
 | 429 | Too many requests (RATE_LIMITED); wait for Retry-After seconds | [Problem](/docs/developers/api-objects#problem) |
 
@@ -133,7 +133,60 @@ Needs `notes:write`. About this position, or about them on every position with `
 | 201 | The note as added | JSON |
 | 400 | A field is missing, too long or not one of its values (VALIDATION_FAILED), a workspace key named no member to write as (API_KEY_ON_BEHALF_OF_REQUIRED), or the body names a field this route does not take | [Problem](/docs/developers/api-objects#problem) |
 | 401 | The key is missing, invalid, revoked or expired (API_KEY_INVALID) | [Problem](/docs/developers/api-objects#problem) |
-| 403 | The key lacks a scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), or the caller may not work the position (FORBIDDEN) | [Problem](/docs/developers/api-objects#problem) |
+| 403 | The key lacks a scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), the caller may not work the position (FORBIDDEN), or the note is someone else's (COMPANY_NOTE_NOT_YOURS, PERSON_NOTE_NOT_YOURS) | [Problem](/docs/developers/api-objects#problem) |
+| 404 | No such position, company or executive in the key's workspace (NOT_FOUND) | [Problem](/docs/developers/api-objects#problem) |
+| 429 | Too many requests (RATE_LIMITED); wait for Retry-After seconds | [Problem](/docs/developers/api-objects#problem) |
+
+## Rewrite a note on an executive
+
+```http
+PUT /api/v1/public/projects/{projectId}/candidates/{candidateId}/notes/{noteId}
+```
+
+Needs `notes:write`. Its author may rewrite it, or whoever may change anyone's notes. The new text replaces the old, as plain text; its kind is kept unless named, and when it happened, and which meeting it records, are kept. A workspace key names who it writes as with `Uncava-On-Behalf-Of`.
+
+| Parameter | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `projectId` | path | string (uuid) | yes | The position's id |
+| `candidateId` | path | string (uuid) | yes | The executive's id within the position |
+| `noteId` | path | string (uuid) | yes | The note's id |
+| `Uncava-On-Behalf-Of` | header | string (uuid) | no | A workspace key only: the user id of an active staff member this change is made for. It is checked against their own access and recorded as theirs; it never widens the key's. Required where the change is a person's: opening a position, changing a task, a note, the talent pool. |
+
+**Body** (`application/json`): [NoteRevision](/docs/developers/api-objects#noterevision)
+
+| Answer | When | Body |
+| --- | --- | --- |
+| 200 | The note as it now reads | [Note](/docs/developers/api-objects#note) |
+| 400 | A field is missing, too long or not one of its values (VALIDATION_FAILED), a workspace key named no member to write as (API_KEY_ON_BEHALF_OF_REQUIRED), or the body names a field this route does not take | [Problem](/docs/developers/api-objects#problem) |
+| 401 | The key is missing, invalid, revoked or expired (API_KEY_INVALID) | [Problem](/docs/developers/api-objects#problem) |
+| 403 | The key lacks a scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), the caller may not work the position (FORBIDDEN), or the note is someone else's (COMPANY_NOTE_NOT_YOURS, PERSON_NOTE_NOT_YOURS) | [Problem](/docs/developers/api-objects#problem) |
+| 404 | No such position, company or executive in the key's workspace (NOT_FOUND) | [Problem](/docs/developers/api-objects#problem) |
+| 409 | The note proves a consent answer (CONSENT_PROOF_LOCKED) | [Problem](/docs/developers/api-objects#problem) |
+| 429 | Too many requests (RATE_LIMITED); wait for Retry-After seconds | [Problem](/docs/developers/api-objects#problem) |
+
+## Pin or unpin a note on an executive
+
+```http
+PUT /api/v1/public/projects/{projectId}/candidates/{candidateId}/notes/{noteId}/pin
+```
+
+Needs `notes:write`. A pinned note leads the person's notes. A workspace key names who it acts for with `Uncava-On-Behalf-Of`.
+
+| Parameter | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `projectId` | path | string (uuid) | yes | The position's id |
+| `candidateId` | path | string (uuid) | yes | The executive's id within the position |
+| `noteId` | path | string (uuid) | yes | The note's id |
+| `Uncava-On-Behalf-Of` | header | string (uuid) | no | A workspace key only: the user id of an active staff member this change is made for. It is checked against their own access and recorded as theirs; it never widens the key's. Required where the change is a person's: opening a position, changing a task, a note, the talent pool. |
+
+**Body** (`application/json`): [NotePin](/docs/developers/api-objects#notepin)
+
+| Answer | When | Body |
+| --- | --- | --- |
+| 200 | The note as it now stands | [Note](/docs/developers/api-objects#note) |
+| 400 | A field is missing, too long or not one of its values (VALIDATION_FAILED), a workspace key named no member to write as (API_KEY_ON_BEHALF_OF_REQUIRED), or the body names a field this route does not take | [Problem](/docs/developers/api-objects#problem) |
+| 401 | The key is missing, invalid, revoked or expired (API_KEY_INVALID) | [Problem](/docs/developers/api-objects#problem) |
+| 403 | The key lacks a scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), the caller may not work the position (FORBIDDEN), or the note is someone else's (COMPANY_NOTE_NOT_YOURS, PERSON_NOTE_NOT_YOURS) | [Problem](/docs/developers/api-objects#problem) |
 | 404 | No such position, company or executive in the key's workspace (NOT_FOUND) | [Problem](/docs/developers/api-objects#problem) |
 | 429 | Too many requests (RATE_LIMITED); wait for Retry-After seconds | [Problem](/docs/developers/api-objects#problem) |
 
@@ -203,7 +256,7 @@ Needs `notes:read` and `companies:read`. Pinned first, then newest first.
 | 200 | The company's notes | [Notes](/docs/developers/api-objects#notes) |
 | 400 | A field is missing, too long or not one of its values (VALIDATION_FAILED), a workspace key named no member to write as (API_KEY_ON_BEHALF_OF_REQUIRED), or the body names a field this route does not take | [Problem](/docs/developers/api-objects#problem) |
 | 401 | The key is missing, invalid, revoked or expired (API_KEY_INVALID) | [Problem](/docs/developers/api-objects#problem) |
-| 403 | The key lacks a scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), or the caller may not work the position (FORBIDDEN) | [Problem](/docs/developers/api-objects#problem) |
+| 403 | The key lacks a scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), the caller may not work the position (FORBIDDEN), or the note is someone else's (COMPANY_NOTE_NOT_YOURS, PERSON_NOTE_NOT_YOURS) | [Problem](/docs/developers/api-objects#problem) |
 | 404 | No such position, company or executive in the key's workspace (NOT_FOUND) | [Problem](/docs/developers/api-objects#problem) |
 | 429 | Too many requests (RATE_LIMITED); wait for Retry-After seconds | [Problem](/docs/developers/api-objects#problem) |
 
@@ -229,8 +282,131 @@ Needs `notes:write`. Written as the key's owner, or the member a workspace key n
 | 201 | The note as added | JSON |
 | 400 | A field is missing, too long or not one of its values (VALIDATION_FAILED), a workspace key named no member to write as (API_KEY_ON_BEHALF_OF_REQUIRED), or the body names a field this route does not take | [Problem](/docs/developers/api-objects#problem) |
 | 401 | The key is missing, invalid, revoked or expired (API_KEY_INVALID) | [Problem](/docs/developers/api-objects#problem) |
-| 403 | The key lacks a scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), or the caller may not work the position (FORBIDDEN) | [Problem](/docs/developers/api-objects#problem) |
+| 403 | The key lacks a scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), the caller may not work the position (FORBIDDEN), or the note is someone else's (COMPANY_NOTE_NOT_YOURS, PERSON_NOTE_NOT_YOURS) | [Problem](/docs/developers/api-objects#problem) |
 | 404 | No such position, company or executive in the key's workspace (NOT_FOUND) | [Problem](/docs/developers/api-objects#problem) |
+| 429 | Too many requests (RATE_LIMITED); wait for Retry-After seconds | [Problem](/docs/developers/api-objects#problem) |
+
+## Rewrite a note on a company
+
+```http
+PUT /api/v1/public/projects/{projectId}/companies/{companyId}/notes/{noteId}
+```
+
+Needs `notes:write`. Its author may rewrite it, or whoever may change anyone's notes. The new text replaces the old, as plain text; the kind is kept unless named. A workspace key names who it writes as with `Uncava-On-Behalf-Of`.
+
+| Parameter | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `projectId` | path | string (uuid) | yes | The position's id |
+| `companyId` | path | string (uuid) | yes | The company's id within the position |
+| `noteId` | path | string (uuid) | yes | The note's id |
+| `Uncava-On-Behalf-Of` | header | string (uuid) | no | A workspace key only: the user id of an active staff member this change is made for. It is checked against their own access and recorded as theirs; it never widens the key's. Required where the change is a person's: opening a position, changing a task, a note, the talent pool. |
+
+**Body** (`application/json`): [NoteRevision](/docs/developers/api-objects#noterevision)
+
+| Answer | When | Body |
+| --- | --- | --- |
+| 200 | The note as it now reads | [Note](/docs/developers/api-objects#note) |
+| 400 | A field is missing, too long or not one of its values (VALIDATION_FAILED), a workspace key named no member to write as (API_KEY_ON_BEHALF_OF_REQUIRED), or the body names a field this route does not take | [Problem](/docs/developers/api-objects#problem) |
+| 401 | The key is missing, invalid, revoked or expired (API_KEY_INVALID) | [Problem](/docs/developers/api-objects#problem) |
+| 403 | The key lacks a scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), the caller may not work the position (FORBIDDEN), or the note is someone else's (COMPANY_NOTE_NOT_YOURS, PERSON_NOTE_NOT_YOURS) | [Problem](/docs/developers/api-objects#problem) |
+| 404 | No such position, company or executive in the key's workspace (NOT_FOUND) | [Problem](/docs/developers/api-objects#problem) |
+| 429 | Too many requests (RATE_LIMITED); wait for Retry-After seconds | [Problem](/docs/developers/api-objects#problem) |
+
+## Pin or unpin a note on a company
+
+```http
+PUT /api/v1/public/projects/{projectId}/companies/{companyId}/notes/{noteId}/pin
+```
+
+Needs `notes:write`. A pinned note leads the company's notes for everyone on the position. A workspace key names who it acts for with `Uncava-On-Behalf-Of`.
+
+| Parameter | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `projectId` | path | string (uuid) | yes | The position's id |
+| `companyId` | path | string (uuid) | yes | The company's id within the position |
+| `noteId` | path | string (uuid) | yes | The note's id |
+| `Uncava-On-Behalf-Of` | header | string (uuid) | no | A workspace key only: the user id of an active staff member this change is made for. It is checked against their own access and recorded as theirs; it never widens the key's. Required where the change is a person's: opening a position, changing a task, a note, the talent pool. |
+
+**Body** (`application/json`): [NotePin](/docs/developers/api-objects#notepin)
+
+| Answer | When | Body |
+| --- | --- | --- |
+| 200 | The note as it now stands | [Note](/docs/developers/api-objects#note) |
+| 400 | A field is missing, too long or not one of its values (VALIDATION_FAILED), a workspace key named no member to write as (API_KEY_ON_BEHALF_OF_REQUIRED), or the body names a field this route does not take | [Problem](/docs/developers/api-objects#problem) |
+| 401 | The key is missing, invalid, revoked or expired (API_KEY_INVALID) | [Problem](/docs/developers/api-objects#problem) |
+| 403 | The key lacks a scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), the caller may not work the position (FORBIDDEN), or the note is someone else's (COMPANY_NOTE_NOT_YOURS, PERSON_NOTE_NOT_YOURS) | [Problem](/docs/developers/api-objects#problem) |
+| 404 | No such position, company or executive in the key's workspace (NOT_FOUND) | [Problem](/docs/developers/api-objects#problem) |
+| 429 | Too many requests (RATE_LIMITED); wait for Retry-After seconds | [Problem](/docs/developers/api-objects#problem) |
+
+## List who a position's tasks can go to
+
+```http
+GET /api/v1/public/projects/{projectId}/task-assignees
+```
+
+Needs `tasks:read`. The people on the position's team, and the caller where their workspace role alone lets them work it. A `userId` here is a task's `assigneeUserId`.
+
+| Parameter | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `projectId` | path | string (uuid) | yes | The position's id |
+| `Uncava-On-Behalf-Of` | header | string (uuid) | no | A workspace key only: the user id of an active staff member this change is made for. It is checked against their own access and recorded as theirs; it never widens the key's. Required where the change is a person's: opening a position, changing a task, a note, the talent pool. |
+
+| Answer | When | Body |
+| --- | --- | --- |
+| 200 | The people, by name | [Colleagues](/docs/developers/api-objects#colleagues) |
+| 400 | A field is missing, out of range or not one of its values (VALIDATION_FAILED), the assignee is not on the position's team (TASK_ASSIGNEE_NOT_ON_TEAM), or the body names a field this route does not take | [Problem](/docs/developers/api-objects#problem) |
+| 401 | The key is missing, invalid, revoked or expired (API_KEY_INVALID) | [Problem](/docs/developers/api-objects#problem) |
+| 403 | The key lacks the scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), or the caller may not work the position or change the task (FORBIDDEN, TASK_NOT_YOURS) | [Problem](/docs/developers/api-objects#problem) |
+| 404 | No such position, executive or task in the key's workspace (NOT_FOUND) | [Problem](/docs/developers/api-objects#problem) |
+| 429 | Too many requests (RATE_LIMITED); wait for Retry-After seconds | [Problem](/docs/developers/api-objects#problem) |
+
+## Change a task's title, kind, assignee, due time or detail
+
+```http
+PUT /api/v1/public/projects/{projectId}/tasks/{taskId}
+```
+
+Needs `tasks:write`. Each field sent is changed and each left out is kept; an empty detail clears it. Mark a done task open before changing it; a cancelled one stays as it is (409 TASK_CLOSED). The task's own people, or whoever manages the position's team, may change it; a new assignee is told, as on screen. A workspace key names who it acts for with `Uncava-On-Behalf-Of`.
+
+| Parameter | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `projectId` | path | string (uuid) | yes | The position's id |
+| `taskId` | path | string (uuid) | yes | The task's id |
+| `Uncava-On-Behalf-Of` | header | string (uuid) | no | A workspace key only: the user id of an active staff member this change is made for. It is checked against their own access and recorded as theirs; it never widens the key's. Required where the change is a person's: opening a position, changing a task, a note, the talent pool. |
+
+**Body** (`application/json`): [TaskChange](/docs/developers/api-objects#taskchange)
+
+| Answer | When | Body |
+| --- | --- | --- |
+| 200 | The task as it now stands | [Task](/docs/developers/api-objects#task) |
+| 400 | A field is missing, out of range or not one of its values (VALIDATION_FAILED), the assignee is not on the position's team (TASK_ASSIGNEE_NOT_ON_TEAM), or the body names a field this route does not take | [Problem](/docs/developers/api-objects#problem) |
+| 401 | The key is missing, invalid, revoked or expired (API_KEY_INVALID) | [Problem](/docs/developers/api-objects#problem) |
+| 403 | The key lacks the scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), or the caller may not work the position or change the task (FORBIDDEN, TASK_NOT_YOURS) | [Problem](/docs/developers/api-objects#problem) |
+| 404 | No such position, executive or task in the key's workspace (NOT_FOUND) | [Problem](/docs/developers/api-objects#problem) |
+| 409 | The task is done or cancelled (TASK_CLOSED) | [Problem](/docs/developers/api-objects#problem) |
+| 429 | Too many requests (RATE_LIMITED); wait for Retry-After seconds | [Problem](/docs/developers/api-objects#problem) |
+
+## Cancel a task
+
+```http
+DELETE /api/v1/public/projects/{projectId}/tasks/{taskId}
+```
+
+Needs `tasks:write`. The task stays in the executive's history, marked cancelled; cancelling one already cancelled changes nothing. A workspace key names who it acts for with `Uncava-On-Behalf-Of`.
+
+| Parameter | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `projectId` | path | string (uuid) | yes | The position's id |
+| `taskId` | path | string (uuid) | yes | The task's id |
+| `Uncava-On-Behalf-Of` | header | string (uuid) | no | A workspace key only: the user id of an active staff member this change is made for. It is checked against their own access and recorded as theirs; it never widens the key's. Required where the change is a person's: opening a position, changing a task, a note, the talent pool. |
+
+| Answer | When | Body |
+| --- | --- | --- |
+| 204 | Cancelled |  |
+| 400 | A field is missing, out of range or not one of its values (VALIDATION_FAILED), the assignee is not on the position's team (TASK_ASSIGNEE_NOT_ON_TEAM), or the body names a field this route does not take | [Problem](/docs/developers/api-objects#problem) |
+| 401 | The key is missing, invalid, revoked or expired (API_KEY_INVALID) | [Problem](/docs/developers/api-objects#problem) |
+| 403 | The key lacks the scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), or the caller may not work the position or change the task (FORBIDDEN, TASK_NOT_YOURS) | [Problem](/docs/developers/api-objects#problem) |
+| 404 | No such position, executive or task in the key's workspace (NOT_FOUND) | [Problem](/docs/developers/api-objects#problem) |
 | 429 | Too many requests (RATE_LIMITED); wait for Retry-After seconds | [Problem](/docs/developers/api-objects#problem) |
 
 ## Mark a task done, or open it again
