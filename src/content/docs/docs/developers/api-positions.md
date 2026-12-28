@@ -1,10 +1,11 @@
 ---
 title: 'API reference: positions'
-description: 'Every Uncava API route for the calling key, positions, a position’s summary and whole stages, and links into Uncava, with parameters and answers.'
+description: 'Every Uncava API route for the calling key, positions, a position’s brief, summary and whole stages, and links into Uncava, with parameters.'
 keywords:
   - 'projects endpoint'
   - 'universe'
   - 'summary'
+  - 'brief'
   - 'links'
   - 'GET /projects'
 sidebar:
@@ -98,13 +99,34 @@ Needs `projects:read`.
 | 404 | No such position in the key's workspace (NOT_FOUND) | [Problem](/docs/developers/api-objects#problem) |
 | 429 | Too many requests (RATE_LIMITED); wait for Retry-After seconds | [Problem](/docs/developers/api-objects#problem) |
 
+## Read a position's brief
+
+```http
+GET /api/v1/public/projects/{projectId}/brief
+```
+
+Needs `projects:read`, and for a personal key a seat that works the position. The role, its place and reporting line, what it is responsible for and what executives are assessed on. `compensation` is filled only with `candidates.compensation:read`. The brief's internal notes are never sent.
+
+| Parameter | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `projectId` | path | string (uuid) | yes | The position's id |
+
+| Answer | When | Body |
+| --- | --- | --- |
+| 200 | The brief; blank where nothing has been written | [ProjectBrief](/docs/developers/api-objects#projectbrief) |
+| 400 | A parameter is out of range or not one of its values (VALIDATION_FAILED), or a universe too large for one call (PUBLIC_API_UNIVERSE_TOO_LARGE) | [Problem](/docs/developers/api-objects#problem) |
+| 401 | The key is missing, invalid, revoked or expired (API_KEY_INVALID) | [Problem](/docs/developers/api-objects#problem) |
+| 403 | The key lacks the scope (API_KEY_SCOPE_MISSING), or its owner has no seat on the position (FORBIDDEN) | [Problem](/docs/developers/api-objects#problem) |
+| 404 | No such position in the key's workspace (NOT_FOUND) | [Problem](/docs/developers/api-objects#problem) |
+| 429 | Too many requests (RATE_LIMITED); wait for Retry-After seconds | [Problem](/docs/developers/api-objects#problem) |
+
 ## Get a link to do something in Uncava
 
 ```http
 GET /api/v1/public/projects/{projectId}/links
 ```
 
-Needs `projects:read`. For what the API does not do (sending an email, booking a call, finding contact details, removing an executive over MCP, an import that enriches), the address of the screen where a person does it. The link carries no token: whoever opens it signs in as themselves, and the screen's own permissions apply.
+Needs `projects:read`. For what the API does not do (sending an email, finding contact details, removing an executive over MCP, an import that enriches), the address of the screen where a person does it. The link carries no token: whoever opens it signs in as themselves, and the screen's own permissions apply.
 
 | Parameter | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |

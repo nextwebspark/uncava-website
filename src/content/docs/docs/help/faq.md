@@ -10,7 +10,7 @@ keywords:
   - password reset
 sidebar:
   order: 1
-lastUpdated: 2026-11-29
+lastUpdated: 2026-12-28
 ---
 
 Quick answers to the questions search teams ask most. Can’t find yours? [Contact us](/contact).
@@ -97,6 +97,14 @@ Yes — export them to CSV or Excel and [import the spreadsheet](/docs/companies
 ### “Your team has reached this month’s fair use for this feature”
 
 AI features have a monthly allowance per workspace. The feature becomes available again next month. Everything else in Uncava keeps working.
+
+### Can Claude or ChatGPT update Uncava for me?
+
+Yes, once an admin turns on **Changes through AI apps** in Settings → **API keys** and you tick the changes when you connect the app. See [Connect Claude, ChatGPT or Cursor](/docs/ai/connect-ai-apps).
+
+### My AI app says it cannot make changes
+
+Either no admin has allowed changes yet, or you connected the app before they did. Once changes are allowed, connect the app again and tick them.
 
 ### Can I turn AI features off?
 

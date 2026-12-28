@@ -11,7 +11,7 @@ keywords:
   - permissions matrix
 sidebar:
   order: 2
-lastUpdated: 2026-11-29
+lastUpdated: 2026-12-28
 ---
 
 What you can do in Uncava depends on two things: your role in the workspace, and your place on each position.
@@ -55,6 +55,7 @@ A position always keeps at least one lead. Leads add team members, change their 
 | Archive or restore a position                    |   —   | Yes  |     —      |       —        |
 | Add business units or clients and their contacts |  Yes  | Yes  |    Yes     |       —        |
 | Archive a business unit or client                |  Yes  |  —   |     —      |       —        |
+| Let AI apps and API keys make changes            |  Yes  |  —   |     —      |       —        |
 | Read the brief, companies and executives         |  Yes  | Yes  |    Yes     |  Shared only   |
 
 :::note[Admins and archiving]

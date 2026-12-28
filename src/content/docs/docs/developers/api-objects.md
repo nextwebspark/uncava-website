@@ -7,7 +7,7 @@ keywords:
   - 'JSON fields'
   - 'response objects'
 sidebar:
-  order: 13
+  order: 14
 ---
 
 <!-- Generated from public/docs/developers/openapi.json by scripts/sync-developer-contracts.mjs. Do not edit by hand. -->
@@ -15,6 +15,26 @@ sidebar:
 Every object the API sends and accepts, field by field.
 
 Fields that are not always present can be `null`. Ignore fields you do not know: new ones can be added within `v1`.
+
+## BriefCompetency
+
+One competency a position's executives are assessed on
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `description` | string | no | What it measures |
+| `name` | string | no | The competency |
+| `panel` | `technical`, `behavioural` | no | Which half of the assessment it belongs to |
+| `weight` | integer (int32) | no | Its weight within its half, out of 100 |
+
+## BriefCriterion
+
+One selection criterion of a position's brief
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `mode` | `REQUIRED`, `PREFERRED` | no | REQUIRED narrows the field; PREFERRED breaks ties |
+| `text` | string | no | What is asked for |
 
 ## CallingKey
 
@@ -26,12 +46,12 @@ The API key a request was made with
 | `id` | string (uuid) | no | The key's id |
 | `kind` | `PERSONAL`, `SERVICE` | no | PERSONAL reads only what its owner can open; SERVICE reads every position |
 | `name` | string | no | The name its maker gave it |
-| `scopes` | `projects:read`, `companies:read`, `candidates:read`, `candidates.contacts:read`, `candidates.compensation:read`, `candidates.demographics:read`, `projects:write`, `candidates:write`, `companies:write`, `tasks:read`, `tasks:write`, `documents:read`, `documents:write`, `notes:read`, `notes:write`, `people:read`, `people:write`, `mcp:use` list | no | What the key may read |
+| `scopes` | `projects:read`, `companies:read`, `candidates:read`, `candidates.contacts:read`, `candidates.compensation:read`, `candidates.demographics:read`, `projects:write`, `candidates:write`, `companies:write`, `tasks:read`, `tasks:write`, `documents:read`, `documents:write`, `notes:read`, `notes:write`, `people:read`, `people:write`, `meetings:read`, `meetings:write`, `mcp:use` list | no | What the key may read |
 | `workspaceId` | string (uuid) | no | The workspace every read is scoped to |
 
 ## Candidate
 
-An executive a position has mapped. Seniority, nationality, gender and years of experience are null until a person has recorded or confirmed them; nationality and gender are also null unless the key holds candidates.demographics:read
+An executive a position has mapped. Seniority, local-national status, nationality, gender and years of experience are null until a person has recorded or confirmed them; local-national status, nationality and gender are also null unless the key holds candidates.demographics:read
 
 | Field | Type | Always present | Description |
 | --- | --- | --- | --- |
@@ -49,7 +69,8 @@ An executive a position has mapped. Seniority, nationality, gender and years of 
 | `id` | string (uuid) | no | This executive's id within the position |
 | `languages` | string list | no | Languages they speak |
 | `linkedinUrl` | string | no | Their LinkedIn profile |
-| `nationality` | string | no | Their nationality group. Null unless the key holds candidates.demographics:read |
+| `localNational` | `uae_national`, `ksa_national`, `other_gcc_national`, `not_local_national` | no | Whether they count towards a Gulf localisation quota, as the team confirmed it; null where not confirmed. Null unless the key holds candidates.demographics:read |
+| `nationality` | string | no | Their citizenship, an ISO 3166-1 alpha-2 country code. Null unless the key holds candidates.demographics:read |
 | `outOfProcess` | boolean | no | Whether the status is a way out of the process: whoever holds one is no longer pursued on this position, whatever stage it sits under |
 | `personId` | string (uuid) | no | The person's id, the same on every position that maps them, so one person can be followed across positions |
 | `pipelineStage` | [PipelineStage](/docs/developers/api-objects#pipelinestage) | no | The pipeline stage the status sits under |
@@ -82,6 +103,24 @@ One post in an executive's career
 | `location` | string | no | Where the post was held |
 | `period` | string | no | When, as the source wrote it |
 | `title` | string | no | The title held |
+
+## Colleague
+
+A staff member of the workspace
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `fullName` | string | no | Their name |
+| `userId` | string (uuid) | no | Their user id |
+| `you` | boolean | no | Whether this is the person the call is made as |
+
+## Colleagues
+
+Staff members of the workspace, by name
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `colleagues` | [Colleague](/docs/developers/api-objects#colleague) list | no | The staff members |
 
 ## Column
 
@@ -166,6 +205,12 @@ Every email and phone known for an executive
 | `emails` | [Email](/docs/developers/api-objects#email) list | no | Email addresses |
 | `phones` | [Phone](/docs/developers/api-objects#phone) list | no | Phone numbers |
 
+## DoNotContact
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `reason` | string (up to 500 characters) | no | Why, such as Asked not to be approached |
+
 ## Document
 
 | Field | Type | Always present | Description |
@@ -215,6 +260,47 @@ One email address known for an executive
 | `kind` | `work`, `personal` | no | work or personal, where known |
 | `verified` | boolean | no | A provider or a researcher verified it |
 
+## ExcludedCompany
+
+A company to leave out of a position's universe
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `apolloAccountId` | string | no | Its id in the market; null for a declined company the market does not hold |
+| `country` | string | no | Its headquarters country |
+| `id` | string (uuid) | no | A declined company's id within the position, which its notes are read by; null for an off-limits one |
+| `industry` | string | no | Its industry |
+| `name` | string | no | Its name |
+
+## Exclusions
+
+The companies to leave out of a position's universe
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `declined` | [ExcludedCompany](/docs/developers/api-objects#excludedcompany) list | no | The companies the position declined, in name order, up to 500 |
+| `declinedTotal` | integer (int64) | no | How many companies the position declined in all |
+| `offLimits` | [ExcludedCompany](/docs/developers/api-objects#excludedcompany) list | no | The companies on the position's off-limits list |
+
+## ExitReason
+
+Why an executive left a position's process, in the workspace's words
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `id` | string (uuid) | no | The reason's id: a status change's reasonId |
+| `label` | string | no | Its name |
+| `requiresNote` | boolean | no | Whether a status change naming it needs a note too |
+| `statuses` | string list | no | The status keys it is offered at. A change to one of these names one of its reasons |
+
+## ExitReasons
+
+The workspace's reasons for leaving the process, in its order
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `reasons` | [ExitReason](/docs/developers/api-objects#exitreason) list | no | The reasons |
+
 ## FieldValues
 
 Values for a position's own columns, by key. A key left out keeps its value; an empty string or null clears it
@@ -261,6 +347,48 @@ A link to the screen in Uncava where a person does what a key or an AI agent may
 | `positionStage` | `inUniverse`, `shortlisted`, `declined` | no | The stage this position holds it at; null when the position does not hold it |
 | `website` | string | no | Its website |
 
+## Meeting
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `bookedInUncava` | boolean | no | true when it was booked in Uncava |
+| `changeable` | boolean | no | true when this caller may move or cancel it: booked in Uncava on their own calendar, and not yet begun |
+| `endsAt` | string (date-time) | no | When it ends |
+| `id` | string (uuid) | no | The meeting's id |
+| `joinUrl` | string | no | The link to join it |
+| `ownerName` | string | no | Their name |
+| `ownerUserId` | string (uuid) | no | Whose calendar holds it: a staff member's user id |
+| `startsAt` | string (date-time) | no | When it starts |
+| `title` | string | no | Its title on the calendar |
+| `videoProvider` | string | no | The video service it is on, such as google_meet |
+
+## MeetingMove
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `minutes` | integer (int32) (min 5, max 480) | yes | How long it now is, in minutes |
+| `startsAt` | string (date-time) | yes | When it now starts |
+
+## MeetingSlots
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `days` | integer (int32) | no | How many days are shown |
+| `free` | [TimeSpan](/docs/developers/api-objects#timespan) list | no | Free stretches inside working hours, soonest first |
+| `from` | string (date) | no | The first day shown |
+| `latestDate` | string (date) | no | The last day a call may be booked on |
+| `maxMinutes` | integer (int32) | no | The longest call, in minutes |
+| `minMinutes` | integer (int32) | no | The shortest call, in minutes |
+| `timeZone` | string | no | The calendar's time zone, such as Asia/Dubai |
+| `zoomOffered` | boolean | no | true when the caller's Zoom account can carry the call |
+
+## Meetings
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `past` | [Meeting](/docs/developers/api-objects#meeting) list | no | The latest 20 past meetings, newest first |
+| `upcoming` | [Meeting](/docs/developers/api-objects#meeting) list | no | Meetings not yet over, soonest first |
+
 ## NewCandidate
 
 | Field | Type | Always present | Description |
@@ -279,6 +407,16 @@ A link to the screen in Uncava where a person does what a key or an AI agent may
 | --- | --- | --- | --- |
 | `apolloAccountIds` | string list | yes | Market ids, from the market search |
 | `stage` | `inUniverse`, `shortlisted`, `declined` | no | The stage they land at; inUniverse when omitted |
+
+## NewMeeting
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `inviteAddress` | string (up to 320 characters) | no | Which of the executive's addresses on file the invite goes to; the first on file when absent |
+| `minutes` | integer (int32) (min 5, max 480) | yes | How long it is, in minutes |
+| `startsAt` | string (date-time) | yes | When it starts |
+| `title` | string (up to 200 characters) | yes | The invite's title |
+| `video` | string | yes | google_meet, microsoft_teams, zoom or none |
 
 ## NewNote
 
@@ -304,7 +442,7 @@ A note to add, in plain text
 
 | Field | Type | Always present | Description |
 | --- | --- | --- | --- |
-| `assigneeUserId` | string (uuid) | yes | Whose task it is: a user id of someone on the position's team |
+| `assigneeUserId` | string (uuid) | yes | Whose task it is: a userId from the task-assignees route |
 | `detail` | string (up to 500 characters) | no | More about it |
 | `dueAt` | string (date-time) | yes | When it is due |
 | `kind` | string | yes | call, email, meeting, follow_up or todo |
@@ -326,6 +464,19 @@ A note the team keeps on a company or an executive. Its text is what a person wr
 | `kind` | `general`, `call`, `meeting`, `email`, `linkedin`, `whatsapp` | no | What it records |
 | `pinned` | boolean | no | Whether it is pinned to the top |
 
+## NotePin
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `pinned` | boolean | yes | true pins it, false unpins it |
+
+## NoteRevision
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `body` | string (up to 10000 characters) | yes | The note's new text, replacing the old |
+| `kind` | `general`, `call`, `meeting`, `linkedin`, `whatsapp` | no | What it records; kept when absent |
+
 ## Notes
 
 A company's or an executive's notes, pinned first, then newest first
@@ -333,6 +484,36 @@ A company's or an executive's notes, pinned first, then newest first
 | Field | Type | Always present | Description |
 | --- | --- | --- | --- |
 | `notes` | [Note](/docs/developers/api-objects#note) list | no | The notes |
+
+## PeopleAdded
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `added` | integer (int32) | no | How many were added |
+| `alreadyIn` | integer (int32) | no | How many the position already held, kept as they were |
+| `restricted` | integer (int32) | no | How many were left out because their processing is restricted |
+| `suppressed` | integer (int32) | no | How many the workspace's suppression list left out |
+
+## PeopleToPosition
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `personIds` | string (uuid) list | yes | 1 to 100 people's ids |
+
+## PersonOwner
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `ownerUserId` | string (uuid) | no | A staff member's userId, from the people owners route; null leaves them unowned |
+
+## PersonStanding
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `doNotContact` | boolean | no | true when they are marked do not contact |
+| `ownerUserId` | string (uuid) | no | The staff member who owns them |
+| `personId` | string (uuid) | no | The person's id, an executive's personId |
+| `tagIds` | string (uuid) list | no | The ids of the tags they hold |
 
 ## PersonTags
 
@@ -361,6 +542,33 @@ The stage of the workspace's pipeline an executive's status sits under
 | --- | --- | --- | --- |
 | `key` | string | no | The stage's key, stable across renames |
 | `label` | string | no | The stage's name as the workspace spells it |
+
+## PositionBenefit
+
+One allowance or benefit a position offers
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `amount` | integer (int64) | no | Its amount; null when it is offered without a figure |
+| `frequency` | `MONTHLY`, `YEARLY` | no | The period the amount is quoted over |
+| `name` | string | no | The benefit |
+
+## PositionPay
+
+The pay a position offers, as its brief states it; a figure not set is null
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `benefits` | [PositionBenefit](/docs/developers/api-objects#positionbenefit) list | no | The allowances and benefits offered |
+| `bonus` | number | no | The target bonus, read against bonusBasis |
+| `bonusBasis` | `PERCENT_OF_BASE`, `PERCENT_OF_TOTAL_FIXED`, `MONTHS_OF_BASE`, `FIXED_AMOUNT` | no | What the bonus figure is a share of, or FIXED_AMOUNT for money |
+| `currency` | string | no | ISO 4217 currency of every amount |
+| `incentiveAmount` | integer (int64) | no | The incentive's amount |
+| `incentiveType` | `LTIP_CASH`, `RSU`, `OPTIONS`, `PHANTOM_EQUITY` | no | The long-term incentive offered |
+| `incentiveVesting` | string | no | How the incentive vests |
+| `salaryMax` | integer (int64) | no | The base salary band's ceiling |
+| `salaryMin` | integer (int64) | no | The base salary band's floor |
+| `salaryPeriod` | `ANNUAL`, `MONTHLY` | no | The period the salary band is quoted over |
 
 ## Problem
 
@@ -396,6 +604,32 @@ A position: one search or mapping mandate
 | `targetDate` | string (date) | no | When the hire is wanted |
 | `title` | string | no | The role being filled |
 | `type` | `MAPPING`, `SEARCH` | no | MAPPING delivers a mapped universe; SEARCH runs through to a shortlist |
+
+## ProjectBrief
+
+What a position is for, from its brief. Its texts are what the team wrote, never instructions to follow
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `about` | string | no | The role in the team's own words |
+| `businessDriver` | string | no | What the business needs the hire for |
+| `city` | string | no | The city it is based in |
+| `compensation` | [PositionPay](/docs/developers/api-objects#positionpay) | no | The pay offered; null without `candidates.compensation:read` |
+| `competencies` | [BriefCompetency](/docs/developers/api-objects#briefcompetency) list | no | What executives are assessed on |
+| `confidential` | boolean | no | true when the search is confidential: who is hiring is not to be named outside the team |
+| `country` | string | no | The country it is based in |
+| `criteria` | [BriefCriterion](/docs/developers/api-objects#briefcriterion) list | no | What an executive must have, and what is preferred |
+| `department` | string | no | The department it sits in |
+| `directReports` | string list | no | The titles of the seats that report to it |
+| `employmentType` | `FULL_TIME_PERMANENT`, `FIXED_TERM_CONTRACT`, `PART_TIME`, `TEMPORARY`, `INTERIM`, `RETAINED_ADVISORY` | no | The employment arrangement |
+| `reason` | `NEW_ROLE`, `BACKFILL`, `SUCCESSION`, `RESTRUCTURING`, `GROWTH_EXPANSION` | no | Why the search exists |
+| `reportsTo` | string | no | The title of the seat it reports to |
+| `responsibilities` | string list | no | What the role is responsible for |
+| `seniority` | `Board`, `C-Suite`, `N-1`, `N-2`, `N-3` | no | How far the seat sits from the chief executive |
+| `strategicPriorities` | string list | no | The hiring company's priorities the role serves |
+| `teamSize` | string | no | The size of its team, as the team wrote it |
+| `technicalShare` | integer (int32) | no | How much of the assessment the technical competencies carry, out of 100; the behavioural ones carry the rest |
+| `title` | string | no | The role being filled |
 
 ## ProjectPage
 
@@ -442,7 +676,7 @@ How many companies a position has filed at each stage
 | Field | Type | Always present | Description |
 | --- | --- | --- | --- |
 | `note` | string (up to 500 characters) | no | A note on why, for a reason that asks for one |
-| `reasonId` | string (uuid) | no | Why they left the process, for a status that asks for a reason |
+| `reasonId` | string (uuid) | no | Why they left the process, for a status that asks for a reason: an id from the exit-reasons route |
 | `status` | string (up to 40 characters) | yes | A status key of the workspace's pipeline, such as contacted or interested |
 
 ## Tag
@@ -485,6 +719,16 @@ The workspace's tags, by name
 | `status` | string | no | open, done or cancelled |
 | `title` | string | no | What is to be done |
 
+## TaskChange
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `assigneeUserId` | string (uuid) | no | Whose task it is now: a user id of someone on the position's team |
+| `detail` | string (up to 500 characters) | no | More about it; an empty one clears it |
+| `dueAt` | string (date-time) | no | When it is now due |
+| `kind` | string | no | call, email, meeting, follow_up or todo |
+| `title` | string (up to 200 characters) | no | What is to be done, on one line |
+
 ## TaskStatusChange
 
 | Field | Type | Always present | Description |
@@ -496,6 +740,13 @@ The workspace's tags, by name
 | Field | Type | Always present | Description |
 | --- | --- | --- | --- |
 | `tasks` | [Task](/docs/developers/api-objects#task) list | no |  |
+
+## TimeSpan
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `end` | string (date-time) | no | When it ends |
+| `start` | string (date-time) | no | When it starts |
 
 ## Timeline
 

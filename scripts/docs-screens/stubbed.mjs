@@ -2,12 +2,14 @@
  * Screens a local stack cannot produce on its own — AI results, a connected mailbox and calendar,
  * the Notetaker — taken with the fixtures in stubs.mjs answering those API calls.
  */
+/* global window -- used inside evaluate(), which runs in the page */
 import { glideClick, glideTo, settle, typeInto } from './lib.mjs';
 import {
   assessWithAi,
   assistant,
   bookMeeting,
   briefProvenance,
+  claudeConsent,
   copilotLive,
   findExecutives,
   homeToday,
@@ -211,6 +213,22 @@ export const STUBBED = [
       await input.fill('Dairy and food producers in the UAE like Alderwick Dairy');
       await input.press('Enter');
       await settle(page, 4000);
+    },
+  },
+  {
+    name: 'ai/ai-consent',
+    stubs: claudeConsent,
+    run: async (page, { WEB }) => {
+      // The whole card is three screens tall; the boxes to tick are what the page explains.
+      await page.setViewportSize({ width: 680, height: 582 });
+      await open(page, WEB, '/oauth/consent?client_id=claude&redirect_uri=https%3A%2F%2Fclaude.ai');
+      for (const change of ['executives', 'tasks', 'meetings'])
+        await page.getByRole('checkbox', { name: `Change ${change}`, exact: true }).click();
+      await page
+        .getByRole('group', { name: 'What it can read and change' })
+        .evaluate((rows) =>
+          window.scrollTo(0, rows.getBoundingClientRect().top + window.scrollY - 36),
+        );
     },
   },
 ];
