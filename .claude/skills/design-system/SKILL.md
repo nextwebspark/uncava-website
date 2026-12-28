@@ -134,7 +134,7 @@ variant="paper" size="home"`), secondary the hairline `ghost`; on light pages th
 
 Per the home artboard, identical on every page (`tone` dark, or `adaptive` on the blog, which only
 recolours it), always `container-wide` so nothing shifts between pages; the blog's light/dark toggle
-sits in the footer's bottom row for that reason: mark (`BrandMark weight="fine"`) and wordmark; Product, How it works, FAQ, About, Pricing, Blog |
+sits in the footer's bottom row for that reason: mark (`BrandMark weight="fine"`) and wordmark; Product, How it works, FAQ, About, Pricing |
 Sign in, Book a demo. The header stays in view while the page scrolls (owner's request; the artboard
 draws it absolute): `sticky` on every page, `fixed` over the home hero, where it starts clear and
 turns translucent ink over the first 120px of scrolling (a CSS scroll timeline, `.site-header-overlay`
@@ -145,8 +145,8 @@ The docs header follows Linear's docs (owner's reference): a left column exactly
 (mark → `/`, divider, "Docs" → `/docs`, round search button) and a bar with the breadcrumb (Home /
 section), the round theme switch and a pill "Sign in".
 
-The blog is listed (owner's call, 2026-12, matching the Blog artboard's header): Blog is the last
-header link and sits in the footer's Resources column.
+The blog is linked from the footer's Resources column and not from the header (owner's call, 2026-12;
+the Blog and BlogPost artboards still draw it in the header).
 
 The footer departs from the artboard at the owner's request: a link directory. Logo, then five
 columns from `footerColumns` in `site.ts` (Product, Solutions, Company, Resources, Connect), then a

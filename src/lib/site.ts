@@ -43,7 +43,6 @@ export const primaryNav: readonly NavLink[] = [
   { label: 'FAQ', href: '/#faq' },
   { label: 'About', href: '/about' },
   { label: 'Pricing', href: '/pricing' },
-  { label: 'Blog', href: '/blog' },
 ];
 
 export interface FooterColumn {
