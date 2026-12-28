@@ -9,7 +9,7 @@ keywords:
   - REST API
 sidebar:
   order: 2
-lastUpdated: 2026-11-29
+lastUpdated: 2026-12-28
 ---
 
 This page takes you from no key to reading a whole stage of a position in about five minutes. You need a terminal with `curl`.
@@ -75,6 +75,10 @@ curl -s "$BASE/projects/$PROJECT_ID/companies?stage=shortlisted&page=0&size=100"
 curl -s "$BASE/projects/$PROJECT_ID/candidates?status=contacted" -H "Authorization: Bearer $UNCAVA_API_KEY"
 curl -s "$BASE/projects/$PROJECT_ID/candidates?companyId=$COMPANY_ID" -H "Authorization: Bearer $UNCAVA_API_KEY"
 
+# What the position is for, and the companies to leave out
+curl -s "$BASE/projects/$PROJECT_ID/brief" -H "Authorization: Bearer $UNCAVA_API_KEY"
+curl -s "$BASE/projects/$PROJECT_ID/exclusions" -H "Authorization: Bearer $UNCAVA_API_KEY"
+
 # Executives whose name, title or employer mentions "CFO"
 curl -s "$BASE/projects/$PROJECT_ID/candidates?q=CFO" -H "Authorization: Bearer $UNCAVA_API_KEY"
 ```
@@ -85,7 +89,7 @@ curl -s "$BASE/projects/$PROJECT_ID/candidates?q=CFO" -H "Authorization: Bearer 
 
 ## Hand a person to the right screen
 
-Some work stays on screen: sending an email, booking a meeting, finding a contact, enrolling in a sequence and importing a spreadsheet. `GET /projects/{projectId}/links` answers the address of the screen where a person does it.
+Some work stays on screen: sending an email, finding a contact, enrolling in a sequence and importing a spreadsheet. `GET /projects/{projectId}/links` answers the address of the screen where a person does it.
 
 ```bash
 curl -s "$BASE/projects/$PROJECT_ID/links?action=send_email&candidateId=$CANDIDATE_ID" \

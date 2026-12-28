@@ -1,20 +1,43 @@
 ---
-title: 'API reference: columns and tags'
-description: 'Every Uncava API route for a position’s own columns and the talent pool’s tags: listing them and setting values, with parameters and answers.'
+title: 'API reference: columns and people'
+description: 'Every Uncava API route for a position’s own columns and the talent pool’s people: tags, owners and do not contact, with parameters and answers.'
 keywords:
   - 'custom columns'
   - 'custom fields'
   - 'talent pool tags'
+  - 'person owner'
+  - 'do not contact'
   - 'people endpoint'
 sidebar:
-  order: 12
+  order: 13
 ---
 
 <!-- Generated from public/docs/developers/openapi.json by scripts/sync-developer-contracts.mjs. Do not edit by hand. -->
 
-Every route for columns and tags, with its parameters and answers.
+Every route for columns and people, with its parameters and answers.
 
 Base address: `https://beta.uncava.com`. Every route needs `Authorization: Bearer <key>`; see [Authentication and API keys](/docs/developers/authentication). Errors are described on [API errors](/docs/developers/errors).
+
+## List who may own a person
+
+```http
+GET /api/v1/public/people/owners
+```
+
+Needs `people:read`, and someone who may manage the talent pool. The workspace's staff; a `userId` here is a person's `ownerUserId`.
+
+| Parameter | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `Uncava-On-Behalf-Of` | header | string (uuid) | no | A workspace key only: the user id of an active staff member this change is made for. It is checked against their own access and recorded as theirs; it never widens the key's. Required where the change is a person's: opening a position, changing a task, a note, the talent pool. |
+
+| Answer | When | Body |
+| --- | --- | --- |
+| 200 | The staff members, by name | [Colleagues](/docs/developers/api-objects#colleagues) |
+| 400 | A workspace key named no member to act for (API_KEY_ON_BEHALF_OF_REQUIRED), a tag that is retired (VALIDATION_FAILED), an owner who is not staff (PERSON_OWNER_NOT_STAFF), or the body names a field this route does not take | [Problem](/docs/developers/api-objects#problem) |
+| 401 | The key is missing, invalid, revoked or expired (API_KEY_INVALID) | [Problem](/docs/developers/api-objects#problem) |
+| 403 | The key lacks the scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), or the caller may not manage the talent pool (FORBIDDEN) | [Problem](/docs/developers/api-objects#problem) |
+| 404 | No such person or tag in the key's workspace (NOT_FOUND) | [Problem](/docs/developers/api-objects#problem) |
+| 429 | Too many requests (RATE_LIMITED); wait for Retry-After seconds | [Problem](/docs/developers/api-objects#problem) |
 
 ## List the workspace's tags
 
@@ -31,7 +54,55 @@ Needs `people:read`, and someone who may manage the talent pool. Retired tags ar
 | Answer | When | Body |
 | --- | --- | --- |
 | 200 | The tags | [Tags](/docs/developers/api-objects#tags) |
-| 400 | A workspace key named no member to act for (API_KEY_ON_BEHALF_OF_REQUIRED), or a tag that is retired (VALIDATION_FAILED) | [Problem](/docs/developers/api-objects#problem) |
+| 400 | A workspace key named no member to act for (API_KEY_ON_BEHALF_OF_REQUIRED), a tag that is retired (VALIDATION_FAILED), an owner who is not staff (PERSON_OWNER_NOT_STAFF), or the body names a field this route does not take | [Problem](/docs/developers/api-objects#problem) |
+| 401 | The key is missing, invalid, revoked or expired (API_KEY_INVALID) | [Problem](/docs/developers/api-objects#problem) |
+| 403 | The key lacks the scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), or the caller may not manage the talent pool (FORBIDDEN) | [Problem](/docs/developers/api-objects#problem) |
+| 404 | No such person or tag in the key's workspace (NOT_FOUND) | [Problem](/docs/developers/api-objects#problem) |
+| 429 | Too many requests (RATE_LIMITED); wait for Retry-After seconds | [Problem](/docs/developers/api-objects#problem) |
+
+## Mark a person do not contact
+
+```http
+PUT /api/v1/public/people/{personId}/do-not-contact
+```
+
+Needs `people:write`. Nobody in the workspace may then approach them, on any position. The mark is set here and never cleared: clearing it reopens contact, so it is done on screen.
+
+| Parameter | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `personId` | path | string (uuid) | yes | The person's id |
+| `Uncava-On-Behalf-Of` | header | string (uuid) | no | A workspace key only: the user id of an active staff member this change is made for. It is checked against their own access and recorded as theirs; it never widens the key's. Required where the change is a person's: opening a position, changing a task, a note, the talent pool. |
+
+**Body** (`application/json`): [DoNotContact](/docs/developers/api-objects#donotcontact)
+
+| Answer | When | Body |
+| --- | --- | --- |
+| 200 | The person's standing now | [PersonStanding](/docs/developers/api-objects#personstanding) |
+| 400 | A workspace key named no member to act for (API_KEY_ON_BEHALF_OF_REQUIRED), a tag that is retired (VALIDATION_FAILED), an owner who is not staff (PERSON_OWNER_NOT_STAFF), or the body names a field this route does not take | [Problem](/docs/developers/api-objects#problem) |
+| 401 | The key is missing, invalid, revoked or expired (API_KEY_INVALID) | [Problem](/docs/developers/api-objects#problem) |
+| 403 | The key lacks the scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), or the caller may not manage the talent pool (FORBIDDEN) | [Problem](/docs/developers/api-objects#problem) |
+| 404 | No such person or tag in the key's workspace (NOT_FOUND) | [Problem](/docs/developers/api-objects#problem) |
+| 429 | Too many requests (RATE_LIMITED); wait for Retry-After seconds | [Problem](/docs/developers/api-objects#problem) |
+
+## Give a person an owner
+
+```http
+PUT /api/v1/public/people/{personId}/owner
+```
+
+Needs `people:write`. The owner is a staff member of the workspace; `null` leaves the person unowned.
+
+| Parameter | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `personId` | path | string (uuid) | yes | The person's id |
+| `Uncava-On-Behalf-Of` | header | string (uuid) | no | A workspace key only: the user id of an active staff member this change is made for. It is checked against their own access and recorded as theirs; it never widens the key's. Required where the change is a person's: opening a position, changing a task, a note, the talent pool. |
+
+**Body** (`application/json`): [PersonOwner](/docs/developers/api-objects#personowner)
+
+| Answer | When | Body |
+| --- | --- | --- |
+| 200 | The person's standing now | [PersonStanding](/docs/developers/api-objects#personstanding) |
+| 400 | A workspace key named no member to act for (API_KEY_ON_BEHALF_OF_REQUIRED), a tag that is retired (VALIDATION_FAILED), an owner who is not staff (PERSON_OWNER_NOT_STAFF), or the body names a field this route does not take | [Problem](/docs/developers/api-objects#problem) |
 | 401 | The key is missing, invalid, revoked or expired (API_KEY_INVALID) | [Problem](/docs/developers/api-objects#problem) |
 | 403 | The key lacks the scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), or the caller may not manage the talent pool (FORBIDDEN) | [Problem](/docs/developers/api-objects#problem) |
 | 404 | No such person or tag in the key's workspace (NOT_FOUND) | [Problem](/docs/developers/api-objects#problem) |
@@ -54,7 +125,7 @@ Needs `people:write`. The person is an executive's `personId`. Tagging twice lea
 | Answer | When | Body |
 | --- | --- | --- |
 | 200 | The tags the person now holds | [PersonTags](/docs/developers/api-objects#persontags) |
-| 400 | A workspace key named no member to act for (API_KEY_ON_BEHALF_OF_REQUIRED), or a tag that is retired (VALIDATION_FAILED) | [Problem](/docs/developers/api-objects#problem) |
+| 400 | A workspace key named no member to act for (API_KEY_ON_BEHALF_OF_REQUIRED), a tag that is retired (VALIDATION_FAILED), an owner who is not staff (PERSON_OWNER_NOT_STAFF), or the body names a field this route does not take | [Problem](/docs/developers/api-objects#problem) |
 | 401 | The key is missing, invalid, revoked or expired (API_KEY_INVALID) | [Problem](/docs/developers/api-objects#problem) |
 | 403 | The key lacks the scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), or the caller may not manage the talent pool (FORBIDDEN) | [Problem](/docs/developers/api-objects#problem) |
 | 404 | No such person or tag in the key's workspace (NOT_FOUND) | [Problem](/docs/developers/api-objects#problem) |
@@ -77,7 +148,7 @@ Needs `people:write`. Untagging a person who does not hold the tag changes nothi
 | Answer | When | Body |
 | --- | --- | --- |
 | 200 | The tags the person now holds | [PersonTags](/docs/developers/api-objects#persontags) |
-| 400 | A workspace key named no member to act for (API_KEY_ON_BEHALF_OF_REQUIRED), or a tag that is retired (VALIDATION_FAILED) | [Problem](/docs/developers/api-objects#problem) |
+| 400 | A workspace key named no member to act for (API_KEY_ON_BEHALF_OF_REQUIRED), a tag that is retired (VALIDATION_FAILED), an owner who is not staff (PERSON_OWNER_NOT_STAFF), or the body names a field this route does not take | [Problem](/docs/developers/api-objects#problem) |
 | 401 | The key is missing, invalid, revoked or expired (API_KEY_INVALID) | [Problem](/docs/developers/api-objects#problem) |
 | 403 | The key lacks the scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), or the caller may not manage the talent pool (FORBIDDEN) | [Problem](/docs/developers/api-objects#problem) |
 | 404 | No such person or tag in the key's workspace (NOT_FOUND) | [Problem](/docs/developers/api-objects#problem) |

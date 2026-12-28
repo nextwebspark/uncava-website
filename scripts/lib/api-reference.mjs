@@ -9,24 +9,24 @@ export const API_REFERENCE_PAGES = [
     file: 'api-positions.md',
     title: 'API reference: positions',
     description:
-      'Every Uncava API route for the calling key, positions, a position’s summary and whole stages, and links into Uncava, with parameters and answers.',
-    keywords: ['projects endpoint', 'universe', 'summary', 'links', 'GET /projects'],
+      'Every Uncava API route for the calling key, positions, a position’s brief, summary and whole stages, and links into Uncava, with parameters.',
+    keywords: ['projects endpoint', 'universe', 'summary', 'brief', 'links', 'GET /projects'],
     tags: ['Key', 'Projects', 'Universe', 'Links'],
   },
   {
     file: 'api-companies.md',
     title: 'API reference: companies',
     description:
-      'Every Uncava API route for a position’s companies and the market: listing, reading, adding, moving stage, with parameters and answers.',
-    keywords: ['companies endpoint', 'market search', 'stage', 'GET /companies'],
+      'Every Uncava API route for a position’s companies and the market: listing, reading, adding, moving stage, and the companies to leave out.',
+    keywords: ['companies endpoint', 'market search', 'stage', 'exclusions', 'GET /companies'],
     tags: ['Companies'],
   },
   {
     file: 'api-executives.md',
     title: 'API reference: executives',
     description:
-      'Every Uncava API route for a position’s executives: listing, reading, adding, changing status and stage, and removing, with parameters and answers.',
-    keywords: ['candidates endpoint', 'status', 'pipeline', 'GET /candidates'],
+      'Every Uncava API route for a position’s executives: listing, reading, adding, changing status and stage, reasons for leaving, and removing.',
+    keywords: ['candidates endpoint', 'status', 'pipeline', 'exit reasons', 'GET /candidates'],
     tags: ['Candidates'],
   },
   {
@@ -38,11 +38,26 @@ export const API_REFERENCE_PAGES = [
     tags: ['Notes', 'Tasks', 'Documents'],
   },
   {
-    file: 'api-columns-and-tags.md',
-    title: 'API reference: columns and tags',
+    file: 'api-meetings.md',
+    title: 'API reference: meetings',
     description:
-      'Every Uncava API route for a position’s own columns and the talent pool’s tags: listing them and setting values, with parameters and answers.',
-    keywords: ['custom columns', 'custom fields', 'talent pool tags', 'people endpoint'],
+      'Every Uncava API route for calls with executives: finding free times on your calendar, booking, moving and cancelling, with parameters and answers.',
+    keywords: ['meetings endpoint', 'book a call', 'calendar', 'free times', 'invite'],
+    tags: ['Meetings'],
+  },
+  {
+    file: 'api-columns-and-tags.md',
+    title: 'API reference: columns and people',
+    description:
+      'Every Uncava API route for a position’s own columns and the talent pool’s people: tags, owners and do not contact, with parameters and answers.',
+    keywords: [
+      'custom columns',
+      'custom fields',
+      'talent pool tags',
+      'person owner',
+      'do not contact',
+      'people endpoint',
+    ],
     tags: ['Columns', 'People'],
   },
 ];

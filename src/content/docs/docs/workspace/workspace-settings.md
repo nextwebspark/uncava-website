@@ -11,7 +11,7 @@ keywords:
   - configuration
 sidebar:
   order: 4
-lastUpdated: 2026-11-29
+lastUpdated: 2026-12-28
 ---
 
 Settings has two parts. **Your account** holds your own profile, signature, notifications and security. **Workspace** holds the firm’s settings, which only an admin can change.
@@ -77,4 +77,5 @@ Settings → **Meetings & email** sets your team’s defaults. Each consultant c
 | **Templates**        | The role templates a new brief is drafted from.                               | [Role templates](/docs/positions/role-templates)                         |
 | **Data & retention** | What the AI may do with people’s details, retention and the suppression list. | [How Uncava uses AI](/docs/ai/how-uncava-uses-ai)                        |
 | **Billing**          | Your plan, seats and contact credits.                                         | —                                                                        |
+| **API keys**         | Keys for your own tools, and whether AI apps and keys may make changes.       | [Connect Claude, ChatGPT or Cursor](/docs/ai/connect-ai-apps)            |
 | **Webhooks**         | Sends events to your own systems.                                             | —                                                                        |

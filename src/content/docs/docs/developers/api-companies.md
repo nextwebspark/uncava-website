@@ -1,10 +1,11 @@
 ---
 title: 'API reference: companies'
-description: 'Every Uncava API route for a position’s companies and the market: listing, reading, adding, moving stage, with parameters and answers.'
+description: 'Every Uncava API route for a position’s companies and the market: listing, reading, adding, moving stage, and the companies to leave out.'
 keywords:
   - 'companies endpoint'
   - 'market search'
   - 'stage'
+  - 'exclusions'
   - 'GET /companies'
 sidebar:
   order: 9
@@ -114,6 +115,27 @@ Needs `companies:write`. The executives still at the company's old stage move wi
 | 401 | The key is missing, invalid, revoked or expired (API_KEY_INVALID) | [Problem](/docs/developers/api-objects#problem) |
 | 403 | The key lacks the write scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), or the key's owner may not change this position (FORBIDDEN) | [Problem](/docs/developers/api-objects#problem) |
 | 404 | No such position or record in the key's workspace (NOT_FOUND) | [Problem](/docs/developers/api-objects#problem) |
+| 429 | Too many requests (RATE_LIMITED); wait for Retry-After seconds | [Problem](/docs/developers/api-objects#problem) |
+
+## Read the companies to leave out of a position
+
+```http
+GET /api/v1/public/projects/{projectId}/exclusions
+```
+
+Needs `companies:read`, and for a personal key a seat that works the position. Its off-limits list, and the companies it declined, up to 500 in name order. For more, page through the companies route at stage `declined` and keep the rows whose own `stage` is `declined`: it also lists companies still in play that have a declined executive.
+
+| Parameter | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `projectId` | path | string (uuid) | yes | The position's id |
+
+| Answer | When | Body |
+| --- | --- | --- |
+| 200 | The companies to leave out | [Exclusions](/docs/developers/api-objects#exclusions) |
+| 400 | A parameter is out of range or not one of its values (VALIDATION_FAILED), or a universe too large for one call (PUBLIC_API_UNIVERSE_TOO_LARGE) | [Problem](/docs/developers/api-objects#problem) |
+| 401 | The key is missing, invalid, revoked or expired (API_KEY_INVALID) | [Problem](/docs/developers/api-objects#problem) |
+| 403 | The key lacks the scope (API_KEY_SCOPE_MISSING), or its owner has no seat on the position (FORBIDDEN) | [Problem](/docs/developers/api-objects#problem) |
+| 404 | No such position in the key's workspace (NOT_FOUND) | [Problem](/docs/developers/api-objects#problem) |
 | 429 | Too many requests (RATE_LIMITED); wait for Retry-After seconds | [Problem](/docs/developers/api-objects#problem) |
 
 ## Search the market for a position's companies

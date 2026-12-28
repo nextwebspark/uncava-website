@@ -9,7 +9,7 @@ keywords:
   - notifications
   - events
 sidebar:
-  order: 17
+  order: 18
 lastUpdated: 2026-11-29
 ---
 

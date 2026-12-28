@@ -326,6 +326,15 @@ export const SCENES = [
     name: 'ai/ai-apps',
     run: (page, { WEB }) => go(page, WEB, '/settings/ai-apps'),
   },
+  {
+    name: 'ai/external-changes',
+    run: async (page, { WEB }) => {
+      await go(page, WEB, '/settings/api-keys');
+      const aiApps = page.getByRole('switch', { name: 'Changes through AI apps' });
+      if ((await aiApps.getAttribute('aria-checked')) !== 'true') await aiApps.click();
+      await settle(page, 600);
+    },
+  },
 ];
 
 export { glideClick, glideTo, typeInto };

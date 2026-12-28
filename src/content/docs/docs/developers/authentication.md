@@ -11,7 +11,7 @@ keywords:
   - Uncava-On-Behalf-Of
 sidebar:
   order: 3
-lastUpdated: 2026-11-29
+lastUpdated: 2026-12-28
 ---
 
 Every API request carries a key in the `Authorization` header:
@@ -35,26 +35,28 @@ A key is its prefix followed by 49 letters and digits. Make one key per tool, so
 
 A key carries the scopes ticked when it was made. A request outside them answers `403 API_KEY_SCOPE_MISSING`, with the missing scope in `requiredScope`. Ticking a write scope ticks its read scope too.
 
-| Scope                          | Allows                                                                                                               |
-| ------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
-| `projects:read`                | Positions: title, client, stage, type, dates and counts, and their own columns                                       |
-| `projects:write`               | Opens positions and sets their target date                                                                           |
-| `companies:read`               | Each position's companies, and searching the market for more                                                         |
-| `companies:write`              | Adds market companies to a position, moves a company's stage and sets its column values                              |
-| `candidates:read`              | Each position's executives: profile, company and status                                                              |
-| `candidates:write`             | Adds executives, changes their status and stage, sets their column values and removes them from a position           |
-| `candidates.contacts:read`     | Fills an executive's `contacts` (emails and phones). Personal data                                                   |
-| `candidates.compensation:read` | Fills an executive's `compensation` (their package). Personal data                                                   |
-| `candidates.demographics:read` | Fills an executive's `gender` and `nationality`. Personal data                                                       |
-| `tasks:read`                   | The tasks on a position's executives                                                                                 |
-| `tasks:write`                  | Plans tasks and marks them done or open again                                                                        |
-| `documents:read`               | The documents on a position's executives, and their files. Personal data                                             |
-| `documents:write`              | Files documents on executives                                                                                        |
-| `notes:read`                   | The notes the team keeps on companies and executives. Personal data                                                  |
-| `notes:write`                  | Adds notes on companies and executives                                                                               |
-| `people:read`                  | The workspace's talent-pool tags                                                                                     |
-| `people:write`                 | Tags and untags people in the talent pool                                                                            |
-| `mcp:use`                      | Lets the key open the [MCP server](/docs/developers/mcp-connect). Shown as **AI access**. It reads nothing by itself |
+| Scope                          | Allows                                                                                                                              |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `projects:read`                | Positions: title, brief, client, stage, type, dates and counts, and their own columns                                               |
+| `projects:write`               | Opens positions and sets their target date                                                                                          |
+| `companies:read`               | Each position's companies, those to leave out, and searching the market for more                                                    |
+| `companies:write`              | Adds market companies to a position, moves a company's stage and sets its column values                                             |
+| `candidates:read`              | Each position's executives: profile, company and status, and the reasons they may leave for                                         |
+| `candidates:write`             | Adds executives, changes their status and stage, sets their column values and removes them from a position                          |
+| `candidates.contacts:read`     | Fills an executive's `contacts` (emails and phones). Personal data                                                                  |
+| `candidates.compensation:read` | Fills an executive's `compensation` (their package, personal data) and the pay in a position's brief                                |
+| `candidates.demographics:read` | Fills an executive's `gender` and `nationality`. Personal data                                                                      |
+| `tasks:read`                   | The tasks on a position's executives, and who a task can go to                                                                      |
+| `tasks:write`                  | Plans, changes and cancels tasks, and marks them done or open again                                                                 |
+| `documents:read`               | The documents on a position's executives, and their files. Personal data                                                            |
+| `documents:write`              | Files documents on executives                                                                                                       |
+| `notes:read`                   | The notes the team keeps on companies and executives. Personal data                                                                 |
+| `notes:write`                  | Adds, rewrites and pins notes on companies and executives                                                                           |
+| `people:read`                  | The workspace's talent-pool tags, and the staff who may own a person                                                                |
+| `people:write`                 | Tags people in the talent pool, gives them an owner and marks them do not contact; with `candidates:write`, puts them on a position |
+| `meetings:read`                | An executive's meetings, and the free times on your own calendar                                                                    |
+| `meetings:write`               | Books, moves and cancels calls from your own calendar. The executive receives the invite                                            |
+| `mcp:use`                      | Lets the key open the [MCP server](/docs/developers/mcp-connect). Shown as **AI access**. It reads nothing by itself                |
 
 - **Personal data is never implied.** Without its scope, `contacts`, `compensation`, `gender` or `nationality` comes back as `null`. The field is never left out, so your code can tell "not allowed" from "does not exist".
 - **Notes and documents need their own scope.** No other scope brings them.
@@ -76,8 +78,14 @@ The change is then theirs in the executive's history, and it is checked against 
 
 - It must name an active staff member; anything else is `400 API_KEY_ON_BEHALF_OF_INVALID`.
 - A personal key may not send it.
-- Reads ignore it, apart from the talent pool's tags.
-- Opening a position, changing a task, adding a note and tagging people are a person's to do. A workspace key must send the header for these, or the answer is `400 API_KEY_ON_BEHALF_OF_REQUIRED`.
+- Reads ignore it, apart from the lists a change is prepared from: tags, person owners, free times, exit reasons and who a task can go to.
+- Some work is a person's to do, so a workspace key must send the header, or the answer is `400 API_KEY_ON_BEHALF_OF_REQUIRED`:
+  - opening a position
+  - changing or cancelling a task, though not planning one
+  - adding, rewriting or pinning a note
+  - tagging people, giving them an owner, marking them do not contact or putting them on a position, and listing tags or owners
+  - finding free times, and booking, moving or cancelling a call
+- The MCP server has no such header, so its tools for this work refuse a workspace key. Use a personal key there.
 
 ## Revoke a key
 
