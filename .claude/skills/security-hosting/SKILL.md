@@ -102,7 +102,7 @@ first three are unset.
 
 GCP lives in `scripts/gcp-bootstrap.sh` (idempotent, re-runnable): project `uncava-website`, Hosting
 site from `hosting.site` in `firebase.json`, a `github-pool` with this repo's own provider
-`uncava-website-provider` (condition `assertion.repository == 'nextwebspark/uncava-website'`), and the
+`uncava-website-provider` (condition `assertion.repository == 'Uncava/uncava-website'`), and the
 `uncava-website-deployer` account with `roles/firebasehosting.admin` +
 `roles/serviceusage.serviceUsageConsumer`, plus what a function deploy needs
 (`cloudfunctions.admin`, `run.admin`, `artifactregistry.admin`, `serviceAccountUser` on the

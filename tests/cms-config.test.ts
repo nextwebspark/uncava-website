@@ -63,7 +63,7 @@ describe('Sveltia CMS config', () => {
   it('commits to this repository through the editorial workflow', () => {
     expect(cms.backend).toMatchObject({
       name: 'github',
-      repo: 'nextwebspark/uncava-website',
+      repo: 'Uncava/uncava-website',
       branch: 'main',
     });
     expect(cms.publish_mode).toBe('editorial_workflow');
