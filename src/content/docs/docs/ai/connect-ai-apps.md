@@ -9,9 +9,10 @@ keywords:
   - Cursor
   - integrations
   - public API
+  - ask how to use Uncava
 sidebar:
   order: 3
-lastUpdated: 2026-12-28
+lastUpdated: 2027-01-02
 ---
 
 You can connect an AI app such as Claude or ChatGPT to Uncava, then work on your positions in your own words. Ask “Brief me on where the CFO mapping for Halden stands,” or say “Mark Nadia Haddad as contacted.” The app reads and changes only what you allow, as you.
@@ -63,13 +64,17 @@ It can only read. Connect it again to tick the changes.
 
 | To                      | Ask, for example                                                                               |
 | ----------------------- | ---------------------------------------------------------------------------------------------- |
+| Plan your day           | “What is on my plate today, and who am I meeting?”                                             |
 | Catch up                | “Where does the Halden CFO search stand, and who said yes?”                                    |
 | Prepare                 | “Read the brief and the companies to leave out, then tell me which mapped executives fit best” |
 | Move someone on         | “Mark Nadia Haddad as contacted on the CFO search”                                             |
 | Record why someone left | “Nadia isn’t interested because of the package. Update the status”                             |
 | Plan a follow-up        | “Give Sofia a task to call Karim Aziz tomorrow at 10:00 Dubai time”                            |
-| Build the list          | “Find these five companies in the market and add them to the search”                           |
+| Build the list          | “Find renewable energy companies in Saudi Arabia with over 1,000 people and add the best ten”  |
+| Find people you know    | “Which CFOs in the UAE do we already have in our talent pool?”                                 |
+| Improve the brief       | “Add ‘has led an IPO’ to what the CFO must have”                                               |
 | Book a call             | “Find a free half hour on my calendar this week and book a call with Nadia”                    |
+| Learn how to do it      | “How do I connect my email?” or “How do I upload a CV?”                                        |
 
 Your app may ask you to approve each change. Read what it is about to do before you say yes.
 
@@ -82,7 +87,9 @@ The executive receives it at once, from your own connected calendar. Moving or c
 With your tick, and your admin’s switch on, it can:
 
 - open a position and set its target date
-- add companies and executives to a position, move their stage, change an executive’s status and fill in your own columns
+- change a position’s brief and its off-limits companies, where you may edit them yourself
+- add companies and executives to a position, move their stage, change an executive’s status, and add and fill in your own columns
+- correct an executive’s details, such as their title, employer, city or LinkedIn profile
 - plan, change, finish and cancel tasks
 - add, rewrite and pin notes, as you
 - tag people, give them an owner, mark them **Do not contact** and add them to a position
@@ -91,7 +98,8 @@ With your tick, and your admin’s switch on, it can:
 It can never:
 
 - remove an executive, a company or anything else
-- change documents, contact details or compensation
+- take a file from your chat: to add a CV or another document, it gives you a link to the executive’s **Documents** tab
+- change contact details, compensation or an executive’s background
 - clear **Do not contact**: you do that in Uncava
 - send an email, look up contact details, start a sequence or import a spreadsheet. For these it gives you a link to the right screen in Uncava.
 

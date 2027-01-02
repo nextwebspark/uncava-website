@@ -11,7 +11,7 @@ keywords:
   - Uncava-On-Behalf-Of
 sidebar:
   order: 3
-lastUpdated: 2026-12-28
+lastUpdated: 2027-01-02
 ---
 
 Every API request carries a key in the `Authorization` header:
@@ -38,23 +38,23 @@ A key carries the scopes ticked when it was made. A request outside them answers
 | Scope                          | Allows                                                                                                                              |
 | ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
 | `projects:read`                | Positions: title, brief, client, stage, type, dates and counts, and their own columns                                               |
-| `projects:write`               | Opens positions and sets their target date                                                                                          |
+| `projects:write`               | Opens positions, sets their target date, changes their brief and adds columns                                                       |
 | `companies:read`               | Each position's companies, those to leave out, and searching the market for more                                                    |
-| `companies:write`              | Adds market companies to a position, moves a company's stage and sets its column values                                             |
+| `companies:write`              | Adds market companies to a position, keeps its off-limits list, moves a company's stage and sets its column values                  |
 | `candidates:read`              | Each position's executives: profile, company and status, and the reasons they may leave for                                         |
-| `candidates:write`             | Adds executives, changes their status and stage, sets their column values and removes them from a position                          |
+| `candidates:write`             | Adds executives, changes their details, status and stage, sets their column values and removes them from a position                 |
 | `candidates.contacts:read`     | Fills an executive's `contacts` (emails and phones). Personal data                                                                  |
 | `candidates.compensation:read` | Fills an executive's `compensation` (their package, personal data) and the pay in a position's brief                                |
 | `candidates.demographics:read` | Fills an executive's `gender` and `nationality`. Personal data                                                                      |
-| `tasks:read`                   | The tasks on a position's executives, and who a task can go to                                                                      |
+| `tasks:read`                   | The tasks on a position's executives, your own across positions, and who a task can go to                                           |
 | `tasks:write`                  | Plans, changes and cancels tasks, and marks them done or open again                                                                 |
 | `documents:read`               | The documents on a position's executives, and their files. Personal data                                                            |
 | `documents:write`              | Files documents on executives                                                                                                       |
 | `notes:read`                   | The notes the team keeps on companies and executives. Personal data                                                                 |
 | `notes:write`                  | Adds, rewrites and pins notes on companies and executives                                                                           |
-| `people:read`                  | The workspace's talent-pool tags, and the staff who may own a person                                                                |
+| `people:read`                  | The workspace's talent-pool tags, and the staff who may own a person. With `candidates:read`, the people themselves                 |
 | `people:write`                 | Tags people in the talent pool, gives them an owner and marks them do not contact; with `candidates:write`, puts them on a position |
-| `meetings:read`                | An executive's meetings, and the free times on your own calendar                                                                    |
+| `meetings:read`                | An executive's meetings, today's calls and the free times on your own calendar                                                      |
 | `meetings:write`               | Books, moves and cancels calls from your own calendar. The executive receives the invite                                            |
 | `mcp:use`                      | Lets the key open the [MCP server](/docs/developers/mcp-connect). Shown as **AI access**. It reads nothing by itself                |
 

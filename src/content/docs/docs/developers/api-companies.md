@@ -138,6 +138,30 @@ Needs `companies:read`, and for a personal key a seat that works the position. I
 | 404 | No such position in the key's workspace (NOT_FOUND) | [Problem](/docs/developers/api-objects#problem) |
 | 429 | Too many requests (RATE_LIMITED); wait for Retry-After seconds | [Problem](/docs/developers/api-objects#problem) |
 
+## Put companies off limits, or take them off the list
+
+```http
+PATCH /api/v1/public/projects/{projectId}/exclusions
+```
+
+Needs `companies:write` and the right to edit the position. Adds to and takes from the position's off-limits list by market id, keeping the rest. A declined company is brought back by moving its stage instead. A workspace key names who it acts for with `Uncava-On-Behalf-Of`.
+
+| Parameter | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `projectId` | path | string (uuid) | yes | The position's id |
+| `Uncava-On-Behalf-Of` | header | string (uuid) | no | A workspace key only: the user id of an active staff member this change is made for. It is checked against their own access and recorded as theirs; it never widens the key's. Required where the change is a person's: opening a position, changing a task, a note, the talent pool. |
+
+**Body** (`application/json`): [ExclusionsChange](/docs/developers/api-objects#exclusionschange)
+
+| Answer | When | Body |
+| --- | --- | --- |
+| 200 | The companies to leave out, as they now stand | [Exclusions](/docs/developers/api-objects#exclusions) |
+| 400 | A field is missing, out of range or not one of its values (VALIDATION_FAILED), or the body names a field this route does not take | [Problem](/docs/developers/api-objects#problem) |
+| 401 | The key is missing, invalid, revoked or expired (API_KEY_INVALID) | [Problem](/docs/developers/api-objects#problem) |
+| 403 | The key lacks the write scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), or the key's owner may not change this position (FORBIDDEN) | [Problem](/docs/developers/api-objects#problem) |
+| 404 | No such position or record in the key's workspace (NOT_FOUND) | [Problem](/docs/developers/api-objects#problem) |
+| 429 | Too many requests (RATE_LIMITED); wait for Retry-After seconds | [Problem](/docs/developers/api-objects#problem) |
+
 ## Search the market for a position's companies
 
 ```http
@@ -155,6 +179,53 @@ Needs `companies:read`. The companies of the market (the universe a position dra
 | Answer | When | Body |
 | --- | --- | --- |
 | 200 | The matching companies | [MarketCompanies](/docs/developers/api-objects#marketcompanies) |
+| 400 | The query is too long (VALIDATION_FAILED) | [Problem](/docs/developers/api-objects#problem) |
+| 401 | The key is missing, invalid, revoked or expired (API_KEY_INVALID) | [Problem](/docs/developers/api-objects#problem) |
+| 403 | The key lacks `companies:read` (API_KEY_SCOPE_MISSING), or its owner has no seat on the position (FORBIDDEN) | [Problem](/docs/developers/api-objects#problem) |
+| 404 | No such position in the key's workspace (NOT_FOUND) | [Problem](/docs/developers/api-objects#problem) |
+| 429 | Too many requests (RATE_LIMITED); wait for Retry-After seconds | [Problem](/docs/developers/api-objects#problem) |
+
+## List the industries and countries of the market
+
+```http
+GET /api/v1/public/projects/{projectId}/market/filters
+```
+
+Needs `companies:read`, and someone who may work the position. The names a market search takes, each with how many companies carry it.
+
+| Parameter | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `projectId` | path | string (uuid) | yes | The position's id |
+
+| Answer | When | Body |
+| --- | --- | --- |
+| 200 | The industries by sector, and the countries | [MarketFilters](/docs/developers/api-objects#marketfilters) |
+| 400 | The query is too long (VALIDATION_FAILED) | [Problem](/docs/developers/api-objects#problem) |
+| 401 | The key is missing, invalid, revoked or expired (API_KEY_INVALID) | [Problem](/docs/developers/api-objects#problem) |
+| 403 | The key lacks `companies:read` (API_KEY_SCOPE_MISSING), or its owner has no seat on the position (FORBIDDEN) | [Problem](/docs/developers/api-objects#problem) |
+| 404 | No such position in the key's workspace (NOT_FOUND) | [Problem](/docs/developers/api-objects#problem) |
+| 429 | Too many requests (RATE_LIMITED); wait for Retry-After seconds | [Problem](/docs/developers/api-objects#problem) |
+
+## Search the market by country, industry and size
+
+```http
+GET /api/v1/public/projects/{projectId}/market/search
+```
+
+Needs `companies:read`, and someone who may work the position. Name at least one filter; every one named must hold. The 25 largest matches are answered with the number in all, so narrow rather than page. Spell countries and industries as the market's filters do; `unrecognised` lists any that matched no name.
+
+| Parameter | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `country` | query | string list | no | A head-office country; repeat it for up to 5 |
+| `industry` | query | string list | no | An industry; repeat it for up to 5 |
+| `projectId` | path | string (uuid) | yes | The position's id |
+| `q` | query | string | no | Text the company's description or keywords contain |
+| `minEmployees` | query | integer (int64) | no | The fewest people it employs |
+| `maxEmployees` | query | integer (int64) | no | The most people it employs |
+
+| Answer | When | Body |
+| --- | --- | --- |
+| 200 | The largest matching companies, and how many match | [MarketMatches](/docs/developers/api-objects#marketmatches) |
 | 400 | The query is too long (VALIDATION_FAILED) | [Problem](/docs/developers/api-objects#problem) |
 | 401 | The key is missing, invalid, revoked or expired (API_KEY_INVALID) | [Problem](/docs/developers/api-objects#problem) |
 | 403 | The key lacks `companies:read` (API_KEY_SCOPE_MISSING), or its owner has no seat on the position (FORBIDDEN) | [Problem](/docs/developers/api-objects#problem) |

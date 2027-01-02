@@ -18,6 +18,35 @@ Every route for columns and people, with its parameters and answers.
 
 Base address: `https://beta.uncava.com`. Every route needs `Authorization: Bearer <key>`; see [Authentication and API keys](/docs/developers/authentication). Errors are described on [API errors](/docs/developers/errors).
 
+## Search the talent pool
+
+```http
+GET /api/v1/public/people
+```
+
+Needs `people:read` and `candidates:read`, and someone who may manage the talent pool. Everyone any position has mapped, most recently active first; every filter sent must hold. A person's positions list only those the caller may open.
+
+| Parameter | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `q` | query | string | no | Text their name, title or company contains |
+| `title` | query | string | no | Text their title contains |
+| `company` | query | string | no | Text their employer's name contains |
+| `country` | query | string | no | The country they live in |
+| `tagId` | query | string (uuid) | no | A tag they hold, by its id |
+| `ownedByMe` | query | boolean (default false) | no | true for only the people the caller owns |
+| `page` | query | integer (int32) | no | The page, from 0 |
+| `size` | query | integer (int32) | no | Rows per page, 1 to 100; 25 when left out |
+| `Uncava-On-Behalf-Of` | header | string (uuid) | no | A workspace key only: the user id of an active staff member this change is made for. It is checked against their own access and recorded as theirs; it never widens the key's. Required where the change is a person's: opening a position, changing a task, a note, the talent pool. |
+
+| Answer | When | Body |
+| --- | --- | --- |
+| 200 | A page of people | [PersonPage](/docs/developers/api-objects#personpage) |
+| 400 | A workspace key named no member to act for (API_KEY_ON_BEHALF_OF_REQUIRED), a tag that is retired (VALIDATION_FAILED), an owner who is not staff (PERSON_OWNER_NOT_STAFF), or the body names a field this route does not take | [Problem](/docs/developers/api-objects#problem) |
+| 401 | The key is missing, invalid, revoked or expired (API_KEY_INVALID) | [Problem](/docs/developers/api-objects#problem) |
+| 403 | The key lacks the scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), or the caller may not manage the talent pool (FORBIDDEN) | [Problem](/docs/developers/api-objects#problem) |
+| 404 | No such person or tag in the key's workspace (NOT_FOUND) | [Problem](/docs/developers/api-objects#problem) |
+| 429 | Too many requests (RATE_LIMITED); wait for Retry-After seconds | [Problem](/docs/developers/api-objects#problem) |
+
 ## List who may own a person
 
 ```http
@@ -198,6 +227,31 @@ Needs `projects:read`. The keys a company's or an executive's value is set under
 | 401 | The key is missing, invalid, revoked or expired (API_KEY_INVALID) | [Problem](/docs/developers/api-objects#problem) |
 | 403 | The key lacks the scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), or the caller may not work the position (FORBIDDEN) | [Problem](/docs/developers/api-objects#problem) |
 | 404 | No such position, company or executive in the key's workspace (NOT_FOUND) | [Problem](/docs/developers/api-objects#problem) |
+| 429 | Too many requests (RATE_LIMITED); wait for Retry-After seconds | [Problem](/docs/developers/api-objects#problem) |
+
+## Add a column to a position
+
+```http
+POST /api/v1/public/projects/{projectId}/columns
+```
+
+Needs `projects:write`. Adds a column to the position's companies or its executives, as the grid's own Add column does. Its `key` is made from the label and is what values are set under.
+
+| Parameter | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `projectId` | path | string (uuid) | yes | The position's id |
+| `Uncava-On-Behalf-Of` | header | string (uuid) | no | A workspace key only: the user id of an active staff member this change is made for. It is checked against their own access and recorded as theirs; it never widens the key's. Required where the change is a person's: opening a position, changing a task, a note, the talent pool. |
+
+**Body** (`application/json`): [NewColumn](/docs/developers/api-objects#newcolumn)
+
+| Answer | When | Body |
+| --- | --- | --- |
+| 201 | The column | [Column](/docs/developers/api-objects#column) |
+| 400 | A key the position does not define, or a value its column's type refuses (VALIDATION_FAILED), or the body names a field this route does not take | [Problem](/docs/developers/api-objects#problem) |
+| 401 | The key is missing, invalid, revoked or expired (API_KEY_INVALID) | [Problem](/docs/developers/api-objects#problem) |
+| 403 | The key lacks the scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), or the caller may not work the position (FORBIDDEN) | [Problem](/docs/developers/api-objects#problem) |
+| 404 | No such position, company or executive in the key's workspace (NOT_FOUND) | [Problem](/docs/developers/api-objects#problem) |
+| 409 | The position already has a column of that name (CUSTOM_COLUMN_NAME_TAKEN), or as many as it can hold (CUSTOM_COLUMN_LIMIT_REACHED) | [Problem](/docs/developers/api-objects#problem) |
 | 429 | Too many requests (RATE_LIMITED); wait for Retry-After seconds | [Problem](/docs/developers/api-objects#problem) |
 
 ## Set a company's column values

@@ -17,6 +17,27 @@ Every route for meetings, with its parameters and answers.
 
 Base address: `https://beta.uncava.com`. Every route needs `Authorization: Bearer <key>`; see [Authentication and API keys](/docs/developers/authentication). Errors are described on [API errors](/docs/developers/errors).
 
+## List your own meetings today
+
+```http
+GET /api/v1/public/me/meetings
+```
+
+Needs `meetings:read`. The meetings with executives on the key owner's connected calendar today, as Home shows them. A workspace key names whose day with `Uncava-On-Behalf-Of`.
+
+| Parameter | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `timeZone` | query | string | no | The IANA time zone today is read in; UTC when left out |
+| `Uncava-On-Behalf-Of` | header | string (uuid) | no | A workspace key only: the user id of an active staff member this change is made for. It is checked against their own access and recorded as theirs; it never widens the key's. Required where the change is a person's: opening a position, changing a task, a note, the talent pool. |
+
+| Answer | When | Body |
+| --- | --- | --- |
+| 200 | The meetings, soonest first | [MyMeetings](/docs/developers/api-objects#mymeetings) |
+| 400 | A workspace key named no member to act for (API_KEY_ON_BEHALF_OF_REQUIRED), or a parameter is not one of its values (VALIDATION_FAILED) | [Problem](/docs/developers/api-objects#problem) |
+| 401 | The key is missing, invalid, revoked or expired (API_KEY_INVALID) | [Problem](/docs/developers/api-objects#problem) |
+| 403 | The key lacks the scope (API_KEY_SCOPE_MISSING) | [Problem](/docs/developers/api-objects#problem) |
+| 429 | Too many requests (RATE_LIMITED); wait for Retry-After seconds | [Problem](/docs/developers/api-objects#problem) |
+
 ## List an executive's meetings
 
 ```http

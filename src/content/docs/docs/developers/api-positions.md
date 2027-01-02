@@ -6,6 +6,8 @@ keywords:
   - 'universe'
   - 'summary'
   - 'brief'
+  - 'report'
+  - 'statuses'
   - 'links'
   - 'GET /projects'
 sidebar:
@@ -17,6 +19,26 @@ sidebar:
 Every route for positions, with its parameters and answers.
 
 Base address: `https://beta.uncava.com`. Every route needs `Authorization: Bearer <key>`; see [Authentication and API keys](/docs/developers/authentication). Errors are described on [API errors](/docs/developers/errors).
+
+## List the client or business unit records
+
+```http
+GET /api/v1/public/clients
+```
+
+Needs `projects:read`. The live records a new position may be opened under, by name; `q` keeps those whose name contains it, ignoring case.
+
+| Parameter | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `q` | query | string | no | Text the name contains, ignoring case |
+
+| Answer | When | Body |
+| --- | --- | --- |
+| 200 | The records | [Clients](/docs/developers/api-objects#clients) |
+| 400 | A parameter is malformed (VALIDATION_FAILED) | [Problem](/docs/developers/api-objects#problem) |
+| 401 | The key is missing, invalid, revoked or expired (API_KEY_INVALID) | [Problem](/docs/developers/api-objects#problem) |
+| 403 | The key lacks the scope (API_KEY_SCOPE_MISSING) | [Problem](/docs/developers/api-objects#problem) |
+| 429 | Too many requests (RATE_LIMITED); wait for Retry-After seconds | [Problem](/docs/developers/api-objects#problem) |
 
 ## Describe the calling key
 
@@ -99,6 +121,29 @@ Needs `projects:read`.
 | 404 | No such position in the key's workspace (NOT_FOUND) | [Problem](/docs/developers/api-objects#problem) |
 | 429 | Too many requests (RATE_LIMITED); wait for Retry-After seconds | [Problem](/docs/developers/api-objects#problem) |
 
+## List what happened on a position
+
+```http
+GET /api/v1/public/projects/{projectId}/activity
+```
+
+Needs `projects:read`, `companies:read` and `candidates:read`. What the team did, newest first: companies and executives added and moved, imports, exports and changes to the brief.
+
+| Parameter | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `projectId` | path | string (uuid) | yes | The position's id |
+| `cursor` | query | string | no | The `nextCursor` of the page before |
+| `limit` | query | integer (int32) | no | Entries per page, 1 to 50; 20 when left out |
+
+| Answer | When | Body |
+| --- | --- | --- |
+| 200 | The entries | [Activity](/docs/developers/api-objects#activity) |
+| 400 | A parameter is malformed (VALIDATION_FAILED) | [Problem](/docs/developers/api-objects#problem) |
+| 401 | The key is missing, invalid, revoked or expired (API_KEY_INVALID) | [Problem](/docs/developers/api-objects#problem) |
+| 403 | The key lacks the scope (API_KEY_SCOPE_MISSING), or its owner may not work the position (FORBIDDEN) | [Problem](/docs/developers/api-objects#problem) |
+| 404 | No such position in the key's workspace (NOT_FOUND) | [Problem](/docs/developers/api-objects#problem) |
+| 429 | Too many requests (RATE_LIMITED); wait for Retry-After seconds | [Problem](/docs/developers/api-objects#problem) |
+
 ## Read a position's brief
 
 ```http
@@ -120,6 +165,30 @@ Needs `projects:read`, and for a personal key a seat that works the position. Th
 | 404 | No such position in the key's workspace (NOT_FOUND) | [Problem](/docs/developers/api-objects#problem) |
 | 429 | Too many requests (RATE_LIMITED); wait for Retry-After seconds | [Problem](/docs/developers/api-objects#problem) |
 
+## Change a position's brief
+
+```http
+PATCH /api/v1/public/projects/{projectId}/brief
+```
+
+Needs `projects:write` and the right to edit the position. Changes only the fields sent; the rest is kept, and an empty string clears one. `responsibilities` and `criteria` each replace the whole list, so read the brief first and send back what should stay. A workspace key names who it acts for with `Uncava-On-Behalf-Of`.
+
+| Parameter | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `projectId` | path | string (uuid) | yes | The position's id |
+| `Uncava-On-Behalf-Of` | header | string (uuid) | no | A workspace key only: the user id of an active staff member this change is made for. It is checked against their own access and recorded as theirs; it never widens the key's. Required where the change is a person's: opening a position, changing a task, a note, the talent pool. |
+
+**Body** (`application/json`): [BriefChange](/docs/developers/api-objects#briefchange)
+
+| Answer | When | Body |
+| --- | --- | --- |
+| 200 | The brief as it now stands, its pay left out | [ProjectBrief](/docs/developers/api-objects#projectbrief) |
+| 400 | A field is missing, out of range or not one of its values (VALIDATION_FAILED), or the body names a field this route does not take | [Problem](/docs/developers/api-objects#problem) |
+| 401 | The key is missing, invalid, revoked or expired (API_KEY_INVALID) | [Problem](/docs/developers/api-objects#problem) |
+| 403 | The key lacks the write scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), or the key's owner may not change this position (FORBIDDEN) | [Problem](/docs/developers/api-objects#problem) |
+| 404 | No such position or record in the key's workspace (NOT_FOUND) | [Problem](/docs/developers/api-objects#problem) |
+| 429 | Too many requests (RATE_LIMITED); wait for Retry-After seconds | [Problem](/docs/developers/api-objects#problem) |
+
 ## Get a link to do something in Uncava
 
 ```http
@@ -131,7 +200,7 @@ Needs `projects:read`. For what the API does not do (sending an email, finding c
 | Parameter | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `projectId` | path | string (uuid) | yes | The position's id |
-| `action` | query | `open_position`, `open_executive`, `open_company`, `send_email`, `book_meeting`, `find_contact`, `remove_executive`, `enrol_in_sequence`, `import_spreadsheet` | yes | What the link is for, one of: open_position, open_executive, open_company, send_email, book_meeting, find_contact, remove_executive, enrol_in_sequence, import_spreadsheet |
+| `action` | query | `open_position`, `open_executive`, `open_company`, `send_email`, `book_meeting`, `find_contact`, `remove_executive`, `enrol_in_sequence`, `import_spreadsheet`, `upload_document`, `add_company`, `find_executives`, `manage_team`, `view_report` | yes | What the link is for, one of: open_position, open_executive, open_company, send_email, book_meeting, find_contact, remove_executive, enrol_in_sequence, import_spreadsheet, upload_document, add_company, find_executives, manage_team, view_report |
 | `candidateId` | query | string (uuid) | no | The executive's id within the position, for an action on an executive |
 | `companyId` | query | string (uuid) | no | The company's id within the position, for open_company |
 
@@ -142,6 +211,27 @@ Needs `projects:read`. For what the API does not do (sending an email, finding c
 | 401 | The key is missing, invalid, revoked or expired (API_KEY_INVALID) | [Problem](/docs/developers/api-objects#problem) |
 | 403 | The key lacks the scope (API_KEY_SCOPE_MISSING) or the caller may not open the position (FORBIDDEN) | [Problem](/docs/developers/api-objects#problem) |
 | 404 | No such position, executive or company in the key's workspace (NOT_FOUND) | [Problem](/docs/developers/api-objects#problem) |
+| 429 | Too many requests (RATE_LIMITED); wait for Retry-After seconds | [Problem](/docs/developers/api-objects#problem) |
+
+## Read a position's report
+
+```http
+GET /api/v1/public/projects/{projectId}/report
+```
+
+Needs `companies:read` and `candidates:read`. The report's progress and market, worked out as of now: companies and executives mapped, the pace week by week, and where the executives sit by sector, level and country. Pay and diversity stay on the report itself.
+
+| Parameter | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `projectId` | path | string (uuid) | yes | The position's id |
+
+| Answer | When | Body |
+| --- | --- | --- |
+| 200 | The report | [ProjectReport](/docs/developers/api-objects#projectreport) |
+| 400 | A parameter is malformed (VALIDATION_FAILED) | [Problem](/docs/developers/api-objects#problem) |
+| 401 | The key is missing, invalid, revoked or expired (API_KEY_INVALID) | [Problem](/docs/developers/api-objects#problem) |
+| 403 | The key lacks the scope (API_KEY_SCOPE_MISSING), or its owner may not work the position (FORBIDDEN) | [Problem](/docs/developers/api-objects#problem) |
+| 404 | No such position in the key's workspace (NOT_FOUND) | [Problem](/docs/developers/api-objects#problem) |
 | 429 | Too many requests (RATE_LIMITED); wait for Retry-After seconds | [Problem](/docs/developers/api-objects#problem) |
 
 ## Summarise one position
@@ -209,4 +299,20 @@ Needs `companies:read` and `candidates:read`. Every company of the stage, each w
 | 401 | The key is missing, invalid, revoked or expired (API_KEY_INVALID) | [Problem](/docs/developers/api-objects#problem) |
 | 403 | The key lacks the scope (API_KEY_SCOPE_MISSING), or its owner has no seat on the position (FORBIDDEN) | [Problem](/docs/developers/api-objects#problem) |
 | 404 | No such position in the key's workspace (NOT_FOUND) | [Problem](/docs/developers/api-objects#problem) |
+| 429 | Too many requests (RATE_LIMITED); wait for Retry-After seconds | [Problem](/docs/developers/api-objects#problem) |
+
+## List the pipeline's statuses
+
+```http
+GET /api/v1/public/statuses
+```
+
+Needs `candidates:read`. The `key` of one is what a status change sends; the reasons for leaving the process are on the exit-reasons route. Retired statuses are listed and marked.
+
+| Answer | When | Body |
+| --- | --- | --- |
+| 200 | The statuses | [Statuses](/docs/developers/api-objects#statuses) |
+| 400 | A parameter is malformed (VALIDATION_FAILED) | [Problem](/docs/developers/api-objects#problem) |
+| 401 | The key is missing, invalid, revoked or expired (API_KEY_INVALID) | [Problem](/docs/developers/api-objects#problem) |
+| 403 | The key lacks the scope (API_KEY_SCOPE_MISSING) | [Problem](/docs/developers/api-objects#problem) |
 | 429 | Too many requests (RATE_LIMITED); wait for Retry-After seconds | [Problem](/docs/developers/api-objects#problem) |

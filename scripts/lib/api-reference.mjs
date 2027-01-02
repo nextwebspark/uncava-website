@@ -10,8 +10,17 @@ export const API_REFERENCE_PAGES = [
     title: 'API reference: positions',
     description:
       'Every Uncava API route for the calling key, positions, a position’s brief, summary and whole stages, and links into Uncava, with parameters.',
-    keywords: ['projects endpoint', 'universe', 'summary', 'brief', 'links', 'GET /projects'],
-    tags: ['Key', 'Projects', 'Universe', 'Links'],
+    keywords: [
+      'projects endpoint',
+      'universe',
+      'summary',
+      'brief',
+      'report',
+      'statuses',
+      'links',
+      'GET /projects',
+    ],
+    tags: ['Key', 'Projects', 'Universe', 'Lookups', 'Links'],
   },
   {
     file: 'api-companies.md',
