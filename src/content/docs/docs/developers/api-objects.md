@@ -523,14 +523,14 @@ A sector of the market and its industries
 | Field | Type | Always present | Description |
 | --- | --- | --- | --- |
 | `candidateId` | string (uuid) | no | The executive's id within that position |
-| `clientName` | string | no | That position's client or business unit |
+| `clientName` | string | no | That position's client or business unit; null without `projects:read` |
 | `endsAt` | string (date-time) | no | When it ends |
-| `executiveName` | string | no | Their name |
+| `executiveName` | string | no | Their name; null without `candidates:read` |
 | `id` | string (uuid) | no | The meeting's id |
 | `joinUrl` | string | no | The link to join it, until it has ended |
 | `personId` | string (uuid) | no | The executive's person id |
 | `positionId` | string (uuid) | no | The newest of the caller's live positions they are mapped on; null when on none |
-| `positionTitle` | string | no | That position's role title |
+| `positionTitle` | string | no | That position's role title; null without `projects:read` |
 | `startsAt` | string (date-time) | no | When it starts |
 | `title` | string | no | Its title on the calendar |
 | `videoProvider` | string | no | The video service it is on, such as google_meet |
@@ -552,11 +552,11 @@ The caller's meetings with executives today, soonest first
 | `candidateId` | string (uuid) | no | The executive it is about, within the position |
 | `detail` | string | no | More about it |
 | `dueAt` | string (date-time) | no | When it is due |
-| `executiveName` | string | no | Their name |
+| `executiveName` | string | no | Their name; null without `candidates:read` |
 | `id` | string (uuid) | no | The task's id |
 | `kind` | string | no | call, email, meeting, follow_up or todo |
 | `positionId` | string (uuid) | no | The position it is on |
-| `positionTitle` | string | no | That position's role title |
+| `positionTitle` | string | no | That position's role title; null without `projects:read` |
 | `title` | string | no | What is to be done |
 
 ## MyTasks
