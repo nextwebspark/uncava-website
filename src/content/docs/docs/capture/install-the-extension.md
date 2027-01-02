@@ -9,7 +9,7 @@ keywords:
   - connect extension
 sidebar:
   order: 1
-lastUpdated: 2026-11-29
+lastUpdated: 2027-01-02
 ---
 
 Uncava Capture is a Chrome extension. It files the LinkedIn profile or company page you are reading straight into one of your positions, without copying and pasting between tabs.
@@ -21,7 +21,7 @@ You need Google Chrome, an Uncava account, and a place on the team of the positi
 ## Install
 
 1. **Get the extension**
-   Open [Chrome Web Store link] and choose **Add to Chrome**. Uncava support can also give you the link.
+   Ask Uncava support for the Chrome Web Store link, open it and choose **Add to Chrome**.
 2. **Pin it**
    Open Chrome’s extensions menu and pin **Uncava Capture**, so it stays in your toolbar.
 3. **Open the side panel**
