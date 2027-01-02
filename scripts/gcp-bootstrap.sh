@@ -15,7 +15,7 @@ set -euo pipefail
 # secret and the log bucket below are pinned to the function's region. The Hosting site is not named
 # after the project: 'uncava-website' is held by the site in the old project.
 PROJECT="${GCP_PROJECT:-uncava-website}"
-REPO="${GITHUB_REPO:-nextwebspark/uncava-website}"
+REPO="${GITHUB_REPO:-Uncava/uncava-website}"
 SITE="$(node -p 'require("./firebase.json").hosting.site')"
 
 DEPLOY_SA="uncava-website-deployer"
