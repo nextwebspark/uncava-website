@@ -16,6 +16,30 @@ Every route for notes, tasks, documents, with its parameters and answers.
 
 Base address: `https://beta.uncava.com`. Every route needs `Authorization: Bearer <key>`; see [Authentication and API keys](/docs/developers/authentication). Errors are described on [API errors](/docs/developers/errors).
 
+## List your own tasks
+
+```http
+GET /api/v1/public/me/tasks
+```
+
+Needs `tasks:read`. The open tasks of the key's owner across every position, as My tasks shows them, soonest due first. Tasks on business development are counted and left out. A workspace key names whose tasks with `Uncava-On-Behalf-Of`.
+
+| Parameter | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `view` | query | `today`, `overdue`, `upcoming`, `assigned_by_me` (default today) | no | Which of them: due later today, past due, due after today, or given to others |
+| `timeZone` | query | string | no | The IANA time zone today is read in; UTC when left out |
+| `page` | query | integer (int32) | no | The page, from 0 |
+| `size` | query | integer (int32) | no | Rows per page, 1 to 50; 25 when left out |
+| `Uncava-On-Behalf-Of` | header | string (uuid) | no | A workspace key only: the user id of an active staff member this change is made for. It is checked against their own access and recorded as theirs; it never widens the key's. Required where the change is a person's: opening a position, changing a task, a note, the talent pool. |
+
+| Answer | When | Body |
+| --- | --- | --- |
+| 200 | The tasks, and how many wait under each view | [MyTasks](/docs/developers/api-objects#mytasks) |
+| 400 | A workspace key named no member to act for (API_KEY_ON_BEHALF_OF_REQUIRED), or a parameter is not one of its values (VALIDATION_FAILED) | [Problem](/docs/developers/api-objects#problem) |
+| 401 | The key is missing, invalid, revoked or expired (API_KEY_INVALID) | [Problem](/docs/developers/api-objects#problem) |
+| 403 | The key lacks the scope (API_KEY_SCOPE_MISSING) | [Problem](/docs/developers/api-objects#problem) |
+| 429 | Too many requests (RATE_LIMITED); wait for Retry-After seconds | [Problem](/docs/developers/api-objects#problem) |
+
 ## List an executive's documents
 
 ```http

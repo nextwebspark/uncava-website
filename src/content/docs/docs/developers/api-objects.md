@@ -16,6 +16,42 @@ Every object the API sends and accepts, field by field.
 
 Fields that are not always present can be `null`. Ignore fields you do not know: new ones can be added within `v1`.
 
+## Activity
+
+What happened on a position, newest first
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `entries` | [ActivityEntry](/docs/developers/api-objects#activityentry) list | no | The entries of this page |
+| `nextCursor` | string | no | Pass as cursor to read further back; null on the last page |
+
+## ActivityEntry
+
+One thing that happened on a position
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `actorName` | string | no | The teammate who did it; null when Uncava did |
+| `details` | object | no | What it was about, such as fullName, companyName or the status moved to |
+| `occurredAt` | string (date-time) | no | When |
+| `type` | string | no | What happened, such as CANDIDATE_ADDED, TRIAGE_COMPANY_MOVED or POSITION_UPDATED |
+
+## BriefChange
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `about` | string (up to 4000 characters) | no | The role in the team's own words; an empty one clears it |
+| `businessDriver` | string (up to 1000 characters) | no | What the business needs the hire for; an empty one clears it |
+| `city` | string (up to 120 characters) | no | The city it is based in; an empty one clears it |
+| `country` | string (up to 120 characters) | no | The country it is based in; an empty one clears it |
+| `criteria` | array | no | The whole list of what an executive must have and what is preferred, replacing the one held |
+| `department` | string (up to 160 characters) | no | The department it sits in; an empty one clears it |
+| `employmentType` | `FULL_TIME_PERMANENT`, `FIXED_TERM_CONTRACT`, `PART_TIME`, `TEMPORARY`, `INTERIM`, `RETAINED_ADVISORY` | no | The employment arrangement |
+| `reason` | `NEW_ROLE`, `BACKFILL`, `SUCCESSION`, `RESTRUCTURING`, `GROWTH_EXPANSION` | no | Why the search exists |
+| `responsibilities` | array | no | The whole list of what the role is responsible for, replacing the one held |
+| `seniority` | string | no | How far the seat sits from the chief executive: Board, C-Suite, N-1, N-2 or N-3 |
+| `title` | string (up to 160 characters) | no | The role's title, which is the position's own |
+
 ## BriefCompetency
 
 One competency a position's executives are assessed on
@@ -33,8 +69,8 @@ One selection criterion of a position's brief
 
 | Field | Type | Always present | Description |
 | --- | --- | --- | --- |
-| `mode` | `REQUIRED`, `PREFERRED` | no | REQUIRED narrows the field; PREFERRED breaks ties |
-| `text` | string | no | What is asked for |
+| `mode` | `REQUIRED`, `PREFERRED` | yes | REQUIRED narrows the field; PREFERRED breaks ties |
+| `text` | string (up to 300 characters) | yes | What is asked for |
 
 ## CallingKey
 
@@ -82,6 +118,21 @@ An executive a position has mapped. Seniority, local-national status, nationalit
 | `title` | string | no | Their current title |
 | `yearsExperience` | integer (int32) | no | Years of experience |
 
+## CandidateChange
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `city` | string (up to 100 characters) | no | The city they live in; an empty one clears it |
+| `companyId` | string (uuid) | no | The position's company they now work at: a Company's id |
+| `country` | string (up to 100 characters) | no | The country they live in; an empty one clears it |
+| `fullName` | string (up to 200 characters) | no | Their full name |
+| `languages` | array | no | Every language they speak, replacing those held |
+| `linkedinUrl` | string (up to 500 characters) | no | Their LinkedIn profile; an empty one clears it |
+| `seniority` | string | no | Their level against the role: Board, C-Suite, N-1, N-2 or N-3; an empty one clears it |
+| `summary` | string (up to 4000 characters) | no | A short profile summary; an empty one clears it |
+| `title` | string (up to 200 characters) | no | Their current title; an empty one clears it |
+| `yearsExperience` | integer (int32) (min 0, max 70) | no | Years of experience |
+
 ## CandidatePage
 
 One page of rows, and how many there are in all
@@ -103,6 +154,23 @@ One post in an executive's career
 | `location` | string | no | Where the post was held |
 | `period` | string | no | When, as the source wrote it |
 | `title` | string | no | The title held |
+
+## Client
+
+A live client or business unit record, as opening a position names it
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `id` | string (uuid) | no | The record's id, sent as a new position's clientId |
+| `name` | string | no | Its name |
+
+## Clients
+
+The workspace's live client or business unit records, by name
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `clients` | [Client](/docs/developers/api-objects#client) list | no | The records |
 
 ## Colleague
 
@@ -205,6 +273,15 @@ Every email and phone known for an executive
 | `emails` | [Email](/docs/developers/api-objects#email) list | no | Email addresses |
 | `phones` | [Phone](/docs/developers/api-objects#phone) list | no | Phone numbers |
 
+## Count
+
+How many of something carry one label
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `count` | integer (int64) | no | How many |
+| `label` | string | no | The label |
+
 ## DoNotContact
 
 | Field | Type | Always present | Description |
@@ -282,6 +359,13 @@ The companies to leave out of a position's universe
 | `declinedTotal` | integer (int64) | no | How many companies the position declined in all |
 | `offLimits` | [ExcludedCompany](/docs/developers/api-objects#excludedcompany) list | no | The companies on the position's off-limits list |
 
+## ExclusionsChange
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `add` | array | no | Market ids to put off limits: an `apolloAccountId` from the market search |
+| `remove` | array | no | Market ids to take off the list |
+
 ## ExitReason
 
 Why an executive left a position's process, in the workspace's words
@@ -292,6 +376,13 @@ Why an executive left a position's process, in the workspace's words
 | `label` | string | no | Its name |
 | `requiresNote` | boolean | no | Whether a status change naming it needs a note too |
 | `statuses` | string list | no | The status keys it is offered at. A change to one of these names one of its reasons |
+
+## ExitReasonChange
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `note` | string (up to 500 characters) | no | A note on why; left out, they hold none |
+| `reasonId` | string (uuid) | yes | Why they left: an id from the exit-reasons route, offered at the status they hold |
 
 ## ExitReasons
 
@@ -347,6 +438,44 @@ A link to the screen in Uncava where a person does what a key or an AI agent may
 | `positionStage` | `inUniverse`, `shortlisted`, `declined` | no | The stage this position holds it at; null when the position does not hold it |
 | `website` | string | no | Its website |
 
+## MarketFilterValue
+
+One value the market can be searched by
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `companies` | integer (int64) | no | How many companies of the market carry it |
+| `value` | string | no | The value, spelled as a search takes it |
+
+## MarketFilters
+
+The industries and countries the market can be searched by
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `countries` | [MarketFilterValue](/docs/developers/api-objects#marketfiltervalue) list | no | The countries, those with the most companies first |
+| `sectors` | [MarketSector](/docs/developers/api-objects#marketsector) list | no | The sectors, each with its industries |
+
+## MarketMatches
+
+The market's companies of a kind, largest first
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `companies` | [MarketCompany](/docs/developers/api-objects#marketcompany) list | no | The largest of them |
+| `matched` | integer (int64) | no | How many companies match in all; only the first 25 are listed |
+| `relatedIndustries` | string list | no | Industries close to those asked for, worth searching too |
+| `unrecognised` | string list | no | Countries and industries the market has no such name for, which matched nothing: take their spelling from the market's filters |
+
+## MarketSector
+
+A sector of the market and its industries
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `industries` | [MarketFilterValue](/docs/developers/api-objects#marketfiltervalue) list | no | Its industries: a search takes these, not the sector's name |
+| `name` | string | no | The sector's name |
+
 ## Meeting
 
 | Field | Type | Always present | Description |
@@ -389,6 +518,59 @@ A link to the screen in Uncava where a person does what a key or an AI agent may
 | `past` | [Meeting](/docs/developers/api-objects#meeting) list | no | The latest 20 past meetings, newest first |
 | `upcoming` | [Meeting](/docs/developers/api-objects#meeting) list | no | Meetings not yet over, soonest first |
 
+## MyMeeting
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `candidateId` | string (uuid) | no | The executive's id within that position |
+| `clientName` | string | no | That position's client or business unit |
+| `endsAt` | string (date-time) | no | When it ends |
+| `executiveName` | string | no | Their name |
+| `id` | string (uuid) | no | The meeting's id |
+| `joinUrl` | string | no | The link to join it, until it has ended |
+| `personId` | string (uuid) | no | The executive's person id |
+| `positionId` | string (uuid) | no | The newest of the caller's live positions they are mapped on; null when on none |
+| `positionTitle` | string | no | That position's role title |
+| `startsAt` | string (date-time) | no | When it starts |
+| `title` | string | no | Its title on the calendar |
+| `videoProvider` | string | no | The video service it is on, such as google_meet |
+
+## MyMeetings
+
+The caller's meetings with executives today, soonest first
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `meetings` | [MyMeeting](/docs/developers/api-objects#mymeeting) list | no | The meetings |
+
+## MyTask
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `assigneeName` | string | no | Their name |
+| `assigneeUserId` | string (uuid) | no | Whose task it is: a staff member's user id |
+| `candidateId` | string (uuid) | no | The executive it is about, within the position |
+| `detail` | string | no | More about it |
+| `dueAt` | string (date-time) | no | When it is due |
+| `executiveName` | string | no | Their name |
+| `id` | string (uuid) | no | The task's id |
+| `kind` | string | no | call, email, meeting, follow_up or todo |
+| `positionId` | string (uuid) | no | The position it is on |
+| `positionTitle` | string | no | That position's role title |
+| `title` | string | no | What is to be done |
+
+## MyTasks
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `assignedByMe` | integer (int32) | no | Open tasks the caller gave to others, those left out included |
+| `hasMore` | boolean | no | Whether the view holds more after this page |
+| `leftOut` | integer (int32) | no | How many of this page's tasks are left out for being on a business development deal or company; the person sees those on My tasks |
+| `overdue` | integer (int32) | no | Open tasks past their due time, those left out included |
+| `tasks` | [MyTask](/docs/developers/api-objects#mytask) list | no | The tasks of this page that are on a position's executive |
+| `today` | integer (int32) | no | Open tasks due later today, those left out included |
+| `upcoming` | integer (int32) | no | Open tasks due after today or with no due time, those left out included |
+
 ## NewCandidate
 
 | Field | Type | Always present | Description |
@@ -400,6 +582,14 @@ A link to the screen in Uncava where a person does what a key or an AI agent may
 | `linkedinUrl` | string (up to 500 characters) | no | Their LinkedIn profile |
 | `status` | string (up to 40 characters) | no | A status key of the workspace's pipeline; the pipeline's first when omitted |
 | `title` | string (up to 200 characters) | no | Their current title |
+
+## NewColumn
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `label` | string (up to 60 characters) | yes | Its name on screen |
+| `target` | `company`, `candidate` | yes | Whose rows it describes |
+| `type` | `text`, `number`, `date`, `boolean` | no | What a value must be; text when left out |
 
 ## NewCompanies
 
@@ -500,11 +690,53 @@ A company's or an executive's notes, pinned first, then newest first
 | --- | --- | --- | --- |
 | `personIds` | string (uuid) list | yes | 1 to 100 people's ids |
 
+## Person
+
+A person of the workspace's talent pool
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `city` | string | no | The city they live in |
+| `companyName` | string | no | Their employer's name |
+| `country` | string | no | The country they live in |
+| `doNotContact` | boolean | no | true when nobody in the workspace may approach them |
+| `fullName` | string | no | Their full name |
+| `linkedinUrl` | string | no | Their LinkedIn profile |
+| `otherPositions` | integer (int32) | no | How many more positions map them, which the caller may not open |
+| `ownerUserId` | string (uuid) | no | The staff member who owns them: a user id |
+| `personId` | string (uuid) | no | The person's id, the same on every position that maps them |
+| `positions` | [PersonPosition](/docs/developers/api-objects#personposition) list | no | The positions they are mapped on that the caller may open, newest first |
+| `tagIds` | string (uuid) list | no | The ids of the tags they hold |
+| `title` | string | no | Their current title |
+
 ## PersonOwner
 
 | Field | Type | Always present | Description |
 | --- | --- | --- | --- |
 | `ownerUserId` | string (uuid) | no | A staff member's userId, from the people owners route; null leaves them unowned |
+
+## PersonPage
+
+One page of rows, and how many there are in all
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `data` | [Person](/docs/developers/api-objects#person) list | no | The rows of this page |
+| `page` | integer (int32) | no | This page's number, from 0 |
+| `size` | integer (int32) | no | Rows per page |
+| `totalCount` | integer (int64) | no | Rows across every page |
+
+## PersonPosition
+
+A position a person is mapped on, and where they stand on it
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `candidateId` | string (uuid) | no | The person's executive id within it |
+| `positionId` | string (uuid) | no | The position's id |
+| `positionTitle` | string | no | Its role title |
+| `status` | string | no | Their status key on it |
+| `statusLabel` | string | no | The status's name |
 
 ## PersonStanding
 
@@ -642,6 +874,29 @@ One page of rows, and how many there are in all
 | `size` | integer (int32) | no | Rows per page |
 | `totalCount` | integer (int64) | no | Rows across every page |
 
+## ProjectReport
+
+How a position's mapping is going and the market it has found
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `companies` | integer (int64) | no | The companies in its universe |
+| `companiesBySector` | [Count](/docs/developers/api-objects#count) list | no | Companies by sector, most first |
+| `companiesMapped` | integer (int32) | no | Those with an executive mapped |
+| `countries` | [ReportCountry](/docs/developers/api-objects#reportcountry) list | no | The countries most executives live in |
+| `daysSinceLastExecutive` | integer (int32) | no | Days since an executive was last mapped; null before the first |
+| `elsewhere` | integer (int32) | no | Executives who live in another country |
+| `executives` | integer (int64) | no | The executives mapped |
+| `executivesBySectorAndLevel` | [ReportCell](/docs/developers/api-objects#reportcell) list | no | Executives by sector and level; a pair with nobody is left out |
+| `generatedAt` | string (date-time) | no | When it was read: the report is always as of now |
+| `partial` | boolean | no | true when the position is so large the chapters describe a sample of it |
+| `startedOn` | string (date) | no | When the work began |
+| `targetDate` | string (date) | no | When it is due |
+| `weekly` | [ReportWeek](/docs/developers/api-objects#reportweek) list | no | The executives mapped week by week, oldest first |
+| `withoutCountry` | integer (int32) | no | Executives with no country recorded |
+| `withoutLevel` | integer (int32) | no | Executives with no level recorded, in no pair |
+| `withoutSector` | integer (int32) | no | Executives with no sector recorded, in no pair |
+
 ## ProjectSummary
 
 Where a position stands: its companies by stage, its executives by status and by pipeline stage, and its dates, in one read
@@ -654,6 +909,35 @@ Where a position stands: its companies by stage, its executives by status and by
 | `pipelineStages` | object | no | Executives at each stage key of the workspace's pipeline, in pipeline order, every stage present |
 | `position` | [Project](/docs/developers/api-objects#project) | no | The position |
 | `timeline` | [Timeline](/docs/developers/api-objects#timeline) | no | The position's dates |
+
+## ReportCell
+
+The executives of one sector at one level
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `executives` | integer (int32) | no | How many executives |
+| `level` | string | no | The level |
+| `sector` | string | no | The sector |
+
+## ReportCountry
+
+One of the countries a position's executives mostly live in
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `country` | string | no | The country |
+| `employers` | string list | no | The employers most of them work at |
+| `executives` | integer (int32) | no | How many executives live there |
+
+## ReportWeek
+
+The executives a position mapped in one week
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `executives` | integer (int32) | no | How many were mapped in it |
+| `weekEnding` | string (date) | no | The day the week ended on |
 
 ## StageChange
 
@@ -671,6 +955,17 @@ How many companies a position has filed at each stage
 | `inUniverse` | integer (int64) | no | Companies in the universe |
 | `shortlisted` | integer (int64) | no | Companies shortlisted |
 
+## Status
+
+One status of the workspace's pipeline, as an executive's status names it
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `key` | string | no | The key a status change sends |
+| `label` | string | no | Its name on screen |
+| `outOfProcess` | boolean | no | Whether it takes the executive out of the process, and so may ask for a reason |
+| `retired` | boolean | no | Whether it is retired: still held, never given again |
+
 ## StatusChange
 
 | Field | Type | Always present | Description |
@@ -678,6 +973,14 @@ How many companies a position has filed at each stage
 | `note` | string (up to 500 characters) | no | A note on why, for a reason that asks for one |
 | `reasonId` | string (uuid) | no | Why they left the process, for a status that asks for a reason: an id from the exit-reasons route |
 | `status` | string (up to 40 characters) | yes | A status key of the workspace's pipeline, such as contacted or interested |
+
+## Statuses
+
+The workspace's pipeline statuses, in the pipeline's order
+
+| Field | Type | Always present | Description |
+| --- | --- | --- | --- |
+| `statuses` | [Status](/docs/developers/api-objects#status) list | no | The statuses |
 
 ## Tag
 

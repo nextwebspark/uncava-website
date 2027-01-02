@@ -117,6 +117,32 @@ Needs `candidates:read`. `contacts` and `compensation` follow the same scopes as
 | 404 | No such position, or no such executive on it (NOT_FOUND) | [Problem](/docs/developers/api-objects#problem) |
 | 429 | Too many requests (RATE_LIMITED); wait for Retry-After seconds | [Problem](/docs/developers/api-objects#problem) |
 
+## Change an executive's details
+
+```http
+PATCH /api/v1/public/projects/{projectId}/candidates/{candidateId}
+```
+
+Needs `candidates:write`. Changes only the fields sent; the rest is kept, and an empty string clears one. The profile is the person's, so every position that maps them reads the change. Contacts, pay and background are changed on screen.
+
+| Parameter | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `projectId` | path | string (uuid) | yes | The position's id |
+| `candidateId` | path | string (uuid) | yes | The executive's id within the position |
+| `Uncava-On-Behalf-Of` | header | string (uuid) | no | A workspace key only: the user id of an active staff member this change is made for. It is checked against their own access and recorded as theirs; it never widens the key's. Required where the change is a person's: opening a position, changing a task, a note, the talent pool. |
+
+**Body** (`application/json`): [CandidateChange](/docs/developers/api-objects#candidatechange)
+
+| Answer | When | Body |
+| --- | --- | --- |
+| 200 | The executive as they now stand | [Candidate](/docs/developers/api-objects#candidate) |
+| 400 | A field is missing, out of range or not one of its values (VALIDATION_FAILED), or the body names a field this route does not take | [Problem](/docs/developers/api-objects#problem) |
+| 401 | The key is missing, invalid, revoked or expired (API_KEY_INVALID) | [Problem](/docs/developers/api-objects#problem) |
+| 403 | The key lacks the write scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), or the key's owner may not change this position (FORBIDDEN) | [Problem](/docs/developers/api-objects#problem) |
+| 404 | No such position or record in the key's workspace (NOT_FOUND) | [Problem](/docs/developers/api-objects#problem) |
+| 409 | Somebody else on the position has that name at that company, or holds that LinkedIn profile | [Problem](/docs/developers/api-objects#problem) |
+| 429 | Too many requests (RATE_LIMITED); wait for Retry-After seconds | [Problem](/docs/developers/api-objects#problem) |
+
 ## Remove an executive from a position
 
 ```http
@@ -141,6 +167,31 @@ Needs `candidates:write`, and `If-Match` carrying the `ETag` you last read, so a
 | 404 | No such position or record in the key's workspace (NOT_FOUND) | [Problem](/docs/developers/api-objects#problem) |
 | 412 | The executive changed since that ETag (PRECONDITION_FAILED) | [Problem](/docs/developers/api-objects#problem) |
 | 428 | No If-Match was sent (PRECONDITION_REQUIRED) | [Problem](/docs/developers/api-objects#problem) |
+| 429 | Too many requests (RATE_LIMITED); wait for Retry-After seconds | [Problem](/docs/developers/api-objects#problem) |
+
+## Change why an executive left the process
+
+```http
+PUT /api/v1/public/projects/{projectId}/candidates/{candidateId}/exit-reason
+```
+
+Needs `candidates:write`. For someone already at a status that is a way out: gives another reason, or another note. A status change gives the first one.
+
+| Parameter | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `projectId` | path | string (uuid) | yes | The position's id |
+| `candidateId` | path | string (uuid) | yes | The executive's id within the position |
+| `Uncava-On-Behalf-Of` | header | string (uuid) | no | A workspace key only: the user id of an active staff member this change is made for. It is checked against their own access and recorded as theirs; it never widens the key's. Required where the change is a person's: opening a position, changing a task, a note, the talent pool. |
+
+**Body** (`application/json`): [ExitReasonChange](/docs/developers/api-objects#exitreasonchange)
+
+| Answer | When | Body |
+| --- | --- | --- |
+| 200 | The executive as they now stand | [Candidate](/docs/developers/api-objects#candidate) |
+| 400 | A field is missing, out of range or not one of its values (VALIDATION_FAILED), or the body names a field this route does not take | [Problem](/docs/developers/api-objects#problem) |
+| 401 | The key is missing, invalid, revoked or expired (API_KEY_INVALID) | [Problem](/docs/developers/api-objects#problem) |
+| 403 | The key lacks the write scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), or the key's owner may not change this position (FORBIDDEN) | [Problem](/docs/developers/api-objects#problem) |
+| 404 | No such position or record in the key's workspace (NOT_FOUND) | [Problem](/docs/developers/api-objects#problem) |
 | 429 | Too many requests (RATE_LIMITED); wait for Retry-After seconds | [Problem](/docs/developers/api-objects#problem) |
 
 ## Move an executive to another stage
