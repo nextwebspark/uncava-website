@@ -8597,7 +8597,7 @@
                   "string",
                   "null"
                 ],
-                "description": "That position's client or business unit"
+                "description": "That position's client or business unit; null without `projects:read`"
               },
               "endsAt": {
                 "type": "string",
@@ -8609,7 +8609,7 @@
                   "string",
                   "null"
                 ],
-                "description": "Their name"
+                "description": "Their name; null without `candidates:read`"
               },
               "id": {
                 "type": "string",
@@ -8644,7 +8644,7 @@
                   "string",
                   "null"
                 ],
-                "description": "That position's role title"
+                "description": "That position's role title; null without `projects:read`"
               },
               "startsAt": {
                 "type": "string",
@@ -8781,8 +8781,11 @@
                 "description": "When it is due"
               },
               "executiveName": {
-                "type": "string",
-                "description": "Their name"
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Their name; null without `candidates:read`"
               },
               "id": {
                 "type": "string",
@@ -8799,8 +8802,11 @@
                 "description": "The position it is on"
               },
               "positionTitle": {
-                "type": "string",
-                "description": "That position's role title"
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "That position's role title; null without `projects:read`"
               },
               "title": {
                 "type": "string",
