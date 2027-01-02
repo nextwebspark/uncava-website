@@ -84,7 +84,7 @@ To turn a tool on:
 Editors don't need a local setup.
 
 1. Open **https://uncava.com/admin** and sign in with GitHub. Your GitHub account needs write access to
-   `nextwebspark/uncava-website`.
+   `Uncava/uncava-website`.
 2. Choose **Blog posts**, **Authors**, or a **Docs** section. Create or edit an entry.
 3. **Save** opens a pull request (editorial workflow). A preview link is posted on it.
 4. When it's reviewed, set it to **Ready** and **Publish**. The merge deploys the site.

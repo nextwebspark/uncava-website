@@ -9,7 +9,7 @@ description: Sveltia CMS at /admin for uncava.com — how its config.yml mirrors
 
 - Editors use **Sveltia CMS** at `https://uncava.com/admin`. It is a static page
   (`public/admin/index.html`) that loads a pinned Sveltia build and reads `public/admin/config.yml`.
-- The CMS writes to GitHub (`nextwebspark/uncava-website`, branch `main`) as the signed-in editor.
+- The CMS writes to GitHub (`Uncava/uncava-website`, branch `main`) as the signed-in editor.
   GitHub sign-in is completed by a **Sveltia CMS Authenticator** Cloudflare Worker
   (`https://sveltia-cms-auth.uncava-site.workers.dev`, a GitHub App installed on this repository
   only) whose URL is `backend.base_url`; its origin is also in the `/admin` `connect-src`, and
